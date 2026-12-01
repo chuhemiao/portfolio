@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "n_candidates": 41,
+    "n_rename": 17,
+    "n_cohesion": 17,
+    "n_colon": 7,
+    "n_iso3": 0,
+    "truncated": false
+  },
+  "rename": [
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 7,
+      "para": "OpenHype 是一个部署在 X Layer 上、以平台为唯一对手方的「实体卡牌盲盒（gacha）+ 即时回购」业务；链上合约是平台账本的公开镜像，而不是可自托管的 RWA 资产。截至 2026-11-30 08:37 UTC（公开上线当日），链上累计稳定币开包 368 笔、18,311 USD₮0，回购 422 笔、17,144.64 USD₮0，参与地址仅 50 个，前 5 个买家贡献 96.8% 的开包金额。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "OHC账本和RWA资产是能力差别，没有替代指称"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 16,
+      "para": "置信度：合约机制与链上数据为高（源码与链上状态直接验证）；单位经济为中（依赖官网披露的 RTP 与平台自定估值）；增长判断为低（样本只有上线首日）。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "三类置信度是不同对象的评价"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 39,
+      "para": "OpenHype 由英属维尔京群岛公司 Cardfantasy Limited 运营，2026-11-30 在 X Layer 公开上线，自称该链首个原生 RWA 集换式卡牌项目。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "Cardfantasy与OpenHype分别是主体和平台"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 67,
+      "para": "产品由六个环节组成，核心收入来自开包，核心留存来自回购与升级带来的重复消费。每个环节对应的合约函数如下。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "产品、收入、留存与合约函数是不同层级"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 102,
+      "para": "两份合约均为 Solidity 0.8.30 + OpenZeppelin 5.4.0 的 UUPS 代理，管理员是同一个 2-of-3 Safe。Collectible 是「账本」，Exchange 是「结算器」，后者持有前者的铸造与搬运角色。",
+      "label": "2组",
+      "confidence": "高",
+      "reason": "Collectible和Exchange依次用账本、结算器替称，可直述各自职责"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 120,
+      "para": "四类操作共用一个订单 id 空间（orderIdUsed），每笔最多搬运 50 个 token，均有 nonReentrant 与 whenNotPaused；存储采用 ERC-7201 命名空间。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "订单ID与存储命名空间各指不同层"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 146,
+      "para": "所有卡的移动都一端连着库存地址，所有资金都一端连着 taker 钱包；链上没有任何「用户 ↔ 用户」的路径。抽到哪张卡、回购价多少、升级成不成功，都由链下后端决定，合约只负责按结果原子地搬卡和转账。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "库存、钱包、后端和合约是不同对象"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 150,
+      "para": "黄色箭头是信任集中的地方：卡从用户回到库存时，主网配置下不需要用户签名。一笔典型的「开包后卖回」在链上表现为两笔交易：buyWithAuthorization（用户付 P，卡出库）与 fillAsk（卡入库，taker 付约 0.93 P）。Credits 开包只留下一笔 deliver，寄送实物则留下一笔 burn。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "依次说明授权、结算环节与不同交付渠道"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 154,
+      "para": "合约保护的是「平台资金不被窃取」，而不是「用户资产不被平台处置」。以下角色分配为 2026-11-30 链上 hasRole 实查结果。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "资金和用户资产是不同对象"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 164,
+      "para": "安全发现（按严重程度排序；「高」指用户资产可被单一热密钥处置且无链上同意证据）：",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "给出严重度判据"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 177,
+      "para": "管理员已迁至 Safe，原部署者已放弃权限；支付路径防抢跑、防手续费代币、防重入；限额约束合约通道的资金流出；卡牌档案采用「哈希 + 事件」的只增历史设计。README 也说明了须信任平台。账本能证明状态发生变化，持有人是否同意仍缺独立证明。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "列出不同的防护和证据能力"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 181,
+      "para": "OpenHype 的利润来自「库存循环的点差」：同一张实体卡每被开出并回购一次，平台留下约 6%–8% 的卡包价，卡却回到库存继续参与下一轮抽取。它在经济上更接近以实物为筹码的概率产品，而不是卡牌零售或撞合市场。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "库存循环、包价留存与概率型消费分别是机制、金额与产品形态"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 196,
+      "para": "设包价为 P，宣称回报率为 RTP，回购率为 b。对立即卖回的用户，平台每轮的毛利率为：",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "P、RTP和b定义不同输入"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 209,
+      "para": "93.33% 落在 91.8%–93.6% 的理论区间内，说明官网的 RTP 与 90% 回购口径同链上行为一致。对用户而言，「102%–104% 回报率」是平台估值口径，实际立即变现的期望亏损约为包价的 6.7%。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "平台估值回报与即时变现比是不同口径"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 224,
+      "para": "由于 OHC 锁定且不能在外部市场流通，平台是卡牌的唯一买方和唯一卖方。这使平台完全掌控定价与点差，也省去了 NFT 市场的作弊、版税与合规复杂度；代价是放弃了 Courtyard、Collector Crypt 一类模式中「二级市场价格发现」和「外部流动性」带来的网络效应。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "二级价格和流动性不是同义改称"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 228,
+      "para": "链上数据显示，平台在公开上线当日才出现实质性交易量，且由极少数地址贡献。Exchange 合约共 1,034 笔交易，其中 6 笔为部署、升级与角色管理，1,028 笔为业务交易，全部成功。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "总体与业务子集是不同计数"
+    },
+    {
+      "type": "rename",
+      "file": "zh-baseline.md",
+      "line": 270,
+      "para": "基准情景是「小体量、高集中、点差稳定」。三种情景的区分变量是独立付费地址数、头部集中度与回购率。概率为主观先验，只用于排序。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "先验概率及区分变量各自有定义"
+    }
+  ],
+  "cohesion": [
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 16,
+      "prev_tail": "截至 2026-11-30 08:37 UTC（公开上线当日），链上累计稳定币开包 368 笔、18,311 USD₮0，回购 422 笔、17,144.64 USD₮0，参与地址仅 50 个，前 5 个买家贡献 96.8% 的开包金额",
+      "next_head": "置信度：合约机制与链上数据为高（源码与链上状态直接验证）",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "从参与样本接到对数据的置信度"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 20,
+      "prev_tail": "增长判断为低（样本只有上线首日）",
+      "next_head": "本报告的数据截点为 X Layer 区块约 77,258,800（2026-11-30 08:37 UTC）",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "证据置信度接到复算截点"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 39,
+      "prev_tail": "三类证据各自验证，不互相替代",
+      "next_head": "OpenHype 由英属维尔京群岛公司 Cardfantasy Limited 运营，2026-11-30 在 X Layer 公开上线，自称该链首个原生 RWA 集换式卡牌项目",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "方法之后另节介绍主体和上线情况"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 67,
+      "prev_tail": "OpenHype 由英属维尔京群岛公司 Cardfantasy Limited 运营，2026-11-30 在 X Layer 公开上线，自称该链首个原生 RWA 集换式卡牌项目",
+      "next_head": "产品由六个环节组成，核心收入来自开包，核心留存来自回购与升级带来的重复消费",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "从项目定义进入对应产品"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 102,
+      "prev_tail": "每个环节对应的合约函数如下",
+      "next_head": "两份合约均为 Solidity 0.8.30 + OpenZeppelin 5.4.0 的 UUPS 代理，管理员是同一个 2-of-3 Safe",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "产品调用对应合约架构"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 120,
+      "prev_tail": "Collectible 是「账本」，Exchange 是「结算器」，后者持有前者的铸造与搬运角色",
+      "next_head": "四类操作共用一个订单 id 空间（orderIdUsed），每笔最多搬运 50 个 token，均有 nonReentrant 与 whenNotPaused",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "从Exchange职责继续到具体操作"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 146,
+      "prev_tail": "存储采用 ERC-7201 命名空间",
+      "next_head": "所有卡的移动都一端连着库存地址，所有资金都一端连着 taker 钱包",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "由存储实现切换到业务资金路径"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 150,
+      "prev_tail": "抽到哪张卡、回购价多少、升级成不成功，都由链下后端决定，合约只负责按结果原子地搬卡和转账",
+      "next_head": "黄色箭头是信任集中的地方：卡从用户回到库存时，主网配置下不需要用户签名",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "由卡牌路径进入用户授权边界，原稿依赖未附图"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 154,
+      "prev_tail": "Credits 开包只留下一笔 deliver，寄送实物则留下一笔 burn",
+      "next_head": "合约保护的是「平台资金不被窃取」，而不是「用户资产不被平台处置」",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "实际卡牌流转接到权限与资产风险"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 164,
+      "prev_tail": "以下角色分配为 2026-11-30 链上 hasRole 实查结果",
+      "next_head": "安全发现（按严重程度排序",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "由角色实查接到严重度排序"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 177,
+      "prev_tail": "「高」指用户资产可被单一热密钥处置且无链上同意证据）：",
+      "next_head": "管理员已迁至 Safe，原部署者已放弃权限",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "同一安全章节继列已有控制"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 181,
+      "prev_tail": "账本能证明状态发生变化，持有人是否同意仍缺独立证明",
+      "next_head": "OpenHype 的利润来自「库存循环的点差」：同一张实体卡每被开出并回购一次，平台留下约 6%–8% 的卡包价，卡却回到库存继续参与下一轮抽取",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "由持有人授权独立性换到经济账"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 196,
+      "prev_tail": "它在经济上更接近以实物为筹码的概率产品，而不是卡牌零售或撞合市场",
+      "next_head": "设包价为 P，宣称回报率为 RTP，回购率为 b",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "点差机制接到数学变量"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 209,
+      "prev_tail": "对立即卖回的用户，平台每轮的毛利率为：",
+      "next_head": "93.33% 落在 91.8%–93.6% 的理论区间内，说明官网的 RTP 与 90% 回购口径同链上行为一致",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "理论毛差接到匹配样本"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 224,
+      "prev_tail": "对用户而言，「102%–104% 回报率」是平台估值口径，实际立即变现的期望亏损约为包价的 6.7%",
+      "next_head": "由于 OHC 锁定且不能在外部市场流通，平台是卡牌的唯一买方和唯一卖方",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "由即时兑现率另节讨论外部流动性"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 228,
+      "prev_tail": "代价是放弃了 Courtyard、Collector Crypt 一类模式中「二级市场价格发现」和「外部流动性」带来的网络效应",
+      "next_head": "链上数据显示，平台在公开上线当日才出现实质性交易量，且由极少数地址贡献",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "由流动性比较换至交易统计"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-baseline.md",
+      "line": 270,
+      "prev_tail": "Exchange 合约共 1,034 笔交易，其中 6 笔为部署、升级与角色管理，1,028 笔为业务交易，全部成功",
+      "next_head": "基准情景是「小体量、高集中、点差稳定」",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "数据到情景，中间还有竞争段和表格"
+    }
+  ],
+  "colon": [
+    {
+      "type": "colon",
+      "file": "zh-baseline.md",
+      "line": 7,
+      "colon_before": "截至 2026-11-30 08",
+      "colon_after": "37 UTC（公开上线当日），链上累计稳定币开包 368 笔、18,311 USD₮0，回购 422 笔、17,144.",
+      "sentence": "OpenHype 是一个部署在 X Layer 上、以平台为唯一对手方的「实体卡牌盲盒（gacha）+ 即时回购」业务；链上合约是平台账本的公开镜像，而不是可自托管的 RWA 资产。截至 2026-11-30 08:37 UTC（公开上线当",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "08:37 UTC时间字段"
+    },
+    {
+      "type": "colon",
+      "file": "zh-baseline.md",
+      "line": 16,
+      "colon_before": "置信度",
+      "colon_after": "合约机制与链上数据为**高**（源码与链上状态直接验证）；单位经济为**中**（依赖官网披露的 RTP 与平台自定估值）",
+      "sentence": "置信度：合约机制与链上数据为**高**（源码与链上状态直接验证）；单位经济为**中**（依赖官网披露的 RTP 与平台自定估值）；增长判断为**低**（样本只有上线首日）。",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "置信度是报告字段名称"
+    },
+    {
+      "type": "colon",
+      "file": "zh-baseline.md",
+      "line": 20,
+      "colon_before": "r 区块约 77,258,800（2026-11-30 08",
+      "colon_after": "37 UTC）。三类证据各自验证，不互相替代。",
+      "sentence": "本报告的数据截点为 X Layer 区块约 77,258,800（2026-11-30 08:37 UTC）。三类证据各自验证，不互相替代。",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "08:37 UTC时间字段"
+    },
+    {
+      "type": "colon",
+      "file": "zh-baseline.md",
+      "line": 148,
+      "colon_before": "&#91;embedded content",
+      "colon_after": " 运作模式 · 卡与资金的链上路径，余额截至 2026-11-30\\]",
+      "sentence": "&#91;embedded content: 运作模式 · 卡与资金的链上路径，余额截至 2026-11-30\\]",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "原稿的嵌入内容占位"
+    },
+    {
+      "type": "colon",
+      "file": "zh-baseline.md",
+      "line": 150,
+      "colon_before": "黄色箭头是信任集中的地方",
+      "colon_after": "卡从用户回到库存时，主网配置下不需要用户签名。一笔典型的「开包后卖回」在链上表现为两笔交易：`buyWithAuthor",
+      "sentence": "黄色箭头是信任集中的地方：卡从用户回到库存时，主网配置下不需要用户签名。一笔典型的「开包后卖回」在链上表现为两笔交易：`buyWithAuthorization`（用户付 P，卡出库）与 `fillAsk`（卡入库，taker 付约 0.9",
+      "label": "结论提示",
+      "confidence": "高",
+      "reason": "先宣告图中结论，后交代签名证据"
+    },
+    {
+      "type": "colon",
+      "file": "zh-baseline.md",
+      "line": 181,
+      "colon_before": "OpenHype 的利润来自「库存循环的点差」",
+      "colon_after": "同一张实体卡每被开出并回购一次，平台留下约 6%–8% 的卡包价，卡却回到库存继续参与下一轮抽取。它在经济上更接近以实物",
+      "sentence": "OpenHype 的利润来自「库存循环的点差」：同一张实体卡每被开出并回购一次，平台留下约 6%–8% 的卡包价，卡却回到库存继续参与下一轮抽取。它在经济上更接近以实物为筹码的概率产品，而不是卡牌零售或撞合市场。",
+      "label": "结论提示",
+      "confidence": "高",
+      "reason": "先称利润来自库存循环，再解释点差机制"
+    },
+    {
+      "type": "colon",
+      "file": "zh-baseline.md",
+      "line": 230,
+      "colon_before": "&#91;embedded content",
+      "colon_after": " 链上数据：OpenHypeExchange 回执解码 · 2026-11-22 至 11-30（UTC）· 此前（10",
+      "sentence": "&#91;embedded content: 链上数据：OpenHypeExchange 回执解码 · 2026-11-22 至 11-30（UTC）· 此前（10-04 至 11-20）累计开包 162、回购 23.94 USD₮0\\]",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "原稿活动图占位"
+    }
+  ],
+  "iso3": []
+}

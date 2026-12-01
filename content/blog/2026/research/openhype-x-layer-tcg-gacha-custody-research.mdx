@@ -1,0 +1,99 @@
+---
+title: "OpenHype — X Layer 实体卡牌抽卡平台研究"
+publishedAt: "2026-11-30"
+summary: "研究 OpenHype 在 X Layer 上的实体卡牌、抽取核验、回购与托管。核对 12 个卡包及回购模型，并区分链上数据、社群热度与可投资性。"
+slug: "openhype-x-layer-tcg-gacha-custody-research"
+category: "research"
+language: "zh-CN"
+translationKey: "openhype-x-layer-tcg-gacha-custody-research"
+sourceSlug: "openhype-x-layer-tcg-gacha-custody-research"
+---
+
+## TL;DR
+
+OpenHype 在 **2026 年 11 月底**进入 X Layer 公测，自称是该链首个原生集换式卡牌（TCG）项目。运营方是英属维尔京群岛（BVI）的 Cardfantasy Limited。它用实体球星卡、宝可梦卡等支持链上 NFT，再把抽卡、对战、升级和实物提取接到同一产品。网站列出 Privy 钱包、法币支付、抽取核验、CGC 送评及实体发货。**12 个卡包定价 $1–$1,000**，最高标价 **$20,000**。这些是已公开的功能和报价，实际收款、发货和库存规模还需经营数据验证。 [OpenHype 官网](https://openhype.com/) · [服务条款](https://openhype.com/terms)
+
+原稿观察时公测才两三天。公开资料里尚未见到可交易代币、积分奖励计划、融资金额、平台成交量或金库审计。经济模式接近 Collector Crypt。按公布的 EST 估值返还率和九折回购设定，**每次平均账面回收约为投入的 92%–94%，差额约 6%–8%**。这个差额说明平台可以从流水中留存多少，前提是每次都能按规则回购。玩家能否提现、平台实际毛利和实物卡价各有不同口径。
+
+---
+
+## 产品与实体交付
+
+按 OpenHype 的说明，用户可用 Pack Credits、支持的稳定币或银行卡渠道支付。抽出的卡在 X Layer 上对应一个 NFT，实体卡由平台存放在自营金库，并由 LegitApp 在入库前现场鉴定。用户可以留卡、接受有效的回购报价，或申请跨境发货。卡包对战供 **2–4 人**参加。升级则消耗一张合资格卡去抽取更贵的目标卡，失败会失去原卡。Vault Cards 让用户寄存已有的评级卡，核验后将其加入 NFT 收藏。FAQ 说明寄存卡可申请寄回，暂不能参与回购、升级或交换。它有机会补充外部库存，二级流动性仍待验证。 [产品 FAQ](https://openhype.com/faq)
+
+X Layer 提供低 Gas 成本和 OKX 生态入口，Privy 为用户提供内嵌钱包。原稿记录站点配置了 Stripe 正式模式，公开条款可确认银行卡支付入口，实际收款仍需订单或回执支持。OpenHype 自称是 CGC 官方经销商，可协助将抽到的裸卡送评。原稿把公平文档的时间记在 **7 月 1 日**，官网条款也标注该日更新。从条款日期到 11 月底相隔近五个月，具体开发周期尚未披露。 [OpenHype FAQ](https://openhype.com/faq) · [服务条款 6.2](https://openhype.com/terms#6-pack-credits-and-payment)
+
+| 卡包 | 定价 | 公布返还率 | 公布回购率 | EST 保底 | 最高标价 |
+| --- | --- | --- | --- | --- | --- |
+| [Pokemon Basic](https://openhype.com/gacha-packs/pokemon-basic-pack) / [Basketball Starter](https://openhype.com/gacha-packs/basketball-starter-pack) / [One Piece Novice](https://openhype.com/gacha-packs/one-piece-novice-pack) | $1 | 102% / 102% / 103% | 90% | $0.20 | $50 |
+| [Pokemon Friend](https://openhype.com/gacha-packs/pokemon-friend-pack) | $5 | 104% | 90% | $3 | $125 |
+| [Pokemon Love](https://openhype.com/gacha-packs/pokemon-love-pack) | $10 | 102% | 90% | $7 | $250 |
+| [Basketball Elite](https://openhype.com/gacha-packs/basketball-elite-pack) / [One Piece Rookie](https://openhype.com/gacha-packs/one-piece-rookie-pack) | $10 | 103% / 104% | 90% | $2 / $6 | $600 / $250 |
+| [Pokemon Starter](https://openhype.com/gacha-packs/pokemon-starter-pack) | $25 | 104% | 90% | $15 | $650 |
+| [Pokemon Great](https://openhype.com/gacha-packs/pokemon-great-pack) | $50 | 103% | 90% | $30 | $1,250 |
+| [Pokemon Ultra](https://openhype.com/gacha-packs/pokemon-ultra-pack) | $100 | 104% | 90% | $60 | $2,500 |
+| [Pokemon Beast](https://openhype.com/gacha-packs/pokemon-beast-pack) | $500 | 102% | 90% | $300 | $12,500 |
+| [Pokemon Master](https://openhype.com/gacha-packs/pokemon-master-pack) | $1,000 | 102% | 90% | $600 | $20,000 |
+
+表按 **2026-11-30**读取的卡包详情页。原稿的 Pokemon Basic 返还率为 **103%**，本次详情页和首页均为 **102%**。Pokemon Great 详情页显示 **$1,250** 的最高标价，首页和原稿都写 **$1,150**。表里采用详情页数字。 [OpenHype 首页卡包列表](https://openhype.com/)
+
+**$1 卡包的 EST 保底只有 $0.20**，是票价的 **20%**。$10 的 Basketball Elite 保底 $2，也只有 **20%**。其余 $5 及以上卡包的保底为票价的 **60%–70%**。最便宜的几个包和 Basketball Elite 的下尾风险更大，且保底都是平台标价。
+
+## 返还率、回购与可提现金额
+
+**102%–104%** 的公布返还率以平台的卡片估值（EST）为基础。若公布返还率等于抽取的 EST 期望，且每张都可按 EST 的 **90%** 回购，理论回收率为 **91.8%–93.6%**，对应 **6.4%–8.2%** 的毛差额，未计支付、库存和履约成本。FAQ 区分 Pack Credits 和支持的稳定币报价，前者无法提现。条款第 8 节的常规回购写的是 Pack Credits，稳定币报价须以具体报价为准。原稿引用 Collector Crypt 的一份累计估计，约 **6.35 亿美元**累计毛流水、**90.6%** 以回购返回、**6.7%** 留存，完整分项未能复核。其 Q3 季报口径较清楚，回购与实物赎回占毛额 **94.1%**，毛利率约 **5.9%**。 [OpenHype FAQ](https://openhype.com/faq) · [回购条款](https://openhype.com/terms#8-buyback-limited-time-exchange-for-pack-credits) · [Pine Analytics](https://pineanalytics.substack.com/p/collector-crypt-quarterly-report-fbe)
+
+以票价 **$1**、公布返还率 **102%** 的 Basketball Starter 为例，**1%** 是 **PEAK HYPE** 档位概率。这一档的卡值为 **$10–$50**，最高标价 $50 卡的单卡概率未公开。若把这一档全按 $50 计算，它最多贡献 **$0.50** 的期望，接近公布 **$1.02** 的一半。在该假设下，剩余 $0.52 是其他结果的加权贡献，未中该档的条件均值约 **$0.5253**，按九折计约 **$0.4727**。这个情景解释了为何页面将其列为「Jackpot」高波动包。缺少单卡概率，无法算出典型玩家的实际回收额。 [Basketball Starter](https://openhype.com/gacha-packs/basketball-starter-pack)
+
+无限卡包官方文档给出 **HMAC-SHA512** 生成 **1–100,000** 抽取数的方法，抽取数映射到 PEAK HYPE、EPIC、RARE 等档位。可复算的是抽取数及档位。文档称系统在档内随机派卡，未给出可独立重演的单卡选择规则和概率。**Master Pack 的 RARE 档标价 $600–$1,000，占 95%**，同档价差已足以影响回收值。单卡选择和 EST 仍由平台掌握。限量卡包另有 Merkle 树承诺卡池及顺序，文档允许售罄后重演单卡结果。两种核验范围不同。 [无限卡包核验](https://openhype.com/provably-fair/docs/infinite-packs) · [Master Pack 概率](https://openhype.com/gacha-packs/pokemon-master-pack) · [限量卡包核验](https://openhype.com/provably-fair/docs/limited-packs)
+
+官网宣传 **90% Buyback**。条款 **3.2** 写明服务不提供现金或现金等价物奖品，页面价格不保证变现。条款 **8.2** 把回购定价交由公司决定，估值模型不公开。**8.3–8.4** 允许设置有效期、修改或停止回购。把回购按单独报价来评估更稳妥，不能预先计入每次抽卡一定获得的款项。 [服务条款](https://openhype.com/terms) · [OpenHype FAQ](https://openhype.com/faq)
+
+## 赛道收入与 X Layer 的分发
+
+CryptoRank 估计，链上卡牌赛道 **2026 年 Q3 净收入约 1.13 亿美元**，高于 Q2 的 **1.08 亿美元**，约为 2025 年 Q3 的 **3,760 万美元**的三倍。Courtyard 的 **6,590 万美元**约占 **58%**，与 Collector Crypt 和 Phygitals 合计 **1.116 亿美元**。按四舍五入后的数字计算约占 **98.8%**，接近原稿的约 98%。Polygon 和 Solana 合计占该统计中的绝大部分。 [CryptoRank](https://cryptorank.io/insights/analytics/on-chain-trading-card-games-revenue-hits-113m-in-q3-2026)
+
+| 平台 | 主链 | 模式 | 2026 Q3 收入 |
+| --- | --- | --- | --- |
+| Courtyard | Polygon | 托管和二级市场为主，抽卡为辅 | $65.9M |
+| Collector Crypt | Solana | 抽卡为主（卡包及相关费用毛额 $433.5M，毛利 $25.4M） | $35.3M |
+| Phygitals | Solana | 抽卡与金库 | $10.4M |
+| OpenHype | X Layer | 抽卡、对战和升级，自营金库 | 未披露 |
+
+CryptoRank 采用净收入或费用口径。Pine Analytics 统计 Collector Crypt 的卡包及相关费用毛额为 **4.335 亿美元**，其中卡片回购与实物赎回约 **4.081 亿美元**，占 **94.1%**。两者相减为 **2,540 万美元**毛利，约 **5.9%**。$35.3M、$433.5M 和 $25.4M 各有分母及涵盖范围。 [Pine Analytics 季报](https://pineanalytics.substack.com/p/collector-crypt-quarterly-report-fbe) · [Solana Compass](https://solanacompass.com/news/collector-crypt-posts-record-4335m-q3-pack-sales-as-548-wallets-supply-83-pine-analytics-finds) · [Pine 原帖](https://x.com/PineAnalytics/status/2109661146437333138)
+
+这些样本说明卡牌消费已有规模，约 **6%** 的毛留成也有实际案例。大部分链上分发及二级活动集中在 Polygon 和 Solana，新项目要自己积累玩家和交易。OpenHype 选择 X Layer 的理由更像是分发，OKX 钱包入口、法币支付与中文 KOL 有望帮助获客，「首个原生 TCG」也可能获得生态曝光。原稿的 **2026-11-30** 快照记载 X Layer DeFi TVL **2.68 亿美元**、稳定币规模 **14.47 亿美元**、24 小时 DEX 量 **1,526 万美元**、链手续费收入 **553 美元**、活跃地址约 **3.3 万**、交易约 **138 万笔**。同日另一次读取，DefiLlama 的滚动数据为 **2.6875 亿美元** TVL、**14.47 亿美元**稳定币规模、**1,855 万美元** DEX 量、**609 美元**链费用、**9,719** 活跃地址与约 **148 万笔**交易。抽卡更依赖实际消费用户。估算流水还需要转化率、客单价和复购。 [DefiLlama](https://defillama.com/chain/x-layer)
+
+可交易的估值参照是 Collector Crypt 的 **CARDS**。在原稿快照中，价格 **$0.1601**、市值 **1.426 亿美元**、FDV **3.157 亿美元**、24 小时交易量 **292 万美元**。30 天跌 **36.3%**，相较 **10 月 21 日**的 **$0.3825** 高点回撤约 **58%**。作者将这轮重新定价理解为市场开始更看重留成与回购。 [CoinGecko](https://www.coingecko.com/en/coins/collector-crypt)
+
+## 冷启动与社群
+
+公开的社群数据仍小。原稿记录官方 Discord 邀请约 **15 名成员、5 人在线**，服务器创建于 **2026-08-24**。@openhypecom 的注册时间按账号 ID 推算为 **2024 年 10 月**，可见发帖约从 **11 月 26 日**开始。置顶上线帖约 **476 次浏览、12 个赞**。按原稿活动快照，关注、转发并提交 X 主页可领一包，截止 **12 月 2 日 08:00（香港时间）**。免费包也是收集初始注册与邮箱的手段。 [@openhypecom 官方账号](https://x.com/openhypecom)
+
+原稿记录链上达人、大表哥等中文账号转发上线消息，@XLayerOfficial 亦有互动。单个体验者称抽了 **100 U**，X Layer 充值和出金顺畅，同时指出卡片缺赛季、球队等标识，抽取动画也偏简单。这次体验为支付流程提供一个样本。作者判断，工程先行、社群增长和体验包装仍在起步。 [用户反馈原帖](https://x.com/hetzerLin/status/2126622383469666721)
+
+原稿记录官方于 **11 月 29 日**发出把 OpenHype、宝可梦 30 周年和 **12 月 2 日**连在一起的预告。宝可梦官方于 **9 月 16 日**推出 30 周年卡牌扩展，相关产品仍有后续发行。原稿所指 **12 月 4 日**出现在部分市场产品排期，日期不宜推广到所有地区。作者认为，将公测推广和促销截止安排在这个窗口，是为了借周年关注度扩大触达。 [宝可梦 30 周年公告](https://press.pokemon.com/en/MEDIA-ALERT-Pokemon-Trading-Card-Game-30th-Celebration-Expansion-Launc) · [12 月产品报道](https://icv2.com/articles/news/view/63260/new-pokemon-tcg-30th-celebration-products-announced)
+
+## 五项主要风险
+
+**一、对手方和托管。** 按平台资料，实体卡都存在自营金库。公开资料未见第三方托管、保险范围或库存审计。NFT 对应的提货价值取决于 Cardfantasy Limited 能否持有并交付相应卡片。条款 **7.4** 允许缺货时用等值或更高价值的卡替换，实际价值评估依赖平台。无限卡包能否准备足够头奖库存以支持固定档位赔率，仍待可核验的库存证明。 [OpenHype 服务条款](https://openhype.com/terms)
+
+**二、鉴定的独立性。** 原稿记录 KaKit Chen 的履历为 **2020 年 6 月**起创办 LegitApp、**2026 年 11 月**起担任 OpenHype 创始人兼 CEO，并曾任职 eBay。公开可读的个人页面可佐证 LegitApp 经历，OpenHype 任职月及控制关系仍以原稿记录为限。LegitApp 官网自报 **300 万次以上鉴定**和 **250 万以上注册用户**。原稿的 App **4.9 分**为店面评价快照。人员重叠值得披露，它本身不提供卡片造假的证据。鉴定背书的独立性需要另行评估。 [KaKit Chen 公开履历](https://ca.linkedin.com/in/kkch) · [LegitApp 官网](https://legitapp.com/about) · [App Store 应用页](https://apps.apple.com/app/id1531627344)
+
+**三、条款与宣传。** 「90% 回购」与部分报价可能以稳定币支付，并不改变条款对现金奖品和可提现额度的约束。回购由用户自愿接受，属于单独交易，平台可以停止。若出现真伪、估值或发货争议，用户应按条款和具体报价判断可以主张什么。条款 **7.5** 规定客户端显示与服务器记录不一致时，以服务器为准。 [服务条款](https://openhype.com/terms) · [OpenHype FAQ](https://openhype.com/faq)
+
+**四、监管与地域。** 条款列出印度、俄罗斯、乌克兰、委内瑞拉和美国内华达州等受限地区，未在所列名单中排除整个美国。付费随机抽取、出售所得和概率升级叠加后，抽奖或博彩分类需按运营地及用户所在州具体判断。单列内华达说明团队按地区设置准入。现有条款不足以确认其余各州均可运营。条款原则上要求在 BVI 以英文进行个别仲裁，仍受适用法律约束。跨境争议可能增加维权成本。 [OpenHype 服务条款](https://openhype.com/terms)
+
+**五、知识产权和链上分发。** 页脚声明与 Pokémon、ONE PIECE、篮球联赛和游戏王权利人无关联。二手正版卡转售与用商标、卡图进行营销是不同的问题，相关 IP 使用仍有被权利方追究的可能。OpenHype 的获客还依赖 X Layer 活跃度、OKX 钱包入口与 KOL 推广力度，任一渠道收缩都会影响触达。 [OpenHype 官网页脚](https://openhype.com/)
+
+## 结论
+
+按当前公开功能，OpenHype 是这一轮链上卡牌里执行力较强的新进入者。它把接近 Collector Crypt 的返还和回购结构放到 X Layer，利用 OKX 生态与法币入口加快启动。Privy、Stripe 配置、CGC、Vault Cards 和随机核验都能对应到具体产品功能。
+
+真正影响估值的仍是可验证的经营数据、独立托管或鉴定和可投资载体。现阶段未见公开销量、金库审计或独立库存证明，鉴定方与平台存在原稿所述的人员重叠，公开资料也未披露可买入的项目股权、代币或融资细节。我的判断仍是把 OpenHype 作为产品观察，现阶段缺乏可定价的金融敞口。
+
+**对玩家**，抽卡属于娱乐消费。按九折回购模型，期望损耗约 **6%–8%**，另有运费或变现折价。低价 Jackpot 包依赖小概率高估值卡，超过 100% 的标示返还率不足以支持购买判断。
+
+**对研究者与交易者**，我会跟踪 X Layer 上可归属 OpenHype 合约的每日转账和独立地址、平台是否公布卡包销量或金库审计、是否推出积分或代币。若发行代币，可以先比较 CARDS 约 **1.4 亿美元**流通市值和约 **6%** 的毛留成，再用 Courtyard 的 **6,590 万美元**季度收入观察赛道规模。合约转账量还要与实际开包记录核对。
+
+**产品值得跟踪。** 先看能核实卖出了多少包、金库实际存有哪些卡，再判断能否形成可投资的业务。

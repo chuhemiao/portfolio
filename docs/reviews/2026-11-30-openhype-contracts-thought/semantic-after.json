@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "n_candidates": 41,
+    "n_rename": 18,
+    "n_cohesion": 20,
+    "n_colon": 3,
+    "n_iso3": 0,
+    "truncated": false
+  },
+  "rename": [
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 5,
+      "para": "OpenHype 在 X Layer 上做实体卡牌盲盒与即时回购，平台是两类交易的共同对手方。链上的 OHC 记录持有者，用户无法自行转让。公开上线当日，截至 2026-11-30 08:37 UTC，合约累计处理 368 笔稳定币开包（18,311 USD₮0）、422 笔回购（17,144.64 USD₮0）。业务涉及 50 个地址，前 5 个买家占累计开包金额的 96.8%。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "平台、OHC和结算合约分工各异"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 33,
+      "para": "运营方是英属维尔京群岛（BVI）的 Cardfantasy Limited。原稿记录 2026-11-30 发出公开上线公告，此前已有公测和链上交易。项目自称 X Layer 首个原生 RWA 集换式卡牌平台。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "公司是运营主体，项目指业务"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 61,
+      "para": "开包贡献主要收入。即时回购与升级让已抽出的卡回到库存，也给用户再次开包的机会。产品有六个环节。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "分别界定三种行为和六个功能环节"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 72,
+      "para": "以下为原稿记录的首页报价，单位为美元。Pokémon Great 首页最高估值为 $1,150，上一篇研究记录详情页为 $1,250。按页面保留各自口径。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "同卡包的页面价格口径不同"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 96,
+      "para": "两份合约采用 Solidity 0.8.30、OpenZeppelin 5.4.0 与 UUPS 代理，由同一个 2-of-3 Safe 管理。Collectible 记录持有状态，Exchange 结算并持有 Collectible 的铸造和搬运角色。表中为原稿截点。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "直接用合约名称说明职责"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 114,
+      "para": "四类操作共用一个订单 id 空间（orderIdUsed），每笔最多搬运 50 个 token，均有 nonReentrant 与 whenNotPaused。存储采用 ERC-7201 命名空间。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "订单与存储标识分属不同对象"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 138,
+      "para": "卡牌结算经平台库存，稳定币开包款从买家进入收款钱包，回购款由同一个钱包付给卖家。开包分配、回购报价与升级结果由后端确定，合约处理对应的卡牌和资金变动。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "库存、收款钱包、后端名称持续对应同一职能"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 140,
+      "para": "开包后立即卖回会留下两笔交易，一笔付款出库，另一笔入库并收到回购款。匹配样本的合计回购款约为分摊包价的 0.9333 倍，个别报价可不同。Credits 开包的付款不在链上。相关出库可表现为 deliver。平台寄送实物时烧毁对应 OHC。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "两笔交易、Credits和实物发货是有区别的路径"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 144,
+      "para": "合约对开包款和回购款设置了结算规则。用户对回购和升级的授权仍需信任平台。下表是原稿在 2026-11-30 08:37 UTC 记录的角色及余额。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "结算规则、授权与角色余额分列"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 154,
+      "para": "下表按风险排序。「高」指少量运营权限即可改变持有人卡牌记录，链上缺少可独立验证的同意凭证。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "解释风险等级，并无换称谓"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 167,
+      "para": "管理员已迁至 Safe，原部署者已放弃权限。支付路径防抢跑、防手续费代币、防重入。限额约束合约通道的资金流出。卡牌档案采用「哈希 + 事件」的只增历史设计。README 也说明了须信任平台。账本能证明状态发生变化，持有人是否同意仍缺独立证明。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "并列已有防护，各自作用不同"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 171,
+      "para": "开出一张卡后，若用户接受回购，卡回到库存，平台留下包价与回购款之间的差额。同一张卡可反复贡献点差。经济模型因此更接近由实物支撑的概率型消费，外部二级交易对这套循环的贡献有限。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "金额差额与循环机制各自得以说明"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 186,
+      "para": "设包价为 P，宣称回报率为 RTP，回购率 b 以平台估值为分母。若用户按报价即时卖回，平台的单轮毛差占包价的比率为 g。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "g、b、P和RTP分别定义"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 199,
+      "para": "546 张匹配卡的合计回购比 93.33% 位于理论区间 91.8%–93.6% 内，样本即时变现毛差约 6.67%。它无法分别验证 RTP、九折报价或所有用户的期望损失。全量收付款来自不同集合，93.63% 不能用来计算实际利润。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "匹配与全量收付款是不同集合"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 214,
+      "para": "OHC 的锁定限制了外部交易，平台在样本中承担唯一的链上买卖对手方角色。它获得了对报价与点差的控制，也减少了独立 NFT 市场的交易、版税和合规管理工作。代价是缺少 Courtyard、Collector Crypt 那样的外部流动性和二级市场价格。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "交易、合规、外部价格并非同义"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 218,
+      "para": "原稿统计 Exchange 共 1,034 笔交易，其中 6 笔归为部署、升级或角色管理，1,028 笔为成功执行的业务交易。升级失败在这 58 笔统计中指抽取结果失败，交易仍已结算。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "部署管理与业务交易是类别差异"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 220,
+      "para": "原稿的活动图表窗口是 2026-11-22 至 11-30（UTC）。10-04 至 11-20 另有累计 162 USD₮0 开包和 23.94 USD₮0 回购。11-26 已有 75 笔开包与 69 笔回购。11-30 截点前的 243 笔开包合计 15,993 USD₮0。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "过往日期及上线截点为不同数据窗口"
+    },
+    {
+      "type": "rename",
+      "file": "zh-optimized.md",
+      "line": 256,
+      "para": "基准判断是小体量、头部集中、点差稳定。下列四种情景包含两个尾部，概率是排序用的主观先验。重点看独立付费地址、头部占比与回购比。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "基准情景及四个概率不是换名"
+    }
+  ],
+  "cohesion": [
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 16,
+      "prev_tail": "业务涉及 50 个地址，前 5 个买家占累计开包金额的 96.8%",
+      "next_head": "截点为 X Layer 约第 77,258,800 个区块（2026-11-30 08:37 UTC）",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "样本集中度接到同批数据截点"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 33,
+      "prev_tail": "下表记录原稿的取数路径与各证据的覆盖范围",
+      "next_head": "运营方是英属维尔京群岛（BVI）的 Cardfantasy Limited",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "方法说明结束，另节介绍运营公司"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 46,
+      "prev_tail": "项目自称 X Layer 首个原生 RWA 集换式卡牌平台",
+      "next_head": "下表按原稿部署记录和链上时间整理，活动截止时区单独标出",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "项目身份后接其部署和上线时间线"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 61,
+      "prev_tail": "下表按原稿部署记录和链上时间整理，活动截止时区单独标出",
+      "next_head": "开包贡献主要收入",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从时区说明转换到产品收入"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 72,
+      "prev_tail": "产品有六个环节",
+      "next_head": "以下为原稿记录的首页报价，单位为美元",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "同一产品章节接到首页价格表"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 96,
+      "prev_tail": "按页面保留各自口径",
+      "next_head": "两份合约采用 Solidity 0.8.30、OpenZeppelin 5.4.0 与 UUPS 代理，由同一个 2-of-3 Safe 管理",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从卡包估价转换为合约架构"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 114,
+      "prev_tail": "表中为原稿截点",
+      "next_head": "四类操作共用一个订单 id 空间（orderIdUsed），每笔最多搬运 50 个 token，均有 nonReentrant 与 whenNotPaused",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "沿同一对合约进入操作约束"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 138,
+      "prev_tail": "存储采用 ERC-7201 命名空间",
+      "next_head": "卡牌结算经平台库存，稳定币开包款从买家进入收款钱包，回购款由同一个钱包付给卖家",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "由存储实现跳到业务卡牌和资金流转"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 140,
+      "prev_tail": "开包分配、回购报价与升级结果由后端确定，合约处理对应的卡牌和资金变动",
+      "next_head": "开包后立即卖回会留下两笔交易，一笔付款出库，另一笔入库并收到回购款",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "用即时卖回示例展开端到端路径"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 144,
+      "prev_tail": "平台寄送实物时烧毁对应 OHC",
+      "next_head": "合约对开包款和回购款设置了结算规则",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从发货烧毁换至经济与授权约束"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 154,
+      "prev_tail": "下表是原稿在 2026-11-30 08:37 UTC 记录的角色及余额",
+      "next_head": "下表按风险排序",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "沿角色余额表进入安全分级"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 167,
+      "prev_tail": "「高」指少量运营权限即可改变持有人卡牌记录，链上缺少可独立验证的同意凭证",
+      "next_head": "管理员已迁至 Safe，原部署者已放弃权限",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "风险判据接同主题的缓解控制"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 171,
+      "prev_tail": "账本能证明状态发生变化，持有人是否同意仍缺独立证明",
+      "next_head": "开出一张卡后，若用户接受回购，卡回到库存，平台留下包价与回购款之间的差额",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从授权证据换入点差机制"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 186,
+      "prev_tail": "经济模型因此更接近由实物支撑的概率型消费，外部二级交易对这套循环的贡献有限",
+      "next_head": "设包价为 P，宣称回报率为 RTP，回购率 b 以平台估值为分母",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "概率消费的定性接单轮模型输入"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 192,
+      "prev_tail": "若用户按报价即时卖回，平台的单轮毛差占包价的比率为 g",
+      "next_head": "设 b = 0.90、RTP = 1.02–1.04，得 g = 6.4%–8.2%",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "模型定义接代入参数"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 199,
+      "prev_tail": "表中分别列出匹配样本和全渠道稳定币收付",
+      "next_head": "546 张匹配卡的合计回购比 93.33% 位于理论区间 91.8%–93.6% 内，样本即时变现毛差约 6.67%",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "按匹配口径读表"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 214,
+      "prev_tail": "全量收付款来自不同集合，93.63% 不能用来计算实际利润",
+      "next_head": "OHC 的锁定限制了外部交易，平台在样本中承担唯一的链上买卖对手方角色",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从匹配统计换到外部流通限制"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 218,
+      "prev_tail": "代价是缺少 Courtyard、Collector Crypt 那样的外部流动性和二级市场价格",
+      "next_head": "原稿统计 Exchange 共 1,034 笔交易，其中 6 笔归为部署、升级或角色管理，1,028 笔为成功执行的业务交易",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从外部流通切换到自己的运营样本"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 220,
+      "prev_tail": "升级失败在这 58 笔统计中指抽取结果失败，交易仍已结算",
+      "next_head": "原稿的活动图表窗口是 2026-11-22 至 11-30（UTC）",
+      "label": "明确承接",
+      "confidence": "中",
+      "reason": "交易样本计数接原稿统计窗口"
+    },
+    {
+      "type": "cohesion",
+      "file": "zh-optimized.md",
+      "line": 256,
+      "prev_tail": "11-30 截点前的 243 笔开包合计 15,993 USD₮0",
+      "next_head": "基准判断是小体量、头部集中、点差稳定",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从上线数据转到情景分析，中间有竞争章节"
+    }
+  ],
+  "colon": [
+    {
+      "type": "colon",
+      "file": "zh-optimized.md",
+      "line": 5,
+      "colon_before": "截至 2026-11-30 08",
+      "colon_after": "37 UTC，合约累计处理 **368 笔稳定币开包（18,311 USD₮0）**、**422 笔回购（17,144.",
+      "sentence": "OpenHype 在 X Layer 上做实体卡牌盲盒与即时回购，平台是两类交易的共同对手方。链上的 OHC 记录持有者，用户无法自行转让。公开上线当日，截至 2026-11-30 08:37 UTC，合约累计处理 **368 笔稳定币开包",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "08:37 UTC时间字段"
+    },
+    {
+      "type": "colon",
+      "file": "zh-optimized.md",
+      "line": 16,
+      "colon_before": "第 77,258,800 个区块（2026-11-30 08",
+      "colon_after": "37 UTC）。下表记录原稿的取数路径与各证据的覆盖范围。",
+      "sentence": "截点为 X Layer 约第 77,258,800 个区块（2026-11-30 08:37 UTC）。下表记录原稿的取数路径与各证据的覆盖范围。",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "08:37 UTC时间字段"
+    },
+    {
+      "type": "colon",
+      "file": "zh-optimized.md",
+      "line": 144,
+      "colon_before": "下表是原稿在 2026-11-30 08",
+      "colon_after": "37 UTC 记录的角色及余额。",
+      "sentence": "合约对开包款和回购款设置了结算规则。用户对回购和升级的授权仍需信任平台。下表是原稿在 2026-11-30 08:37 UTC 记录的角色及余额。",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "08:37 UTC时间字段"
+    }
+  ],
+  "iso3": []
+}

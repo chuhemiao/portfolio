@@ -24,6 +24,15 @@ export function countProjectsByType(types: readonly string[]): number {
 
 export const PROJECTS = [
   {
+    name: "OpenHype",
+    description: "Physical trading card packs on X Layer, with estimated buybacks, vault custody, and limits on draw verification",
+    type: "RWA",
+    slug: "openhype-x-layer-tcg-gacha-custody-research",
+    color: "#E11D48",
+    initial: "OH",
+    logoUrl: "/research-logos/openhype-x-layer-tcg-gacha-custody-research.png",
+  },
+  {
     name: "oripa.xyz / ORIPA",
     description: "Prelaunch physical-card pools on HyperEVM with loss-based minting; conditional staking economics, audit/deployment matching and reserve risks",
     type: "RWA",

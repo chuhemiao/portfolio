@@ -1,0 +1,112 @@
+--- baseline.en.md
++++ openhype-contracts-inventory-turnover-and-trust-en.mdx (title and body)
+@@ -2,18 +2,18 @@
+ 
+ ## Executive summary
+ 
+-OpenHype runs physical trading card gacha and instant buybacks on X Layer. The platform is the counterparty on both sides. The OHC token records who holds a card onchain, and holders cannot transfer it on their own. At 08:37 UTC on November 30, 2026, the day of the public launch announcement, the contracts had recorded **368 stablecoin purchases (18,311 USD₮0)** and **422 buybacks (17,144.64 USD₮0)**. There were 50 participating addresses. The five largest buyers accounted for **96.8%** of cumulative purchase value.
++OpenHype runs physical trading card gacha and instant buybacks on X Layer. The platform sells packs and buys back cards. OHC records card holdings onchain. Holders cannot transfer it themselves. At 08:37 UTC on November 30, 2026, the day of the public launch announcement, the contracts had recorded **368 stablecoin purchases (18,311 USD₮0)** and **422 buybacks (17,144.64 USD₮0)**. There were 50 participating addresses. The five largest buyers accounted for **96.8%** of cumulative purchase value.
+ 
+ 1. **Two contracts.** `OpenHypeCollectible` (OHC) is a locked ERC-721 using ERC-5192. `OpenHypeExchange` settles transfers between holders and the inventory. Both use UUPS proxies. Holders cannot list or move OHC independently, and the exchange has no onchain peer-to-peer trading.
+ 2. **The spread on immediate buybacks.** The advertised 102%–104% return to player (RTP) uses the platform’s card values. At a buyback rate of 90% of those values, immediate resale yields 91.8%–93.6% of the pack price in the model. For 546 matched cards, buyback proceeds were **93.33%** of the apportioned purchase price. The model implies a gross spread of 6.4%–8.2% per cycle. Cards bought back can be put into new packs.
+ 3. **Limited proof of consent.** All 22 sampled buybacks lacked an onchain seller signature. Upgrade settlement also lacks a separate holder signature. An operations hot wallet has minting and transfer privileges, and a 2-of-3 Safe can upgrade both contracts without a timelock. The repository states that the contracts have yet to be audited.
+-4. **Organic demand is still uncertain.** The original study attributed most early activity through November 25 to internal testing. On November 30, stablecoin purchases reached 15,993 USD₮0 by 08:37 UTC. Activity remained concentrated in the cumulative sample, which leaves open how much came from genuine spend, testing or repeat openings.
++4. **Organic demand is still uncertain.** The original study attributed most early activity through November 25 to internal testing. On November 30, stablecoin purchases reached 15,993 USD₮0 by 08:37 UTC. The cumulative figures are still dominated by a few addresses. They leave open how much activity came from genuine spend, testing or repeat openings.
+ 
+ The original report rated confidence high for contract mechanics and onchain observations, medium for unit economics, and low for growth. This article recalculates ratios from the report’s aggregate and sample data and compares its product descriptions with public documentation. Individual receipts and the full export were unavailable. The [companion OpenHype research](/en/blog/openhype-x-layer-tcg-gacha-custody-research-en) covers the product, pricing and custody disclosures. This article looks more closely at contract privileges and activity.
+ 
+ ## Scope and sources
+ 
+-The snapshot is at approximately X Layer block 77,258,800 (2026-11-30 08:37 UTC). The table shows what the original study collected and how.
++The snapshot is at approximately X Layer block 77,258,800 (2026-11-30 08:37 UTC). The original study used the following sources.
+ 
+ | Evidence | Coverage | Collection method |
+ | --- | --- | --- |
+@@ -54,7 +54,7 @@
+ | 2026-10-05 | Initial mainnet tests of purchases, buybacks, upgrades and deliveries |
+ | 2026-10-04 | Exchange deployed to mainnet and received the Collectible MINTER and OPERATOR roles |
+ | 2026-09-30 | Collectible deployed to mainnet. `owner()` was added for marketplace display on the same day |
+-| 2026-09-23 | Testnet added EIP-712 holder authorization for transfers. The token was renamed OpenHype Collectibles (OHC) the following day |
++| 2026-09-23 | Testnet added EIP-712 holder authorization for transfers. The collection was renamed OpenHype Collectibles (OHC) the next day |
+ 
+ ## Product mechanics
+ 
+@@ -104,7 +104,7 @@
+ 
+ - **One token per card.** A token ID represents one stay in the vault. A burned ID is never minted again. The same card receives a new ID if deposited again. The traded IDs range from approximately 3.4×10^15 to 1.8×10^19. They are sparse and the contract has no `totalSupply`.
+ - **ERC-5192 lock.** `approve`, `setApprovalForAll` and `transferFrom` revert. Holders cannot transfer OHC themselves or list it on a third-party NFT marketplace such as OKX.
+-- **Platform moves.** The November 9, 2026 upgrade constrained platform moves to the inventory and holder relationship.
++- **Platform moves.** The November 9, 2026 update constrained the platform to moves between a holder and its inventory.
+ - **Holder authorization.** `transferWithAuthorization` uses an EIP-712 signature in the style of EIP-3009. The platform relays the signature. Verification checks ECDSA first, then ERC-1271, to support contract wallets and EIP-7702 delegated EOAs. Holders can revoke through `cancelAuthorization`.
+ - **Card records.** `recordCards` writes a hash of the card name, grader, certificate number and grade once per token ID. `CardRecorded` contains the plaintext. Administrative corrections leave an event history. **None of the 25 traded IDs checked** had a card record. Their identification still relies on mutable offchain metadata.
+ - **Metadata.** `tokenURI` joins the base URI and token ID to point to `api-prod.openhype.com`. Images are hosted on Alibaba Cloud OSS. The collection uses ERC-7572 `contractURI`, ERC-4906 refresh events and EIP-5313 `owner()` for display, with no permissions attached to that getter.
+@@ -120,7 +120,7 @@
+ | `settleUpgrade` | OPERATOR | None | Committed card → inventory; target → holder on success | None |
+ | `deliver` | OPERATOR | None | Inventory → holder, or mint if absent | None |
+ 
+-- **Atomic settlement.** Only the receiving contract can redeem the EIP-3009 payment authorization. It checks the exact balance change to reject underpayment from fee-on-transfer tokens. Payment, card delivery and routing the proceeds complete within one transaction. The Exchange carries no balance between settlements.
++- **Atomic settlement.** Only the receiving contract can redeem the EIP-3009 payment authorization. It checks the exact balance change to reject underpayment from fee-on-transfer tokens. Payment, card delivery and routing the proceeds complete within one transaction. The Exchange does not need to retain settlement funds.
+ - **Card allocation happens offchain.** The buyer signs the payment amount and order. The backend picks the card according to the product rules. The payment signature cannot verify the draw.
+ - **Prepayment and later delivery.** A `Paid` event records any excess of the order amount over the sum of card prices. The original mainnet sample contained 0 such transactions.
+ - **Contract payment limits.** Buybacks are capped at 1,000 USD₮0 per fill and 3,000 USD₮0 per 3,600 seconds in the rolling window. With adequate funding, the theoretical limit for an interval of t seconds is 3,000 × (1 + t / 3600), about 75,000 USD₮0 over a full 24 hours. This covers only payments subject to those contract limits.
+@@ -151,7 +151,7 @@
+ | Exchange | Contract | MINTER, OPERATOR | — | 0 USD₮0 |
+ | Inventory | Holds cards | — | — | 8,832 OHC |
+ 
+-The highest ratings cover situations where a small set of operations privileges can change card holdings without an independently verifiable record of holder consent.
++A finding is rated high when a small set of operational privileges can change holdings without independently verifiable holder consent.
+ 
+ | # | Severity | Finding | Evidence or impact | Mitigation |
+ | --- | --- | --- | --- | --- |
+@@ -175,7 +175,7 @@
+ | Source | Mechanism | Observability |
+ | --- | --- | --- |
+ | Pack spread | At the platform valuation V, advertised E[V] is 102%–104% of pack price. The immediate resale model assumes the advertised 90% buyback rate | Stablecoin settlement is visible |
+-| Procurement discount | A shipping or retention outcome draws down stock at its acquisition cost C. The lower C/V, the larger the spread, all else equal. The Japanese Pokémon mix is a clue to possible sourcing from Japan | Acquisition cost undisclosed |
++| Procurement discount | For a card the user keeps or ships, the inventory cost is its acquisition cost C. The lower C/V, the larger the spread, all else equal. The Japanese Pokémon mix is a clue to possible sourcing from Japan | Acquisition cost undisclosed |
+ | Upgrade | A user stakes a lower-value card for a chance at a higher-value card, losing it on failure. The formula is undisclosed. 21 of 58 attempts succeeded (36.2%) | Counts visible, value unknown |
+ | Battles | Several users open packs at once. The pack spread is still the source of revenue. Fees are undisclosed | Offchain |
+ | Credit balances | Credits generally cannot be refunded or transferred and expire 180 days after issuance under §6.8. Prepayment and expiry may provide float or revenue | Offchain, amount undisclosed |
+@@ -183,7 +183,7 @@
+ 
+ ### Deriving the spread
+ 
+-Let P be the pack price, RTP the advertised return and b the buyback rate as a share of the platform’s valuation. For immediate resale at the quoted rate, the gross spread g as a share of the pack price is as follows.
++Let P be the pack price, RTP the advertised return and b the buyback rate as a share of the platform’s valuation. On immediate resale at the quoted rate, g is the share of the pack price that the platform keeps before costs.
+ 
+ ```latex
+ g = 1 - b \cdot \mathrm{RTP}
+@@ -242,7 +242,7 @@
+ | --- | --- | --- | --- | --- |
+ | OpenHype | X Layer | No (ERC-5192 locked) | Undisclosed | Advertised 90% buyback. Matched proceeds equaled about 93.3% of pack prices |
+ | [Collector Crypt](https://www.coingecko.com/learn/what-is-collector-crypt-cards) | Solana | Yes (Magic Eden) | CARDS | Gacha generates most revenue. The marketplace seller fee is 2% |
+-| Courtyard | Polygon | Yes | None | Pack cards can be sold back for 85%–90% of their value, according to [ChainCatcher](https://www.chaincatcher.com/zh-tw/article/2204069) |
++| Courtyard | Polygon | Yes | None | The report cited [ChainCatcher](https://www.chaincatcher.com/zh-tw/article/2204069) for an 85%–90% range. Courtyard’s 2025 pack announcement specifies an offer at 90% of the card’s fair market value. [Official pack announcement](https://drops.courtyard.io/blog/post/introducing-the-new-10-pokemon-basic-pack) |
+ | [Phygitals](https://www.techflowpost.com/article/detail_28164.html) | Solana | Yes | Unissued | Reportedly launched in 2024 without outside funding |
+ | [CardBox](https://www.odaily.news/en/post/5211585) | BNB Chain | Unverified | Unverified | Reported over 20,000 sign-ups in a month of beta. Packs and instant buybacks |
+ 
+@@ -320,8 +320,8 @@
+ | OHC in inventory | Onchain inventory balance | 8,832 | Large decline without replenishment |
+ | Buybacks lacking onchain signatures | Holder signature in the buyback record | 22/22 sampled without a signature | First observed signatures |
+ | Card record coverage | `cardRecordHash` | 0/25 sampled | > 80% |
+-| Contract upgrades and role changes | `Upgraded` and `RoleGranted` events | 5 upgrades, latest on 2026-11-09 | Any new event |
+-| Stablecoin purchases and deliveries without payment | `buyWithAuthorization` and `deliver` | 368 vs 180 transactions | Material change in their mix. Paid shares require separate data |
++| Contract upgrades and role changes | Proxy `Upgraded` and role `RoleGranted` events | 5 upgrades, latest on 2026-11-09 | Any new event |
++| Stablecoin purchases and deliveries without onchain payment | `buyWithAuthorization` and `deliver` | 368 vs 180 transactions | Material change in their mix. Paid shares require separate data |
+ 
+ ## Checks and conclusions
+ 
+@@ -334,11 +334,11 @@
+ | Cutoff | The snapshot stops at 2026-11-30 08:37 UTC. Launch-day figures are partial and can change quickly |
+ | Relation to prior research | The companion research covers the project. This article adds contracts, inventory turnover and sample limits |
+ | Testability | The falsification table provides an observable threshold for each core judgment |
+-| Unknowns | Who controls the largest addresses and the true scale of Credits purchases remain unknown |
++| Unknowns | Whether the largest addresses in the cumulative sample are platform affiliates, and the scale of paid Credits purchases |
+ 
+ ### Conclusions
+ 
+-1. **Product.** OpenHype runs centralized physical-card gacha and publishes inventory movements and stablecoin settlement on X Layer. The contracts constrain payment, while card movements and physical verification still rely on the platform.
++1. **Product.** OpenHype runs centralized physical-card gacha and publishes inventory movements and stablecoin settlement on X Layer. Based on payment controls and published tests, the original study rated the engineering maturity above its peers. Card handling and physical verification still depend on the platform.
+ 2. **Economics.** The immediate buyback model implies roughly 6%–8% gross spread, with about 6.67% in the matched sample. Turnover can amplify it. Upgrades, credit float and sourcing may contribute. Actual costs and retention are undisclosed.
+ 3. **Activity.** The partial day on November 30 exceeded early activity. The cumulative sample still covers only 50 addresses. Organic demand requires evidence from more independent buyers and retention across several weeks.
+ 4. **Three changes to track.** Check for seller authorization at settlement, card records and independently verifiable draw commitments. Each gives holders a way to check consent, card identity or prior commitments. Physical cards still need vault and delivery verification.
