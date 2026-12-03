@@ -1,0 +1,92 @@
+---
+title: "比特币与以太坊的量子风险对比"
+publishedAt: "2026-12-03"
+summary: "比较比特币和以太坊的公钥暴露、共识签名和迁移工具，核对各自后量子路线与市场定价。"
+slug: "bitcoin-ethereum-quantum-risk-comparison"
+category: "thoughts"
+language: "zh-CN"
+translationKey: "bitcoin-ethereum-quantum-risk-comparison"
+sourceSlug: "bitcoin-ethereum-quantum-risk-comparison"
+---
+
+## TL;DR
+
+比特币的传统签名路径与以太坊外部账户（EOA）都依赖 secp256k1。比特币 Taproot 改用 Schnorr 签名，仍使用同一条曲线。达到相应资源要求的容错量子计算可能威胁这些签名。按已公布的观察数据，比特币约有 **604 万–712 万 BTC** 的未花费输出公钥已经可见，估值约 **3,339 亿–3,937 亿美元**。以太坊 11 月研究的执行层样本中，**54.6%** 的 ETH 位于已通过交易公开公钥的 EOA，约 **4,188 万 ETH**，估值约 **654 亿美元**。两组占比的分母不同。以太坊还要迁移验证者签名与数据承诺，并协调托管、合约和桥的权限。
+
+以太坊公布了更细的迁移路线，9 月文件提出 **2029 年底**完成 L1 三层的后量子工作，11 月有 **2028 年底**的提议，基金会 **12 月 2 日**又表示将全力争取在 **2027 年底前**实现后量子安全目标。这些表态的范围和承诺程度各有不同。比特币已有 BIP-360 和 PQB 等研究方向，仍需协调旧输出如何迁移。以同一报价窗口看，BTC 和 ETH 在 24 小时内分别跌 **7.6%** 和 **6.6%**，90 天里 ETH/BTC 约跌 **9.4%**。短期的同向下跌更符合板块去杠杆的解释。待实际迁移进展可比较时，以太坊才更有可能获得准备度溢价。
+
+---
+
+## 一、共同的签名基础与不同的暴露面
+
+比特币的 ECDSA、Taproot 的 Schnorr，以及以太坊 EOA 的 ECDSA 都使用 secp256k1。Google Quantum AI 参与的论文给出两种电路设计，分别使用 **少于 1,200** 和 **少于 1,450 个逻辑量子比特**。在论文的超导容错假设及短暴露情景下，两种设计的计算时间估计约为 **9–12 分钟**。这些是对假设硬件的资源估算，无法作为当前设备的实测值，也无法作为两条链通用的交易确认窗口。 [Google Quantum AI 等的资源估算](https://arxiv.org/abs/2603.28846) · [论文全文](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf)
+
+| 维度 | 比特币 | 以太坊 |
+| --- | --- | --- |
+| 用户签名 | 传统签名使用 secp256k1 ECDSA，Taproot 使用同曲线的 Schnorr | EOA 使用 secp256k1 ECDSA，合约账户按实现验证 |
+| 长期公钥暴露 | P2PK、Taproot 及部分复用过的地址等 | 公开过可恢复公钥的签名，例如发过交易的 EOA |
+| 可见公钥余额占比 | 占已发行供应 **30.2%–35.4%**，来自两次观察 | 占 **11 月 4 日研究样本内执行层余额的 54.6%** |
+| 可见公钥余额 | **604 万–712 万 BTC** | **约 4,188 万 ETH** |
+| 同期报价折算 | **约 3,339 亿–3,937 亿美元** | **约 654 亿美元** |
+| 风险分布 | 未花费输出、公钥复用和长期未动币的迁移 | EOA、PoS 验证者、合约权限、桥与数据承诺 |
+
+比特币使用 Glassnode **5 月 20 日**和 **11 月 10 日**的两次快照。以太坊研究使用 **11 月 4 日**的链上状态，排除质押存款合约和两个销毁地址后，执行层样本的分母约为 **7,670 万 ETH**。研究统计公开发过交易的 EOA。仅公开过授权或许可签名的账户可能还未纳入，因此研究将 **54.6%** 视为该分母下的估计下限。按 12 月 3 日同一时点报价，BTC 两次快照的敞口市值约是这组 ETH 估值的 **5.1–6.0 倍**。这个比值比较的是两项研究覆盖的余额。它不代表两条链全部敞口的固定比例，也不代表实际损失。 [Glassnode 5 月研究](https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/) · [Glassnode 11 月更新](https://x.com/glassnode/status/2120148394287280471) · [以太坊执行层敞口研究](https://arxiv.org/html/2611.25663v2)
+
+## 二、比特币的旧输出与治理难点
+
+BTC 的公钥暴露来自多种输出和地址复用。长期未动且所有者可能无法迁移的旧币，是治理上最集中的一类风险。
+
+- **约 192 万 BTC** 是 Glassnode 5 月统计的结构性暴露，包括早期 P2PK、裸多签和 Taproot 输出，按同一报价约值 **1,062 亿美元**。HRF 在另一份分析中列举据估约 **110 万枚 BTC** 与中本聪相关，是独立的归属估计。两项数据都不能确定多少密钥已遗失。冻结、销毁或设置迁移期限会牵涉所有权争议。 [Glassnode 结构性敞口分析](https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/) · [HRF 研究](https://hrf.org/latest/the-quantum-threat-to-bitcoin/)
+- **Taproot 的输出密钥公开可见。** P2PKH 或 P2WPKH 的未花费输出通常只公开公钥哈希，前提是其公钥尚未在别处暴露。P2TR 在创建时就公开输出密钥。BIP-360 提议用 P2MR 承诺脚本树，去掉直接密钥花费路径，以降低这种长期暴露。它仍是草案，添加后量子签名及旧输出的迁移另有工作。 [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
+- **治理需要协调升级和遗留资产处理。** 比特币尚无统一部署时间表。BIP-361 就迁移和旧签名退役提出信息性草案。Fireblocks 的 PQB 研究格式与现有共识兼容，约 **3 美元**为每次花费的 GPU 计算成本估计，矿工费另计。普通节点通常不会中继该格式，需要接受它的矿工参与。Coinbase 已召集研究者与开发者讨论迁移，Adam Back 公开倾向于先提供可选保护。 [BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki) · [Fireblocks PQB](https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch) · [Coinbase 迁移讨论](https://www.coinbase.com/blog/bitcoins-progress-towards-post-quantum-security) · [Adam Back 访谈报道](https://www.coindesk.com/tech/2026/04/16/bitcoin-s-quantum-debate-splits-as-adam-back-pushes-optional-upgrades-over-forced-freeze)
+
+比特币的工作量证明依赖 SHA-256。Grover 算法在理想的通用搜索模型下提供平方根级加速，实际挖矿优势还取决于运行和竞争条件。签名的风险来自不同的数学难题。仍能控制密钥的用户可以检查输出类型、避免地址复用并减少长期公钥暴露，无法联系所有者的历史资产仍要靠网络协调处理。 [Google Quantum AI 等的威胁分析](https://arxiv.org/abs/2603.28846)
+
+## 三、以太坊的多层迁移
+
+以太坊要同时管理执行层账户、PoS 验证者、合约权限和数据验证。这些系统共用部分密码原语，但迁移的对象与部署路径不同。
+
+- **执行层。** 11 月研究以余额至少 **0.1 ETH** 的 **445 万个 EOA** 为迁移模拟样本，其中包含尚未暴露公钥的账户。按研究设定，若所有账户都提前登记后量子密钥，估计约 **29.4 天**。若均在旧签名停用后恢复，并按每批 **4 个账户**处理，估计约 **235 天**。这些时间依赖模型中的链上空间、成本和采用方式。 [账户迁移研究](https://arxiv.org/html/2611.25663v2)
+- **共识层。** 以太坊验证者使用 BLS 签名，配对所依赖的离散对数难题也面临 Shor 算法的长期威胁。风险涉及验证者身份与投票完整性，其网络影响取决于受影响验证者的范围。路线草案的 I 阶段拟允许登记后量子验证者密钥，与 BLS 并行。J 阶段拟为执行层加入后量子签名预编译。 [Ethereum 后量子路线图](https://pq.ethereum.org/)
+- **合约及桥。** 合约代码没有自己的私钥，管理员、多签成员、预言机、跨链桥和部分 L2 排序器却可能依赖量子脆弱的签名。发行、冻结与升级等高权限动作也需各自盘点授权和密钥。单独更新用户钱包无法覆盖这一层。 [Google Quantum AI 等的区块链风险评估](https://arxiv.org/abs/2603.28846)
+- **数据层。** 以太坊的 KZG 承诺依赖配对体系，长期也要替换。路线草案在 L 阶段安排后量子验证者投票、实时共识证明和 leanVM，在 M 阶段安排后量子签名聚合与后量子数据块。迁移还要与使用这些证明及数据接口的 L2 协调。 [Ethereum 后量子路线图](https://pq.ethereum.org/)
+
+ERC-4337 允许合约账户自定义验证方式。已部署的 EIP-7702 允许 EOA 委托代码，但委托授权仍依赖 ECDSA。EIP-8288 是拟用递归 STARK 聚合签名和证明的草案。11 月的账户迁移论文则研究先登记后量子密钥、逐步退役旧签名、用零知识证明支持恢复的方案。账户验证的可编程性给了以太坊更灵活的迁移工具，也扩大了错误授权、恶意委托和客户端协调的成本。 [ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) · [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) · [EIP-8288](https://eips.ethereum.org/EIPS/eip-8288) · [以太坊安全指引](https://ethereum.org/security/) · [账号恢复研究](https://arxiv.org/abs/2611.25663)
+
+## 四、两条链的迁移进度
+
+以太坊从早期 PoS 设计开始研究密码替换，现在公开了按层拆解的路线草案。比特币也有具体提案，主要争议集中在何时启用新输出、如何处理未迁移的币。路线进度、已部署的能力和预计完成时间应分别比较。
+
+| 维度 | 比特币 | 以太坊 |
+| --- | --- | --- |
+| 路线图 | 社区草案与独立研究，尚无统一部署路线图 | pq.ethereum.org 列出 I、J、L、M 等规划阶段，标签和安排可能变化 |
+| 目标时间 | 截至观察日无已承诺的部署日期 | 9 月提出 2029 年底的 L1 三层目标。Drake 提议 2028 年底。基金会 12 月表态争取在 2027 年底前实现后量子安全 |
+| 共识层 | PoW 依赖 SHA-256，签名治理独立处理 | PoS 验证者需替换 BLS 签名 |
+| 执行层 | P2MR 规范草案，既有 UTXO 仍需迁移路径 | 合约账户支持可编程验证，EOA 的旧签名退出仍待协调 |
+| 迁移工具 | BIP-360、BIP-361 草案和 Fireblocks PQB 研究格式 | 已部署的账户工具、EIP-8288 草案、后量子密钥登记与 ZK 恢复研究 |
+| 治理取向 | 保护向后兼容，扩大规则变更需较广的协调 | 多团队、分层推进，升级依赖更多接口协同 |
+| 主要难点 | 无法自行移动的旧输出，何时停用旧签名 | 账户、验证者、数据层及应用部署范围广，进度可能不同 |
+
+9 月的 **2029 年底**目标覆盖 L1 执行、共识和数据三层。11 月更新记录了 Justin Drake 的 **2028 年底**提议，基金会当时仍以 2029 为内部时间表。Drake 后来提到更广的后量子与 AI 相关里程碑暂排在 **2028 年中**的 I 阶段。基金会 **12 月 2 日**表示将争取在 **2027 年底前**实现以太坊的后量子安全，同时维持安全性、活性和去中心化。该表态没有公布各叉的交付清单或账户迁移截止日。目前还应追踪部署范围。基金会 FAQ 的 **8–12 年**是说明迁移为何需要提前准备的假设，Scott Aaronson 的 **2028 年美国大选前**则指可能实现小规模容错 Shor 演示。实用规模的 CRQC 何时可用仍不确定。若时间窗口压缩，任何尚未上线的方案都面临协调压力。若威胁更晚出现，比特币的审慎升级可能有更充分的时间，以太坊则仍需协调更多层。 [Ethereum Foundation 9 月路线图](https://blog.ethereum.org/2026/09/07/protocol-priorities) · [11 月进度更新](https://blog.ethereum.org/2026/11/23/pqai-0) · [Drake 11 月 30 日更新](https://x.com/drakefjustin/status/2127538864520671319) · [基金会 12 月 2 日表态](https://x.com/ethereumfndn/status/2128199550837948711) · [Ethereum FAQ](https://pq.ethereum.org/#faq) · [Aaronson 澄清](https://scottaaronson.blog/?p=9344)
+
+横向看，Solana 的公开计划把主网资产保护的阶段性目标定为 **2027 年 3 月 31 日**，重点是登记后量子备用密钥。Ripple 公布的 **2028 年**目标指 XRP Ledger 的后量子签名迁移。不同项目的里程碑覆盖范围不同，日期适合跟踪各自进度。 [Solana 公告](https://x.com/solana/status/2128392754850054634) · [Ripple 的 XRPL 路线图](https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/)
+
+## 五、价格是否反映准备度
+
+用 Binance 同一市场与同一 UTC 取样方式比较，**2026 年 12 月 3 日**标为 **09:30 UTC** 的 5 分钟 K 线收盘，BTC 为 **55,288.26 USDT**，ETH 为 **1,561.54 USDT**。24 小时 BTC 跌 **7.6%**、ETH 跌 **6.6%**，ETH/BTC 约升 **1.1%**。90 天 BTC 跌 **31.8%**、ETH 跌 **38.2%**，ETH/BTC 约跌 **9.4%**。这里的 ETH/BTC 由两条 USDT 报价折算。一个交易日的小幅相对强势和较长窗口的跑输，都无法单独识别市场是否给后量子准备度定价。可对照[比特币的同日行情复盘](/zh-CN/blog/bitcoin-quantum-risk-market-selloff-q-day)。 [Binance BTC/USDT 同批报价](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1796290200000&limit=1) · [Binance ETH/USDT 同批报价](https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1796290200000&limit=1)
+
+1. **短期，数周至数月。** 量子消息可能触发既有仓位去杠杆。ETH 的市场 beta、资金流向和它需要迁移的层数，也会影响相对表现。我不会仅凭 ETH 有后量子路线图就做多 ETH/BTC。
+2. **中期，2027–2029 年。** 若实用规模的 CRQC 时间表有可信的前移，或比特币的迁移治理进展滞后，ETH 更早部署的部分才可能获得相对溢价。同样的消息也会使市场重新评估 BLS、合约权限和桥的暴露，结果取决于具体部署。
+
+我会跟踪四项变化。
+
+1. 是否有适用于现行 secp256k1 参数、经独立核验的实证突破。
+2. BIP-360 及后续迁移设计能否从草案进入协议共识。
+3. 以太坊 I、J 等阶段是否确实部署，以及实现了哪些后量子保护。
+4. 在多个量子消息窗口里，ETH/BTC 是否出现可持续的相对强势。
+
+## 结论
+
+两条链的用户签名面临共同的椭圆曲线风险。比特币的难点集中在旧输出、无法主动迁移的持仓和升级治理。以太坊有更细的迁移路线，风险却延伸到执行、共识、数据和应用。按目前能复核的样本，比特币可见公钥敞口的美元规模更大，以太坊执行层样本的暴露占比更高。短期两者仍会受市场流动性影响。中期如果以太坊按计划交付各层的保护，其相对风险才有望下降。
+
+BTC 持有者可以先核对输出类型和地址复用情况，关注 P2MR 和旧签名迁移。ETH 持有者可以关注验证者与执行层实际部署，并确认 EIP-7702 的委托对象和授权范围。对相对价值交易，我会把可独立核验的技术证据、实际部署和持续价格反应放在标题消息之前。广义的后量子迁移背景见[同日 Q-Day 专题](/zh-CN/blog/q-day-quantum-ai-cryptographic-transition)。

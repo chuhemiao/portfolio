@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "n_candidates": 36,
+    "n_rename": 15,
+    "n_cohesion": 14,
+    "n_colon": 7,
+    "n_iso3": 0,
+    "truncated": false
+  },
+  "rename": [
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 15,
+      "para": "真正过桥的是 1.38 亿枚，而它解锁的是以太坊上的真实 APE。 攻击者通过官方 LayerZero OFT 把 1.38 亿枚 ApeChain 余额跨回以太坊；这一步烧掉 ApeChain 上的对应余额，同时从以太坊的 ApeCoin Staking 合约释放 1.38 亿枚真实 APE。按事发时约 $0.0715 的价格，名义价值约 987 万美元；攻击者随后通过 CoW、LI.FI、Uniswap 等分批卖出，最终换得约 4,432 ETH（PeckShield 估算约 730 万美元）。另外 1.30 亿枚被团队冻结在 ApeChain 上。Figge 事件更新 Odaily PeckShield",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "跨链余额和释放的以太坊代币是两种账本概念，数量相同不构成重命名。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 24,
+      "para": "容易混淆的两个点。 第一，“2.68 亿枚凭空多出”是 ApeChain 账本口径，不是以太坊 ERC-20 的总供应；后者始终是 10 亿枚。第二，跨链抛售的 1.38 亿枚是真实 APE，攻击者是用“虚假的 ApeChain 余额”去解锁“真实的以太坊抵押品”——这是一次抵押品释放攻击，并不是在以太坊上增发新币。这个区别决定了“谁承担稀释”的答案。",
+      "label": "2组",
+      "confidence": "中",
+      "reason": "把 ApeChain 的超额账面量换称虚假余额，并把已有真实 APE 换称以太坊抵押品。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 28,
+      "para": "从供应会计看，2.68 亿枚的窟窿被两边同时补上，最终回到 10 亿枚。 Figge 在事发当天给出的说法是：跨链流通量约 12.6 亿枚，其中 2.68 亿枚没有背书；冻结在 ApeChain 的约 1.30 亿枚“将从供应中移除”，跨链到以太坊的 1.38 亿枚由 Yuga 从公司金库拿出 1.38 亿枚 APE 补足。两者相加正好是 2.68 亿枚。12.6 亿是事件高峰时的临时总额，并非新的 10 亿枚总供应；清理完成后，跨链抵押关系恢复到 1:1。Figge ChainCatcher",
+      "label": "1组",
+      "confidence": "中",
+      "reason": "「2.68 亿枚的窟窿」随后表述为「2.68 亿枚没有背书」。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 30,
+      "para": "真正买单的是 Yuga 的公司持仓，并未转嫁给普通持币者。 按 APE 代币分配表，Yuga Labs 名下配额为 1.5 亿枚（另有创始人 8,000 万枚）；1.38 亿枚相当于公司配额的 92%。按事发时价格约合 987 万美元，按当前价约合 727 万美元。这是存量转移——Yuga 把自有 APE 放进抵押池，并没有增发新币让所有人按比例摊薄。",
+      "label": "1组",
+      "confidence": "中",
+      "reason": "「公司持仓」随后称为「自有 APE」，同指拟用于补足的公司资产。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 32,
+      "para": "持币者承担的是市值折价，并非每枚 APE 的稀释。 APE 从 12 月 1 日收盘 $0.0713 跌到 12 月 3 日盘中 $0.0527，市值从约 7,130 万美元降至 5,270 万美元，蒸发约 1,860 万美元。这个数字大于被盗的 987 万美元，但它是 mark-to-market 的估值损失，并非供应增加导致的持有比例下降；其中还混有大盘因素（ETH 同期 24 小时 -6.5%）和流动性冲击，不能全部归因于本次事件。NewsBTC 也提醒，单日价格变动无法单独归因于漏洞。",
+      "label": "2组",
+      "confidence": "中",
+      "reason": "由市值折价换为市值蒸发，随后改称 mark-to-market 的估值损失。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 41,
+      "para": "这个结论有三个前提。 第一，1.30 亿枚必须真的移除出供应；第二，Yuga 的 1.38 亿枚必须真的进入质押或桥的抵押池；第三，Yuga 不能用代币分配表中 4.7 亿枚的 Treasury 配额来“报销”这笔支出。前两条目前是承诺，还不是已完成的链上交易；第三条目前没有证据，但一旦发生，成本就从 Yuga 的资产负债表转移到 Treasury，持币者才真正成为稀释的承担者。这是最需要盯的“第二只靴子”。",
+      "label": "1组",
+      "confidence": "中",
+      "reason": "围绕公司的同一补足支出从「报销这笔支出」换到「成本转移」。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 47,
+      "para": "但对持币者而言，代币就是负债本身，链只是铸造权限的所在。 APE 在 ApeChain 上是原生 gas 资产，其跨链余额的 1:1 背书由桥和质押合约维护；当链的记账可以被单笔交易放大 2.68 亿倍时，被侵犯的正是“代币的稀缺性”这一核心属性。把责任划给“链”而非“代币”，在法律或技术归因上或许更准确，但它无法回答市场真正关心的问题：谁来保证跨链的 1:1？答案是 Yuga 的资产负债表和一条仍在停机中的 L2，而不是代币合约的可信中立性。这反而强化了“APE 并非 trust-minimized 资产”的印象。",
+      "label": "1组",
+      "confidence": "中",
+      "reason": "把作为持仓标的的 APE 换称负债本身，遮蔽代币与跨链背书的区别。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 49,
+      "para": "更微妙的是，官方叙事把“链”和“代币”切开，却把“兜底”集中到了 Yuga 身上。 修复靠 Caldera，冻结靠 sequencer，赔偿靠 Yuga 金库，追赃靠 SEAL911 和交易所——这条链条上的每一个环节都是中心化或半中心化的。对持币者来说，这意味着 APE 的“链上核心资产”地位并非由代码保证，而是由一组可被暂停、可被冻结、可被补足的操作者保证的。这是本次事件最深层的信任损伤。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "操作者、环节、资金和权限是不同角色。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 53,
+      "para": "ApeChain 在事发前经济基础已经非常薄弱。 截至 12 月 1 日，ApeChain 过去 30 天手续费收入仅约 9,700 美元，DeFi TVL 约 164 万美元，稳定币供应约 28 万美元。对照 APE 约 5,270 万美元的市值，市值/TVL 约 32 倍，市值/年化手续费约 450 倍——APE 的价格从来不是由 ApeChain 的费用流或 TVL 支撑的，而更多是 BAYC/IP 的品牌溢价和 NFT beta。Odaily",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "手续费、TVL、供应与品牌溢价各自对应不同指标。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 55,
+      "para": "价格在事故前已经处于结构性下行。 13 周前 APE 还在 $0.1325，12 月 1 日已跌到 $0.0713（约 -46%）；当前 $0.0527，较 13 周前 -60%。30 天跌幅 51.4%，7 天跌幅 27.3%，距 2022 年 4 月 $26.70 的历史高点跌去 99.8%。事故只是加速了这个下行趋势：12 月 2 日单日从 $0.0713 跌到 $0.0574（-19.5%），12 月 3 日盘中最低 $0.05103，创历史新低。市场在漏洞之前就已经在给 ApeChain 的叙事打折；漏洞让打折变成了恐慌。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "暴跌与长期下行共用价格序列，比较的日期和期间不同。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 57,
+      "para": "“原生收益”曾是 ApeChain 相对以太坊持有 APE 的主要差异化，现在它成了最大的攻击面。 持有者把 APE 放在 ApeChain 上，图的是 gas 功能、原生收益和跨链便利；这次漏洞恰恰发生在这三个卖点的交汇处。链停摆后，sequencer 关闭、LayerZero DVN 被限流、CCIP/LiFi 桥关闭、CEX 充值停止、做市商撤走流动性——APE 的“可跨链、可生息、可交易”三个属性同时被切断。对一条以 APE 为核心资产的链来说，这比 987 万美元的账面损失更伤。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "原生收益、跨链便利和 gas 支付是并列用途。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 59,
+      "para": "但也要看到，这是小链的“幸运”。 ApeChain 的 DeFi TVL 只有 164 万美元，2.68 亿枚虚假余额没有在链上大规模抵押或借贷，1.30 亿枚又被迅速冻结；如果这是一条 TVL 几十亿美元的链，后果会严重得多。APE 的代币合约、10 亿枚固定供应、全解锁状态都没有被破坏，链也可以修复后重启。所以更准确的判断是：APE 的“核心资产”地位没有被这一事件摧毁，但它被证明是建立在一个极小的经济基础和一个中心化兜底之上的；事故把这层脆弱性提前定价了。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "链上 TVL、小链效应、总量是不同事实。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 63,
+      "para": "把两个问题分开看，答案会更清楚。 在供应层面，2.68 亿枚的窟窿由 1.30 亿枚移除 + 1.38 亿枚 Yuga 金库补足，10 亿枚总供应最终不变；被消耗的是 Yuga 的公司持仓（接近其 1.5 亿枚配额的 92%），并非普通持币者。所以“持币者独自承受稀释”这个判断，在会计上不成立。但在估值层面，持币者承担了约 1,860 万美元的市值蒸发和 APE 作为“链上核心资产”的信誉折价——这是市场对 ApeChain 安全性与前景的重新定价。",
+      "label": "1组",
+      "confidence": "中",
+      "reason": "同一持仓价值下降先以市值蒸发表述，句末换成重新定价。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 65,
+      "para": "真正的风险在“承诺能否兑现”和“成本会不会转移”。 截至 12 月 3 日上午，1.30 亿枚的移除和 1.38 亿枚的补足都还没有变成可验证的链上交易；ApeChain 的 sequencer 也还没有重启。未来 24 小时的看点是 12 月 4 日 18:00 UTC 的白帽通牒截止；如果攻击者不返还资金，Yuga 就要独自承担这笔损失。如果两步清理兑现，事件就是一次由 Yuga 资产负债表吸收的链级事故；如果 1.30 亿枚没有移除、或 Yuga 后续通过 4.7 亿枚 Treasury 配额补偿自己，成本就会转嫁给持币者——那时“独自承受稀释”才会从修辞变成事实。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "移除、补足、停机和成本转移各指不同事件或条件。"
+    },
+    {
+      "type": "rename",
+      "file": "baseline.zh-CN.md",
+      "line": 67,
+      "para": "底线判断： 这并非一场“持币者被增发收割”的典型稀释，而是一场“链级铸币权失守 + 中心化兜底”的信任事故。APE 仍然是 ApeChain 的 gas 与治理资产，但它作为“核心资产”的可靠性，取决于三件事：1.30 亿枚是否真移除、1.38 亿枚是否真补足、ApeChain 能否在重启后用真实的费用和 TVL（而不是 Yuga 的金库）证明自己。在这三件事落地之前，APE 的折价就是市场对“单点 sequencer + 单点收益模块 + 单点兜底”的合理定价。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "供应处置、重启、费用与市场估值相互关联，各有明示口径。"
+    }
+  ],
+  "cohesion": [
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 24,
+      "prev_tail": "Figge 事件更新 Odaily PeckShield",
+      "next_head": "容易混淆的两个点",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "抽取的前段末句只有来源标签，独立候选缺少原判断。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 28,
+      "prev_tail": "这个区别决定了“谁承担稀释”的答案",
+      "next_head": "从供应会计看，2.68 亿枚的窟窿被两边同时补上，最终回到 10 亿枚",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "由异常余额与原生代币的区别进入供应对账。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 30,
+      "prev_tail": "Figge ChainCatcher",
+      "next_head": "真正买单的是 Yuga 的公司持仓，并未转嫁给普通持币者",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "抽取的前段末句只有来源标签，独立候选缺少原判断。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 32,
+      "prev_tail": "这是存量转移——Yuga 把自有 APE 放进抵押池，并没有增发新币让所有人按比例摊薄",
+      "next_head": "持币者承担的是市值折价，并非每枚 APE 的稀释",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从公司补足情景转到持币者的市值变化。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 41,
+      "prev_tail": "NewsBTC 也提醒，单日价格变动无法单独归因于漏洞",
+      "next_head": "这个结论有三个前提",
+      "label": "有关但转换突然",
+      "confidence": "高",
+      "reason": "从价格原因的限定转到拟兑现条件。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 47,
+      "prev_tail": "这是最需要盯的“第二只靴子”",
+      "next_head": "但对持币者而言，代币就是负债本身，链只是铸造权限的所在",
+      "label": "表面有连接词实际关系不清",
+      "confidence": "高",
+      "reason": "「但」未清楚对应前段关于 Treasury 成本的未决条件。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 49,
+      "prev_tail": "这反而强化了“APE 并非 trust-minimized 资产”的印象",
+      "next_head": "更微妙的是，官方叙事把“链”和“代币”切开，却把“兜底”集中到了 Yuga 身上",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "集中兜底解释为何跨链资产依赖操作者。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 53,
+      "prev_tail": "这是本次事件最深层的信任损伤",
+      "next_head": "ApeChain 在事发前经济基础已经非常薄弱",
+      "label": "有关但转换突然",
+      "confidence": "高",
+      "reason": "从运营信任转到链上经济体量。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 55,
+      "prev_tail": "Odaily",
+      "next_head": "价格在事故前已经处于结构性下行",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "抽取的前段末句只有来源标签，独立候选缺少原判断。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 57,
+      "prev_tail": "漏洞让打折变成了恐慌",
+      "next_head": "“原生收益”曾是 ApeChain 相对以太坊持有 APE 的主要差异化，现在它成了最大的攻击面",
+      "label": "有关但转换突然",
+      "confidence": "高",
+      "reason": "截取内容从市场情绪切到收益机制，缺少与前句之间的明确论证关系。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 59,
+      "prev_tail": "对一条以 APE 为核心资产的链来说，这比 987 万美元的账面损失更伤",
+      "next_head": "但也要看到，这是小链的“幸运”",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "先描述流动性损害，随后讨论为何损失范围可能受小规模限制。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 63,
+      "prev_tail": "事故把这层脆弱性提前定价了",
+      "next_head": "把两个问题分开看，答案会更清楚",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从提前定价过渡到供给和估值两个影响。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 65,
+      "prev_tail": "但在估值层面，持币者承担了约 1,860 万美元的市值蒸发和 APE 作为“链上核心资产”的信誉折价——这是市场对 ApeChain 安全性与前景的重新定价",
+      "next_head": "真正的风险在“承诺能否兑现”和“成本会不会转移”",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从贴现和承担主体回到未落实的条件。"
+    },
+    {
+      "type": "cohesion",
+      "file": "baseline.zh-CN.md",
+      "line": 67,
+      "prev_tail": "如果 1.30 亿枚没有移除、或 Yuga 后续通过 4.7 亿枚 Treasury 配额补偿自己，成本就会转嫁给持币者——那时“独自承受稀释”才会从修辞变成事实",
+      "next_head": "底线判断： 这并非一场“持币者被增发收割”的典型稀释，而是一场“链级铸币权失守 + 中心化兜底”的信任事故",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "由条件性的社区成本切回最终的可靠性判断。"
+    }
+  ],
+  "colon": [
+    {
+      "type": "colon",
+      "file": "baseline.zh-CN.md",
+      "line": 47,
+      "colon_before": "其跨链余额的 1",
+      "colon_after": "1 背书由桥和质押合约维护；当链的记账可以被单笔交易放大 2.68 亿倍时，被侵犯的正是“代币的稀缺性”这一核心属性。把",
+      "sentence": "**但对持币者而言，代币就是负债本身，链只是铸造权限的所在。** APE 在 ApeChain 上是原生 gas 资产，其跨链余额的 1:1 背书由桥和质押合约维护；当链的记账可以被单笔交易放大 2.68 亿倍时，被侵犯的正是“代币的稀缺性",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "冒号用于表示 1:1 抵押比例。"
+    },
+    {
+      "type": "colon",
+      "file": "baseline.zh-CN.md",
+      "line": 47,
+      "colon_before": "但它无法回答市场真正关心的问题",
+      "colon_after": "谁来保证跨链的 1:1？答案是 Yuga 的资产负债表和一条仍在停机中的 L2，而不是代币合约的可信中立性。这反而强化了",
+      "sentence": "**但对持币者而言，代币就是负债本身，链只是铸造权限的所在。** APE 在 ApeChain 上是原生 gas 资产，其跨链余额的 1:1 背书由桥和质押合约维护；当链的记账可以被单笔交易放大 2.68 亿倍时，被侵犯的正是“代币的稀缺性",
+      "label": "其他正文冒号",
+      "confidence": "高",
+      "reason": "引出市场关注的问题，冒号前没有给该问题的结论。"
+    },
+    {
+      "type": "colon",
+      "file": "baseline.zh-CN.md",
+      "line": 55,
+      "colon_before": "事故只是加速了这个下行趋势",
+      "colon_after": "12 月 2 日单日从 $0.0713 跌到 $0.0574（-19.5%），12 月 3 日盘中最低 $0.05103",
+      "sentence": "**价格在事故前已经处于结构性下行。** 13 周前 APE 还在 $0.1325，12 月 1 日已跌到 $0.0713（约 -46%）；当前 $0.0527，较 13 周前 -60%。30 天跌幅 51.4%，7 天跌幅 27.3%，距",
+      "label": "结论提示",
+      "confidence": "高",
+      "reason": "冒号前先说事故加速下行，后列出两日价格变化。"
+    },
+    {
+      "type": "colon",
+      "file": "baseline.zh-CN.md",
+      "line": 59,
+      "colon_before": "所以更准确的判断是",
+      "colon_after": "**APE 的“核心资产”地位没有被这一事件摧毁，但它被证明是建立在一个极小的经济基础和一个中心化兜底之上的；事故把这层",
+      "sentence": "**但也要看到，这是小链的“幸运”。** ApeChain 的 DeFi TVL 只有 164 万美元，2.68 亿枚虚假余额没有在链上大规模抵押或借贷，1.30 亿枚又被迅速冻结；如果这是一条 TVL 几十亿美元的链，后果会严重得多。AP",
+      "label": "其他正文冒号",
+      "confidence": "高",
+      "reason": "「所以更准确的判断是」只预告结论。"
+    },
+    {
+      "type": "colon",
+      "file": "baseline.zh-CN.md",
+      "line": 65,
+      "colon_before": "未来 24 小时的看点是 12 月 4 日 18",
+      "colon_after": "00 UTC 的白帽通牒截止；如果攻击者不返还资金，Yuga 就要独自承担这笔损失。如果两步清理兑现，事件就是一次由 Y",
+      "sentence": "**真正的风险在“承诺能否兑现”和“成本会不会转移”。** 截至 12 月 3 日上午，1.30 亿枚的移除和 1.38 亿枚的补足都还没有变成可验证的链上交易；ApeChain 的 sequencer 也还没有重启。未来 24 小时的看点",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "冒号用于表示 UTC 时间 18:00。"
+    },
+    {
+      "type": "colon",
+      "file": "baseline.zh-CN.md",
+      "line": 67,
+      "colon_before": "**底线判断",
+      "colon_after": "** 这并非一场“持币者被增发收割”的典型稀释，而是一场“链级铸币权失守 + 中心化兜底”的信任事故。APE 仍然是 A",
+      "sentence": "**底线判断：** 这并非一场“持币者被增发收割”的典型稀释，而是一场“链级铸币权失守 + 中心化兜底”的信任事故。APE 仍然是 ApeChain 的 gas 与治理资产，但它作为“核心资产”的可靠性，取决于三件事：1.30 亿枚是否真移",
+      "label": "标题时间比例元数据或版式用途",
+      "confidence": "高",
+      "reason": "「底线判断」是版式标签。"
+    },
+    {
+      "type": "colon",
+      "file": "baseline.zh-CN.md",
+      "line": 67,
+      "colon_before": "取决于三件事",
+      "colon_after": "1.30 亿枚是否真移除、1.38 亿枚是否真补足、ApeChain 能否在重启后用真实的费用和 TVL（而不是 Yug",
+      "sentence": "**底线判断：** 这并非一场“持币者被增发收割”的典型稀释，而是一场“链级铸币权失守 + 中心化兜底”的信任事故。APE 仍然是 ApeChain 的 gas 与治理资产，但它作为“核心资产”的可靠性，取决于三件事：1.30 亿枚是否真移",
+      "label": "空转提示",
+      "confidence": "高",
+      "reason": "「取决于三件事」在此用于引出三项观察清单。"
+    }
+  ],
+  "iso3": []
+}

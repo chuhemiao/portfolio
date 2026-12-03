@@ -1,0 +1,166 @@
+--- baseline.zh-CN.md
++++ renaiss-courtyard-collectible-rwa-business-models.mdx (title and body)
+@@ -1,104 +1,102 @@
+-# Renaiss vs Courtyard：收藏品 RWA 的两种生意
++# Renaiss 与 Courtyard 的收藏品 RWA 生意
+ 
+ ## TL;DR
+ 
+-两者都把评级卡 1:1 代币化，但商业模式几乎相反：**Courtyard 是“卡包零售 + 单一信任金库 + 即时回购”的消费级市场，Renaiss 是“Gacha + 分布式金库 + 收益、杠杆、指数”的收藏品金融层**。
++两家都让评级卡与链上代币 1:1 对应。**Courtyard 以卡包零售为主，用集中金库、二级市场和即时回购服务收藏者。Renaiss 从 Gacha 起量，以分布式金库为底座，把卡牌交易延伸到 Earn，并探索杠杆和指数产品。**
+ 
+-规模上 Courtyard 领先约一个量级：累计 DEX 成交 **$708M**、累计费用 **$67.6M**、30 天费用 **$1.89M**；Renaiss 累计平台收入 **$30M**（2026-08，毛口径）、注册用户 **26 万+**，但第三方可核实的累计成交仅 **$10M+**（2026-04）。
++已披露的数据里，Courtyard 的成交规模更大。DefiLlama 记录了 **$708.1M** 累计 DEX 成交额、**$67.6M** 累计费用和 **$1.89M** 近 30 天费用。Renaiss 在 2026 年 8 月宣布累计平台收入超过 **$30M**，原稿按毛口径理解。其 6 月披露用户超 **26 万**，4 月报道引述累计成交破 **$10M**。统计窗口和范围不同，规模差距只能作方向性判断。 [DefiLlama](https://defillama.com/protocol/courtyard) · [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html) · [4 月成交报道](https://www.kucoin.com/news/flash/renaiss-protocol-platform-volume-surpasses-10m-30-day-growth-hits-131-5) · [KuCoin 转述的收入与 Proof of Fair](https://www.kucoin.com/news/flash/renaiss-platform-revenue-surpasses-30m-launches-first-fairness-verification-standard-for-blind-box-draws)
+ 
+-核心差异在于**谁承担价格风险**：Courtyard 让买家承担，平台只做短周期、可调整的回购报价；Renaiss 通过 Earn 给卖家一个 **90% FMV 保底 + 最高 48% APY** 的 60 天退出，平台或资金池承担卡价下跌的库存风险。Renaiss 的上限更高，资产负债表风险也更大。
++**定价时点决定谁承担跌价风险。** Courtyard 每次开包后按当时的公允市价（FMV）报价，用户持卡时承担价格变动，平台接手后承担库存风险。Renaiss Earn 的 **60 天、48% APY** 档按质押日估值结算，售出才支付 **90% FMV** 加已赚收益。到期未售，持有人可取回卡及已赚收益。固定成交结算价加上计息承诺，会增加 Renaiss 扩大业务时的现金支出与库存周转压力。 [Courtyard 回购说明](https://help.courtyard.io/en/articles/11955231-understanding-buyback-offers) · [Renaiss Earn](https://www.renaiss.xyz/earn)
+ 
+ ---
+ 
+-## 模式拆解：电商 vs 金融基础设施
++## 卡包零售与收藏品金融
+ 
+-Courtyard 卖的是“卡”，Renaiss 卖的是“卡的流动性”；前者是收藏品电商，后者更接近收藏品的做市商与结构化产品平台。
++Courtyard 把卡包、交易和实物赎回放在同一市场。Renaiss 在卡牌交易上增加卖方流动性，向做市和结构化产品延伸。
+ 
+-Courtyard 的闭环是：用户把卡寄到 Brink's 金库 → 铸造成 NFT → 在 Vending Machine 抽包或二级市场买卖 → 想要实物就销毁 NFT 赎回。它的收入来自卡包销售、市场费率、回购价差和赎回处理费。([Courtyard 官网](https://courtyard.io/about)、[赎回文档](https://docs.courtyard.io/courtyard/logistics-and-legal/asset-redemption-and-shipping))
++Courtyard 把入库的评级卡铸成 NFT。买家可在 Vending Machine 抽包，或在二级市场交易。用户申请实物赎回后，由平台完成身份核验、配送和 NFT 销毁。卡包销售是主要收入来源，回购价差随库存处置变化。帮助中心给出的自家点对点市场费率为 0%，赎回处理费可在需求高峰加收。 [Courtyard 官网](https://courtyard.io/about) · [赎回与配送文档](https://docs.courtyard.io/courtyard/logistics-and-legal/asset-redemption-and-shipping) · [Courtyard 回购说明](https://help.courtyard.io/en/articles/11955231-understanding-buyback-offers)
+ 
+-Renaiss 的闭环是：独立金库和卡店成为验证节点 → 卡牌 1:1 上链 → Gacha 抽卡或二级市场交易 → 卖家可以通过 Earn 质押卡牌、挂售生息 → 平台再往上叠加杠杆和指数产品。它的收入来自 Gacha 流水、市场费率、Earn 价差和结构化管理费。([Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html))
++RenaissOS 让独立金库和卡店作为验证节点，通过多签为卡牌托管状态作证。卡牌 1:1 上链后可进入 Gacha 或二级市场，持有人可把合资格卡放入 Earn 挂售并计息。卡包流水支撑当前业务。市场费、Earn 价差与指数或结构化产品管理费属于原稿分析的变现路径，单项收入和费率缺乏完整披露。杠杆引擎是融资稿介绍的设计方向。 [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html) · [Renaiss Earn](https://www.renaiss.xyz/earn) · [Renaiss 与 Asseto 合作公告](https://x.com/renaissxyz/status/2125925519334191389)
+ 
+ | 维度 | Courtyard | Renaiss |
+-|---|---|---|
+-| 模式原型 | 消费级卡包零售 + 二级市场 + 金库 | 收藏品金融网络：Gacha + 流动性/收益 + 指数 |
++| --- | --- | --- |
++| 商业模式 | 卡包零售、二级市场与集中金库 | Gacha、卖方流动性与收益产品，向指数延伸 |
+ | 链 | Polygon PoS | BNB Chain |
+-| 托管 | Brink's 特拉华金库，保险，免费入库 | RenaissOS：独立金库/卡店为验证节点，多签共管 |
+-| 代币化单位 | 单卡 NFT，1:1 实物，赎回即销毁 | 单卡 NFT + 金库/指数结构化产品 |
+-| 一级需求 | Vending Machine，100+ 卡包，十余品类 | Gacha 盲盒，Pokémon 为主，Binance Wallet 分发 |
+-| 流动性工具 | 二级市场 + 按 FMV 的即时回购报价 | 二级市场 + Earn（60 天锁仓，最高 48% APY，90% FMV 保底）+ 杠杆引擎 |
+-| 变现 | 卡包销售、市场费率、回购价差、赎回处理费 | Gacha 流水、市场费率、Earn 价差、指数/结构化管理费 |
+-| 地理/客群 | 美国/全球，信用卡+加密支付，主流收藏者 | 亚洲为主（韩台日东南亚），加密原生用户 |
++| 托管 | 特拉华州自营金库，免费保管和保险。外部寄卡暂缓 | RenaissOS 让独立金库、卡店作为验证节点，多签共管 |
++| 代币化单位 | 1:1 单卡 NFT，实物赎回时销毁 | 1:1 单卡 NFT，拟以托管组合为基础开发指数产品 |
++| 一级需求 | Vending Machine，100 多个卡包，十余品类 | Pokémon 为主的 Gacha，接入 Binance Wallet |
++| 流动性工具 | 二级市场，基于 FMV 的即时回购 | 二级市场与 Earn。60 天档为 48% APY，售出按质押日 FMV 的 90% 结算。另有杠杆引擎设计 |
++| 变现 | 卡包销售与回购价差。自家点对点市场为 0% 费率，处理费随赎回需求加收 | Gacha 流水。市场费、Earn 价差及指数或结构化管理费是潜在收入 |
++| 客群 | 以美国起步，覆盖全球收藏者，支持银行卡及加密资金渠道 | 融资稿称韩国、台湾、日本及东南亚用户活跃，分发偏加密原生 |
+ 
+-## 托管与流动性：谁承担价格风险
++## 托管与流动性如何分配风险
+ 
+-Courtyard 的信任来自“单点”，Renaiss 的信任来自“网络”，这决定了两个平台完全不同的风险曲线。
++Courtyard 由一处金库统一执行保管及发货。Renaiss 把这些职责分给不同节点，托管风险随之分散到各节点的执行上。
+ 
+-Courtyard 把卡集中在 Brink's 的特拉华金库，保险覆盖，入库免费，赎回时销毁 NFT 并支付运费和税费；据 DefiLlama，Brink's 本身也是 Courtyard 的种子轮投资方。这种结构的优点是信任简单、标准化程度高，缺点是托管高度集中，且美国销售税、跨境物流都压在平台身上。([DefiLlama](https://defillama.com/protocol/courtyard))
++Courtyard 早期与 Brink’s 合作托管。它在 2025 年 2 月 27 日宣布迁往特拉华州自营金库，DefiLlama 仍把 Brink’s 列为种子轮投资方。已入库的卡免费保管并有保险。帮助中心目前注明暂缓接收用户新寄的卡。赎回时由用户支付运费和税费，平台负责发货与税务征收流程。统一作业有利于保持流程一致，也让单点运营故障影响整个平台。 [Courtyard 自营金库公告](https://courtyard.io/blog/post/introducing-the-courtyard-vault-adc65cca3c80) · [Courtyard 入库说明](https://help.courtyard.io/en/articles/11006165-vault-your-cards) · [赎回与配送文档](https://docs.courtyard.io/courtyard/logistics-and-legal/asset-redemption-and-shipping) · [DefiLlama](https://defillama.com/protocol/courtyard)
+ 
+-Renaiss 则把独立金库和卡店变成链上验证节点，通过多签共管让托管状态可被第三方核验。这更像“加盟网络”：扩张更快、资产更轻，但托管质量取决于每个节点的执行，标准化难度更高。
++按 Renaiss 的披露，独立金库和卡店可以共同签署链上的保管状态，第三方可检查这些记录。节点制有利于扩张，平台也可能少建自有金库。卡的真伪、保险和实物交付仍取决于各节点的标准与执行，链上的多签只能证明签署记录。 [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html)
+ 
+-真正体现模式差异的是流动性工具：
++- **Courtyard 给开包买家即时退出报价。** 买家可接受或拒绝按卡片当前 FMV 计算的现金报价。平台用专有算法参考成交和市场趋势，新报价可随市场变化。官方说明的报价有效期为 **7 天**。 [Courtyard 回购说明](https://help.courtyard.io/en/articles/11955231-understanding-buyback-offers)
++- **Renaiss Earn 为卖家提供带息挂售。** 在示例的 **60 天、48% APY** 档，卡进入 Gacha 挂售。售出时以 USDT 支付质押日 FMV 的 **90%** 加截至出售日的收益。锁定期内无法提前取卡。到期未售时，持有人可领取期内收益并取回卡。48% 是年化档位。 [Renaiss Earn](https://www.renaiss.xyz/earn)
+ 
+-- **Courtyard 的回购是“买方流动性”**：抽包后系统按当前 FMV 给出即时现金报价，用户可以选择接受或拒绝；报价基于专有定价算法，平台可以随市场调整。([回购说明](https://help.courtyard.io/en/articles/11955231-understanding-buyback-offers))
+-- **Renaiss 的 Earn 是“卖方流动性”**：卖家把卡锁 60 天，卡片进入 Gacha 机器挂售，最高拿 48% 年化；如果卖出，卖家拿质押日 FMV 的 **90%** 加已赚收益，平台保留 10% 和售价高于 FMV 的部分。([Renaiss Earn](https://www.renaiss.xyz/earn))
++售出时若正好以质押日 FMV 成交，平台在计息和成本前有 **10%** 的价差。售价高于质押日 FMV 时，卖家仍按原基准结算，无法分享额外涨幅。售价走低时，固定结算价会压缩平台或资金池的价差，库存流转慢还会增加利息支出。这个条件性敞口有类似卖出看跌期权的一面。到期未售的卡价跌幅仍由持有人承担，平台或资金池承担规则约定的计息成本。Courtyard 的报价以单次开包为单位、期限更短，平台可调整后续报价。 [Renaiss Earn](https://www.renaiss.xyz/earn) · [Courtyard 回购说明](https://help.courtyard.io/en/articles/11955231-understanding-buyback-offers)
+ 
+-后者的本质不是简单“存卡生息”，而是一个**60 天、按质押日 FMV 90% 的保底退出**：卖家让渡 10% 下行和全部上行，换取收益与流动性；平台或资金池则承担卡价下跌时“高买低卖”的库存风险。Courtyard 的回购是逐笔、短周期、可调价的，风险敞口小得多；Renaiss 的保底是固定期限、固定价格，在下跌周期里会更像“卖 put”。
++## 卡包需求与分发渠道
+ 
+-## 需求与分发：美国卡包零售 vs 亚洲加密流量
++Courtyard 面向日常收藏消费，以开包和交易留住用户。Renaiss 用钱包入口覆盖更习惯链上支付和交易的人群。
+ 
+-Courtyard 的需求引擎是“抽包娱乐”，Renaiss 的需求引擎是“加密原生抽卡 + Binance 分发”，两者的用户画像和增长逻辑并不相同。
++Courtyard 从 **2021 年**经营至今，五周年公告列出 **100 多个**数字卡包和十余个品类。除了 Pokémon、Magic: The Gathering、One Piece 和体育卡，平台也经营手表、球鞋、漫画和硬币。银行卡与加密资金渠道给主流收藏者提供了不同的支付路径。 [Courtyard 五周年](https://courtyard.io/blog/post/courtyard-turns-5-biggest-pulls) · [Courtyard 支付说明](https://help.courtyard.io/en/articles/11955224-how-can-i-add-funds-to-my-courtyard-wallet)
+ 
+-Courtyard 从 2021 年做到现在，已经横向扩到十余个品类：Pokémon、体育卡、Magic: The Gathering、One Piece、手表、球鞋、漫画、硬币等，提供 100 多个数字卡包，信用卡和加密支付都能用。它更像一个“带金库的卡牌电商”，核心客群是主流收藏者。([Courtyard 五周年](https://courtyard.io/blog/post/courtyard-turns-5-biggest-pulls))
++Renaiss 从 Pokémon 切入。**2026-11-25** 接入 Binance Wallet 时，四台抽卡机的价格为 **$28 / $48 / $88 / $128**。韩国、台湾、日本及东南亚是公司融资稿点出的活跃市场。它推出的 Proof of Fair 为卡池组成、封存与抽取结果提供公开核验记录。对照 Courtyard 公开的卡包和回购说明，这是 Renaiss 在抽取环节展示透明度的一个差异。 [Binance Wallet 接入公告](https://renaiss-protocol.medium.com/renaiss-binance-wallet-open-your-first-pack-and-find-your-next-favourite-1279cbd20c36) · [Renaiss 华语公告](https://x.com/Renaiss_CN/status/2125475200737382566) · [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html) · [KuCoin 转述的收入与 Proof of Fair](https://www.kucoin.com/news/flash/renaiss-platform-revenue-surpasses-30m-launches-first-fairness-verification-standard-for-blind-box-draws)
+ 
+-Renaiss 以 Pokémon 为切入点，靠 Gacha 起量，2026-11-25 原生接入 Binance Wallet，四台抽卡机定价 **$28 / $48 / $88 / $128**；用户集中在韩国、台湾、日本和东南亚。它还推出了 “Proof of Fair”，把卡池组成、封存和抽卡结果做成可公开验证的记录，这是相对 Courtyard 的一个透明性差异。([Renaiss 华语公告](https://x.com/Renaiss_CN/status/2125475200737382566)、[Proof of Fair](https://www.kucoin.com/news/flash/renaiss-platform-revenue-surpasses-30m-launches-first-fairness-verification-standard-for-blind-box-draws))
++CryptoSlam 经 crypto.news 转引的 **2026-11-07** 七日样本显示，Courtyard 销售 **$8.18M**，约占追踪范围内 NFT 销售额的 **25.5%**、Polygon NFT 销售额的 **91.4%**。这说明它在当周 Polygon 市场的权重很高。Renaiss 融资稿称其曾在 BNB Chain 的 RWA 排名第一，未给出可直接与这组七日数据对照的口径。 [crypto.news 的 CryptoSlam 周度数据](https://crypto.news/nft-sales-fall-20-percent-to-32-05m-courtyard-leads/) · [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html)
+ 
+-Courtyard 的周销售额一度达到 **$8.18M**，占全网 NFT 销售额的 **25.5%**、Polygon NFT 成交的 **91.4%**（2026-11-07 当周），说明它在 Polygon 生态里几乎是“一家独大”；Renaiss 在 BNB Chain 上做到 RWA 第一，但体量仍小一个层级。([crypto.news](https://crypto.news/nft-sales-fall-20-percent-to-32-05m-courtyard-leads/))
++## 规模与单位经济
+ 
+-## 规模与单位经济：一个已证明，一个在证明
++Courtyard 有较长的费用记录。Renaiss 的早期成交增长快，但披露的收入和成交指标尚未对齐。
+ 
+-Courtyard 已经跑出稳定的费用曲线，Renaiss 的增长更快，但披露口径更粗，两者不能直接比利润率。
+-
+ | 指标 | Courtyard | Renaiss |
+-|---|---|---|
+-| 累计成交/收入 | 累计 DEX 成交 **$708.1M**；累计费用 **$67.6M** | 累计平台收入 **$30M**（2026-08-31，毛口径） |
+-| 近 30 天 | 费用/收入 **$1.89M**；DEX 成交 **$41.8M** | 未披露 |
+-| 24 小时 | 销售额 **$967K**；**21,117** 笔；买家 **5,774** | 未披露 |
+-| 用户/持有人 | 链上持有人 **13,997**；平均持有 **4.8 天** | 注册用户 **26 万+**（2026-06） |
+-| 融资 | **$37M**（A 轮 $30M，Forerunner 领投） | **$1.5M**（YZi Labs 领投） |
+-| 成立/上线 | 2021 年，约 5 年 | 2025-11 beta，约 1 年 |
++| --- | --- | --- |
++| 累计成交与收入 | DEX 成交 **$708.1M**，费用 **$67.6M** | **$30M+** 累计平台收入（2026-08-31 公告，定义未详）。2026 年 4 月报道的累计平台成交为 **$10M+** |
++| 近 30 天 | 费用和收入均为 **$1.89M**，DEX 成交 **$41.8M** | 原稿无同窗数据 |
++| 24 小时 | 原稿快照为销售 **$967K**、**21,117** 笔、**5,774** 个买家地址 | 原稿无同窗数据 |
++| 用户与持有人 | 原稿快照为链上持有人 **13,997**、平均持有 **4.8 天** | 公司于 2026 年 6 月披露用户超 **26 万** |
++| 融资 | 累计 **$37M**，其中 A 轮 **$30M** 由 Forerunner 领投 | 首轮 **$1.5M**，YZi Labs 领投 |
++| 成立与上线 | **2021 年**创立，约 **5 年** | **2025 年 11 月**公测，约 **1 年** |
+ 
+-数据来源：[DefiLlama](https://defillama.com/protocol/courtyard)、[CryptoSlam](https://www.cryptoslam.io/courtyard)、[GlobeNewswire](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html)、[KuCoin](https://www.kucoin.com/news/flash/renaiss-platform-revenue-surpasses-30m-launches-first-fairness-verification-standard-for-blind-box-draws)。
++Courtyard 的费用与成交按 DefiLlama 快照，24 小时及持有指标保留原稿所列的 CryptoSlam 读数，原稿未附精确截点。Renaiss 的用户数来自融资稿，两项平台累计值来自对应月份的披露转述。 [DefiLlama](https://defillama.com/protocol/courtyard) · [CryptoSlam](https://www.cryptoslam.io/courtyard) · [Courtyard A 轮公告](https://drops.courtyard.io/blog/post/courtyard-io-raises-30-million-series-a-to-reimagine-collecting-71e8c1e9ef05) · [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html) · [4 月成交报道](https://www.kucoin.com/news/flash/renaiss-protocol-platform-volume-surpasses-10m-30-day-growth-hits-131-5) · [KuCoin 转述的收入与 Proof of Fair](https://www.kucoin.com/news/flash/renaiss-platform-revenue-surpasses-30m-launches-first-fairness-verification-standard-for-blind-box-draws)
+ 
+-Courtyard 的 30 天费用/收入 **$1.89M**，按当前速度年化约 **$22.7M**；累计费用 **$67.6M** 对应 **$708M** 累计成交，历史综合费率约 **9.5%**（费用口径可能包含卡包销售，不能简单视为二级市场抽成）。Renaiss 的 **$30M** 是累计“平台收入/总营收”，未扣卡牌成本，不能与 Courtyard 的费用直接比利润率。
++按近 30 天费用 **$1.89M × 12**，Courtyard 的静态年化约 **$22.7M**。将累计费用 **$67.6M** 除以约 **$708M** 的累计 DEX 成交，得约 **9.55%**。DefiLlama 的费用与成交口径都覆盖卡包及市场活动，这个比值无法用作二级市场抽成或净利润率。Renaiss 披露累计平台收入超 **$30M**，公开稿未说明卡牌成本和回购如何入账。原稿将它作为毛口径观察值。 [DefiLlama](https://defillama.com/protocol/courtyard) · [KuCoin 转述的收入与 Proof of Fair](https://www.kucoin.com/news/flash/renaiss-platform-revenue-surpasses-30m-launches-first-fairness-verification-standard-for-blind-box-draws)
+ 
+-用户口径也不同：Courtyard 的 **1.4 万**是链上持有人，Renaiss 的 **26 万**是注册用户；前者是资产口径，后者是漏斗口径，不能直接比大小。
++Courtyard 的约 **1.4 万**个链上持有人是资产持有快照。Renaiss 披露了 **26 万以上**用户。原稿按注册规模理解，融资稿未说明计数定义。这一数字无法推出持有人数或留存。 [CryptoSlam](https://www.cryptoslam.io/courtyard) · [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html)
+ 
+-## 风险对照：两种不同的爆雷点
++## 集中托管与带息挂售的风险
+ 
+-两家公司最大的风险并不相同：Courtyard 怕“库存和单点托管”，Renaiss 怕“保底承诺和金融工程”。
++Courtyard 的风险集中在库存、金库和开包需求。Renaiss 的节点网络和带息挂售对标准化与资金管理提出了额外要求。
+ 
+-**Courtyard 的主要风险：**
++### Courtyard
+ 
+-- **单点托管集中**：Brink's 是核心信任锚，一旦出现运营、保险或合规问题，影响是全局性的。
+-- **回购库存风险**：平台按 FMV 报价买入，若卡价继续下跌，回购的卡会形成存货损失；且 FMV 算法是专有的，存在报价争议。
+-- **卡包需求周期**：24 小时 2.1 万笔交易、平均持有 4.8 天，说明用户更像“抽包/倒手”而非长期收藏，需求对市场情绪敏感。
+-- **Polygon NFT 萎缩**：Courtyard 占 Polygon NFT 成交的九成以上，生态萎缩会直接传导到它的流量。
+-- **监管**：美国销售税、盲盒/博彩属性、跨境赎回的合规成本都不低。
++- **集中托管。** 特拉华州自营金库承担保管和发货。一处设施的运营、保险或合规问题可能影响整个平台。 [Courtyard 自营金库公告](https://courtyard.io/blog/post/introducing-the-courtyard-vault-adc65cca3c80)
++- **回购库存。** 市价在平台接手后继续下跌，会带来库存损失。FMV 算法是专有的，可能产生报价争议。 [Courtyard 回购说明](https://help.courtyard.io/en/articles/11955231-understanding-buyback-offers)
++- **卡包需求。** 原稿快照的 24 小时约 **2.1 万**笔交易和 **4.8 天**平均持有期与短期流转相符。它们也提示卡包需求可能受情绪变化影响。 [CryptoSlam](https://www.cryptoslam.io/courtyard)
++- **Polygon 交易萎缩。** 11 月 7 日样本里，Courtyard 占 Polygon NFT 成交九成以上。链上买卖降温会削弱通过该链获取新用户的能力。 [crypto.news 的 CryptoSlam 周度数据](https://crypto.news/nft-sales-fall-20-percent-to-32-05m-courtyard-leads/)
++- **监管与配送。** 美国销售税涉及代收和申报，跨境赎回涉及物流及进口税。不同地区对盲盒的分类也会影响合规成本。 [赎回与配送文档](https://docs.courtyard.io/courtyard/logistics-and-legal/asset-redemption-and-shipping)
+ 
+-**Renaiss 的主要风险：**
++### Renaiss
+ 
+-- **金库节点质量参差**：分布式网络扩张快，但每个节点的鉴定、保险、保管标准是否一致，需要持续审计。
+-- **Earn 的保底承诺**：60 天、90% FMV 保底 + 最高 48% APY，在卡价下跌、Gacha 卖不动时，平台或池子仍要兑付，这是典型的“卖 put”风险，且期限错配。
+-- **杠杆与关联方**：Trustless Leverage Engine 会放大周期波动；指数产品里 Renaiss 同时是指数方、组合管理人、Gacha 运营方和数据提供方，NAV 独立性需要第三方鉴证。
+-- **收入集中**：目前主要靠 Gacha 流水，Earn 和指数产品尚未证明能独立贡献利润。
+-- **资本金较薄**：$1.5M 融资对比 Courtyard 的 $37M，抗周期和试错空间更小。
++- **节点质量不一。** 网络可以较快增加金库，鉴定、保管和保险标准能否一致，需要持续核验。 [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html)
++- **Earn 的结算与期限。** 在 60 天、48% APY 档，挂售慢会延长计息期，造成收益支出与销售回款时点错配。售出仍要按质押日 FMV 的 90% 结算。到期未售时须支付已赚收益并允许用户取回卡。 [Renaiss Earn](https://www.renaiss.xyz/earn)
++- **杠杆与关联角色。** Trustless Leverage Engine 若投入使用，可能放大卡价波动。拟议指数产品中，Renaiss 提供指数、按规则采购并协调托管，还运营 Gacha 和提供价格数据。Asseto 负责拟议的代币化结构与链上流程。多重角色下，净资产值（NAV）的独立性有待第三方验证。 [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html) · [Renaiss 指数方法](https://index.renaissos.com/methodology) · [Renaiss 与 Asseto 合作公告](https://x.com/renaissxyz/status/2125925519334191389)
++- **收入集中。** 早期业务主要依赖 Gacha。Earn 和指数产品的独立利润仍缺证据。 [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html) · [Renaiss 与 Asseto 合作公告](https://x.com/renaissxyz/status/2125925519334191389)
++- **融资规模。** 已披露的 **$1.5M** 与 Courtyard 的 **$37M** 相差较大，可能限制扩张和承担波动的空间。实际可用资金取决于经营现金流与储备。 [Renaiss 融资稿](https://www.globenewswire.com/news-release/2026/06/18/3314360/0/en/renaiss-secures-1-5m-in-first-round-led-by-yzi-labs-to-build-trustless-infrastructure-for-real-world-collectibles.html) · [DefiLlama](https://defillama.com/protocol/courtyard)
+ 
+-共同风险则是收藏品 beta 本身：评级与真伪、卡价流动性、盲盒监管，以及“抽卡”这门生意的舆论与合规压力。
++两家都受收藏品市场周期影响。卡牌评级和真伪争议会影响估价与流动性。盲盒也面临舆论和监管压力。
+ 
+ ## 结论
+ 
+-Courtyard 是已经被验证的“收藏品电商 + 金库”模型，护城河是信任、流动性和 5 年运营数据；Renaiss 是更高 beta 的“收藏品金融基础设施”，护城河是 Binance 生态分发、可验证公平性和结构化产品能力。
++Courtyard 自 2021 年起经营约五年，已积累卡包销售、交易和实物赎回记录。规模、流动性及长期经营所积累的信任，短期内更难追赶。Renaiss 的上限来自 Binance Wallet 分发、公开的抽取核验和结构化产品设计，增长也更依赖这些新业务兑现。 [Courtyard 五周年](https://courtyard.io/blog/post/courtyard-turns-5-biggest-pulls) · [Binance Wallet 接入公告](https://renaiss-protocol.medium.com/renaiss-binance-wallet-open-your-first-pack-and-find-your-next-favourite-1279cbd20c36) · [KuCoin 转述的收入与 Proof of Fair](https://www.kucoin.com/news/flash/renaiss-platform-revenue-surpasses-30m-launches-first-fairness-verification-standard-for-blind-box-draws)
+ 
+-两者不是替代关系：想抽卡、交易、赎回实物，Courtyard 更深、更稳；想押注收藏品金融化、亚洲分发和指数产品，Renaiss 更有期权价值。Renaiss 与 Asseto 的宝可梦 Top 50 指数产品，正是这条金融化路线的延伸；Courtyard 目前没有对标产品，它更可能继续横向扩品类。
++两个平台在开包上有重叠。Courtyard 已证明能为收藏者持续提供多品类开包、交易与实物赎回。Renaiss 在亚洲分发和收藏品金融化上有更大的潜在增长空间。它与 Asseto 公布的 **Pokémon Top 50** 指数代币化产品尚在开发，最终条款待定。Courtyard 在已读资料中未披露同类产品，更可能沿已有市场继续扩品类。 [Courtyard 五周年](https://courtyard.io/blog/post/courtyard-turns-5-biggest-pulls) · [Renaiss 与 Asseto 合作公告](https://x.com/renaissxyz/status/2125925519334191389)
+ 
+-**结论：Courtyard 胜在“已验证”，Renaiss 胜在“可扩展”。** 短期看，Courtyard 的规模和信任壁垒更难被追赶；中长期看，Renaiss 能否把 Earn 的保底承诺、金库网络和指数产品做成可持续的生意，才是它与 Courtyard 拉开差异的关键。
+\ No newline at end of file
++**Courtyard 的优势已有运营数据支持。Renaiss 能扩展到多大的市场，取决于带息挂售的结算成本能否覆盖、不同金库能否按同一标准交付，以及指数产品能否形成可持续收入。**

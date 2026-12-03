@@ -1,0 +1,66 @@
+---
+title: "650 枚比特币与 Patoshi：一批转移如何对照百万枚估计库存"
+publishedAt: "2026-12-03"
+summary: "把 650 BTC 的已确认花费与 Patoshi 估计库存并排比较，核对分类置信度、历史花费频率与潜在市场供给。"
+slug: "bitcoin-650-btc-vs-patoshi"
+category: "thoughts"
+language: "zh-CN"
+translationKey: "bitcoin-650-btc-vs-patoshi"
+sourceSlug: "bitcoin-650-btc-vs-patoshi"
+---
+
+## TL;DR
+
+2026 年 12 月 3 日，13 笔已确认交易花费了 **650 BTC** 的早期区块奖励。按原稿采用的 **53,600 美元/BTC** 统一估值，这批奖励值约 **3,484 万美元**。Bitquery 截至 9 月 1 日统计的 **1,023,352 BTC** 未花费余额，按同价折算约 **549 亿美元**，约为这批奖励的 **1,570 倍**。前一个数是实际发生的链上花费，后一个数来自对历史矿工产出的统计归类。
+
+这批奖励有 **6 笔来自 2009 年、7 笔来自 2010 年**，在约四小时内确认。相比 Bitcoin.com 截至 2025 年 12 月 15 日记录的 **0 笔和 8 笔**，它的罕见之处在发生频率。13 个区块均不在公开 Patoshi 对照表中，Bitquery 仅给其中 3 个低置信标签。证据不足以认定 Patoshi 参与，这批交易可以用来观察市场如何解读早期币的集中花费。
+
+---
+
+## 规模相差约 1,570 倍
+
+| 维度 | 12 月 3 日核实样本 | Patoshi 估计库存 |
+|---|---|---|
+| 规模 | 650 BTC 的原始区块奖励 | 1,023,352 BTC，自归类输出产生后未花费，核查截至 2026-09-01 |
+| 同价换算 | 约 3,484 万美元 | 约 549 亿美元 |
+| 占发行量 | 约 0.0032% | 约 5.1% |
+| 区块样本 | 13 个 coinbase 奖励输出 | 公开对照表有 21,953 个区块，Bitquery 固定版本有 23,466 个 |
+| 样本年代 | 2009-12-16 至 2010-01-10 | Bitquery 检查最早 54,316 个区块，约 16 个月 |
+| 证据 | 已确认的 P2PK 奖励花费 | 根据矿工留下的统计特征归类，再核对花费 |
+| 花费记录 | 04:27–08:18 UTC 首批 13 笔 | 公开对照表截至 2026-09-01 累计 31 份被花费，最后一次见于 2017 年 12 月 |
+
+两列估值都用 **53,600 美元/BTC**，发行量分母都用 12 月 3 日约 **2,012 万枚**的累计区块补贴估算。Bitquery 余额的链上截止高度是 **965,051**。650 BTC 占这笔余额的 **0.064%**，相当于每 100 万枚里约 640 枚。价格换算只描述规模。
+
+Bitquery 宣布最高置信档与公开重建表的吻合率为 **99.2%**。这是两个分类结果在该档的重合程度。约 **2.2 万**和 **2.35 万**分别是公开对照表与 Bitquery 固定版本的计数。调整分类门槛后，Bitquery 给出的挖矿产量估计约 **89 万至 117 万 BTC**，也就是原稿约 **90 万至 117 万 BTC**的范围。产量估计与 9 月 1 日的未花费余额采用不同口径。 [Bitquery 调查与原始数据](https://bitquery.io/investigations/satoshi-nakamoto-net-worth) · [累计区块补贴计算](https://github.com/bitcoin/bitcoin/blob/v30.0/src/validation.cpp)
+
+Arkham 于 2025 年 2 月公布约 **2.2 万个新增归类地址**和 **1,096,354 BTC** 的估计持仓。同月 Coinbase 研究员 Conor Grogan 引用 Arkham 口径估出约 **1,080 亿美元**，Arkham 后来估计 2025 年峰值约 **1,370 亿美元**。这些报价既用了不同时间的 BTC 价格，也对应不同于 Bitquery 重建表的库存。按本文统一的参考价，Arkham 的余额约值 **588 亿美元**。 [Arkham 归类公告](https://arkm.com/announcements/update-100-billion-in-satoshi-nakamotos-holdings-now-on-arkham) · [2 月估值报道](https://cointelegraph.com/news/satoshi-nakamoto-bitcoin-holdings-wealth-surpasses-bill-gates) · [Arkham 年度估值](https://arkm.com/research/satoshi-nakamoto-net-worth-2025)
+
+## 花费记录与矿工归类
+
+在 13 笔交易中，P2PK 输入的签名通过了原奖励输出中各自公钥的校验。公钥保存在旧输出里，输入只提交签名。交易确认说明花费当时满足了对应的签名条件。钥匙的保管历史、是否同一操作者、是谁控制资产，链上记录都没有给出。 [650 BTC 逐笔复核](/zh-CN/blog/bitcoin-early-miner-650-btc-dormant-transfer)
+
+Patoshi 是 Sergio Demián Lerner 在 2013 年研究早期区块时标记的一类挖矿轨迹。区块头的 `nonce` 和 coinbase 里的 `extraNonce` 留下了可比较的统计特征。同一轨迹可能对应一个早期主导矿工，将它与中本聪本人关联仍需其他证据。Bitquery 的公开对照表中累计已有 **31 份奖励、1,550 BTC** 被花费。按其截至 9 月 1 日的回看，最后一次出现在 **2017 年 12 月**。 [Lerner 的原始分析](https://bitslog.com/2013/04/17/the-well-deserved-fortune-of-satoshi-nakamoto/) · [Bitquery 花费审计](https://bitquery.io/investigations/satoshi-nakamoto-net-worth)
+
+我把本次花费对应的 13 个区块高度与 Bitquery 附件和公开重建表逐个对照。**公开表 0 个匹配。Bitquery 标了 3 个低置信样本，其余 10 个未归入。** 另一个容易误读的数是 **13 ÷ 3,947 ≈ 0.33%**。分子只数本次被花费的奖励，分母是高度 **29,989–33,935** 之间的所有区块。这是样本占比，据此无法估算某个人的算力。即使假定同一矿工占这个区间约六成产出，得到的约 **2,300 个区块**也不能拿来判断仅有 13 笔花费是否属于它。 [Bitquery 数据与置信分级](https://bitquery.io/investigations/satoshi-nakamoto-net-worth)
+
+## 频率比金额更反常
+
+Bitcoin.com 在 **2025 年 12 月 15 日**的统计里找到 **8 份 2010 年 coinbase 奖励（400 BTC）**发生首次花费，2009 年奖励为 **0**。这是一份截至 12 月 15 日的年内统计。次年 1 月的全年回顾也没有在它采用的休眠地址样本中发现 2009 年地址的首次支出，但地址级统计和 coinbase 输出级统计有不同分母。12 月 29 日出现的一笔 2010 年地址小额净流出，核对原始输入后也不属于区块奖励。 [12 月 15 日统计](https://news.bitcoin.com/early-bitcoin-moves-slow-significantly-in-2025-as-2010-block-rewards-rarely-budge/) · [全年地址级回顾](https://news.bitcoin.com/some-of-bitcoins-oldest-wallets-drove-dormant-spending-patterns-in-2025/) · [Btcparser 12 月档案](https://btcparser.com/1/?d=202512)
+
+这次 **2009 年 6 笔、2010 年 7 笔**集中在 12 月 3 日 **04:27–08:18 UTC** 确认。7 笔已经接近上一个参照窗口记录的 8 笔。另有 3 份奖励在 **09:03:53 UTC** 确认花费，其中 2 份来自 2009 年、1 份来自 2010 年。核查截至 **10:27 UTC**，可确认的两年奖励各 **8 份**。相同市场口径下，比特币当天标为 **09:30 UTC** 的 5 分钟 K 线收盘价在过去 24 小时跌 **7.6%**，相对 30 天前同时间下跌 **28.1%**。早期币集中花费在这种行情下容易被解读为更多存量可能跟进，实际成交与价格反应仍需独立证据。 [Binance BTC/USDT 现货日内数据](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1796290200000&limit=1)
+
+## 假如大批估计库存进入市场
+
+如果 **1,023,352 BTC** 的量级实际成为可交易供给，约占发行量的 **5.1%**。按本文参考价约值 **549 亿美元**，直接在现货市场短期出售会面临很大的流动性约束。场外大宗、结构化交易和较长时间的分批执行都是可能的路径，市场影响取决于净出售、速度和买方承接。
+
+2025 年 7 月有一笔已披露的场外出售可作参照。Galaxy 公告称，代表一位早期投资者出售了 **超过 80,000 BTC**，公告估值 **超过 90 亿美元**，并称交易属于遗产规划的一部分。以 **80,000 BTC** 为基准，Bitquery 的估计存量约为它的 **12.8 倍**。公告没有把客户与 Patoshi 关联。报价规模、成交方式和当时的市场环境都不能从这笔交易直接外推。 [Galaxy 交易公告](https://investor.galaxy.com/news-releases/news-release-details/galaxy-executes-one-largest-notional-bitcoin-transactions-ever)
+
+今天可见的是一次分批迁移。每笔单输出、无单独找零，费率 **1.19–3.27 sat/vB**，落在 **13 个不同的 P2WSH 输出脚本**。如果按约 **2.2 万份奖励**都各花费一次做纯笔数情景，相当于这 13 笔的约 **1,700 倍**。这个情景只衡量链上规模。目前样本没有已确认卖出的证据，P2WSH 也不足以判断是否多签或由谁托管。 [P2WSH 规则](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki) · [650 BTC 逐笔复核](/zh-CN/blog/bitcoin-early-miner-650-btc-dormant-transfer)
+
+## 结论
+
+650 BTC 的迁移只有估计库存的 **0.064%**。其研究价值主要来自早期奖励短时间密集花费。本文样本缺少足以归因给 Patoshi 的证据，也不能从这 13 笔推算整个早期矿工群体的出售意愿。如果 2009 年奖励的首次花费在首批 **6 笔**之后连续多日出现，才有新的数据检验供给预期。
+
+1. **归类变化。** 将新出现的历史奖励花费与公开 Patoshi 标签及模型置信等级交叉对照。匹配只能更新对该标签下库存流动的判断。
+2. **发生频率。** 连续统计每天首次花费的早期 P2PK 奖励，按 2009 年和 2010 年分别计数，并保留固定的观察窗口。
+3. **资金去向。** 单独观察脚本迁移、后续花费与可证实的交易平台入金或场外处置。即使多个输出后来聚在一起，也需要额外证据才能判断是否出售。

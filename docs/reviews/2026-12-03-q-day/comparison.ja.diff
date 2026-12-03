@@ -1,0 +1,204 @@
+--- baseline.ja.md
++++ q-day-quantum-ai-cryptographic-transition-ja.mdx (title and body)
+@@ -6,11 +6,11 @@
+ 
+ ## 01. 要旨
+ 
+-2026年12月2日、米国の国家サイバー長官室（ONCD）、国家安全保障局（NSA）、サイバーセキュリティ・インフラセキュリティ庁（CISA）が共同声明を発表した。報道によると、その後Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社が、耐量子計算機暗号（Post-Quantum Cryptography、PQC）への移行加速を共同で支持した。暗号の安全性を評価するうえで、一つの転機になりうる動きだ。
++2026年12月2日、米国の国家サイバー長官室（ONCD）、国家安全保障局（NSA）、サイバーセキュリティ・インフラセキュリティ庁（CISA）が共同声明を発表した。同日、Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社が、耐量子計算機暗号（Post-Quantum Cryptography、PQC）への移行加速を支持する共同声明を公表した。暗号の安全性を評価するうえで、一つの転機になりうる動きだ。
+ 
+ 量子計算では暗号解析に必要と見積もられる物理資源が減り、AIは数学の定理、解析手法、量子計算の最適化方法を発見するコストを下げつつある。両者が組み合わされば、既存の手法で暗号の寿命を見通すのは難しくなる。PQCの安全性も、特定の数学問題を効率よく解けないという仮定に基づく。インターネット、金融、ブロックチェーン、デジタルID、国家の通信、ソフトウェア供給網では、数年にわたる暗号基盤の移行が必要になる。
+ 
+-2026年12月3日時点で、RSA-2048が実際に破られたことを示す公開証拠はない。米政府の共同声明も、最近のAIの進展が関連システムに対する即時かつ広範な脅威を生んだとはしていない。移行の準備は、広く使われる暗号が有効性を失う前に進める必要がある。
++2026年12月3日時点で、RSA-2048が実際に破られたことを示す公開証拠はない。米政府の共同声明も、最近のAIの進展が関連システムに対する即時かつ広範な脅威を生んだとはしていない。移行の準備は、広く使われる暗号が有効性を失う前に進める必要がある。 [ONCD・NSA・CISAの共同声明](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [8社の共同声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) · [CIRGの独立評価](https://cirg.org/statements/1/)
+ 
+ ## 02. 2026年12月の暗号研究と声明
+ 
+@@ -26,9 +26,9 @@
+ | 2026年11月30日 | Anthropicが格子暗号に関する論文4本を公開 | 理論研究 |
+ | 2026年12月1日 | Cloudflareが現行PQCについて安全性評価を公表 | 技術評価 |
+ | 2026年12月2日 | ONCD、NSA、CISAが共同声明を発表 | 政府の安全保障上の見解 |
+-| 2026年12月2～3日 | テクノロジー企業8社がPQC移行の加速を共同で支持 | 産業界の協調 |
++| 2026年12月2日（12月3日更新） | 8社がPQCへの移行加速を支持する共同声明を公表 | 産業界の声明 |
+ 
+-出典は米政府、Google Research、Anthropic、Cloudflare、Reuters。声明と研究資料へのリンクは第15章にまとめた。
++米政府と企業の声明、研究の公開記録、CIRGとCloudflareの評価をもとに整理した。 [ONCD・NSA・CISAの共同声明](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [8社の共同声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) · [CIRGの独立評価](https://cirg.org/statements/1/) · [Anthropicの11月30日公開記録](https://github.com/anthropics/formal-math/commits) · [Cloudflareの12月1日評価](https://blog.cloudflare.com/pq-is-still-safe/) · [NISTの最初のPQC標準](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/) · [Gidneyの2025年推計](https://arxiv.org/abs/2505.15917) · [2026年のECC必要資源推計](https://arxiv.org/abs/2603.28846)
+ 
+ ### 2.2 RSAの解読を示す証拠はあるか
+ 
+@@ -39,7 +39,7 @@
+ | 大規模な誤り耐性量子コンピューターによるRSA解読 | 数学的には可能とされる |
+ | NISTのPQC標準の破綻 | 裏づける証拠は確認されていない |
+ 
+-Anthropicの最近の研究が主に扱うのは、ML-KEMとML-DSAに関わる構造化格子の問題の一部である。RSAの安全性が依存する整数の因数分解とは異なる。新手法はパラメーターが極めて大きいときに漸近的な利点を持つが、実際に使われるパラメーターでは既知の手法より計算コストがはるかに高い。今回の成果から読み取れるのは、暗号解析の研究自体が加速していることだ。現行のRSAやPQCに対する実用的な解読が近いと判断するには、追加の証拠がいる。
++Anthropicの最近の研究が主に扱うのは、ML-KEMとML-DSAに関わる構造化格子の問題の一部である。RSAの安全性が依存する整数の因数分解とは異なる。新手法はパラメーターが極めて大きいときに漸近的な利点を持つが、実際に使われるパラメーターでは既知の手法より計算コストがはるかに高い。今回の成果から読み取れるのは、暗号解析の研究自体が加速していることだ。現行のRSAやPQCに対する実用的な解読が近いと判断するには、追加の証拠がいる。 [CIRGの独立評価](https://cirg.org/statements/1/) · [Cloudflareの12月1日評価](https://blog.cloudflare.com/pq-is-still-safe/)
+ 
+ ## 03. Q-Dayとは何か
+ 
+@@ -89,7 +89,7 @@
+ 
+ ### 古典計算と量子計算の計算量
+ 
+-RSAの因数分解に使える既知の汎用古典アルゴリズムのうち最良のものは、準指数時間を要する。Shorのアルゴリズムは問題の計算量を多項式時間に変える。これは入力規模に対する計算量の比較であり、実機での処理時間を測った結果ではない。RSAやECCの鍵を長くすれば負荷は増すが、前提としている数学問題への影響は残る。
++RSAの因数分解に使える既知の汎用古典アルゴリズムのうち最良のものは、準指数時間を要する。Shorのアルゴリズムは問題の計算量を多項式時間に変える。これは入力規模に対する計算量の比較であり、実機での処理時間を測った結果ではない。RSAやECCの鍵を長くすれば負荷は増すが、前提としている数学問題への影響は残る。 [Shorの原論文](https://doi.org/10.1109/SFCS.1994.365700)
+ 
+ ### 4.3 Groverのアルゴリズムと共通鍵・ハッシュ関数
+ 
+@@ -104,7 +104,7 @@
+ 
+ 表は問い合わせ回数の理論値を示す。実際の処理時間には量子回路、誤り訂正、並列化のコストがかかる。ハッシュ衝突の計算量も原像探索とは別に評価する必要がある。
+ 
+-RSAとECCは安全性の基礎となる数学問題に直接影響を受ける。AES-256やSHA-256には、ここで扱う探索モデルのもとでなお大きな安全余裕がある。Bitcoinでより早く対応が必要なのは、署名による資産所有権の保護だ。
++RSAとECCは安全性の基礎となる数学問題に直接影響を受ける。AES-256やSHA-256には、ここで扱う探索モデルのもとでなお大きな安全余裕がある。Bitcoinでより早く対応が必要なのは、署名による資産所有権の保護だ。 [Groverの問い合わせ計算量](https://arxiv.org/abs/quant-ph/9605043)
+ 
+ ## 05. Q-Dayまでの距離を測る
+ 
+@@ -121,7 +121,7 @@
+ 
+ 物理量子ビット数の単純比較では約95%減り、必要規模は20分の1以下になった。両研究の実行時間は異なり、同じ時間や費用で測った性能比較ではない。どちらもハードウェアによる実証値ではなく、論文の資源見積もりである。
+ 
+-資源の削減には、剰余算術の近似、量子誤り訂正符号、マジックステートの準備、量子回路への資源配分の改善が寄与した。ハードウェアの進歩が想定内でも、アルゴリズムと誤り訂正の改善により、実装に必要な資源がさらに減る可能性がある。 [2025年の資源見積もり](https://arxiv.org/abs/2505.15917)
++資源の削減には、剰余算術の近似、量子誤り訂正符号、マジックステートの準備、量子回路への資源配分の改善が寄与した。ハードウェアの進歩が想定内でも、アルゴリズムと誤り訂正の改善により、実装に必要な資源がさらに減る可能性がある。 [2025年の資源見積もり](https://arxiv.org/abs/2505.15917) [Gidney・Ekeråの2019年推計](https://arxiv.org/abs/1905.09749)
+ 
+ ### 5.2 楕円曲線暗号の必要資源
+ 
+@@ -132,7 +132,7 @@
+ | RSA-2048の因数分解 | 100万未満 | 1週間以内 | 2025 |
+ | 256ビット楕円曲線上の離散対数 | 50万未満 | 数分規模 | 2026 |
+ 
+-計算回路と工学的な前提が異なり、表の比率から安全性の差は判断できない。それでも、楕円曲線署名を使うBitcoinやEthereumについて、RSAを採用する従来の金融インフラより余裕があると想定する根拠にはならない。 [楕円曲線に関する資源見積もり](https://arxiv.org/abs/2603.28846)
++計算回路と工学的な前提が異なり、表の比率から安全性の差は判断できない。それでも、楕円曲線署名を使うBitcoinやEthereumについて、RSAを採用する従来の金融インフラより余裕があると想定する根拠にはならない。 [楕円曲線に関する資源見積もり](https://arxiv.org/abs/2603.28846) [Gidneyの2025年推計](https://arxiv.org/abs/2505.15917)
+ 
+ ## 06. 世界の量子計算産業の進捗
+ 
+@@ -165,7 +165,7 @@
+ 
+ **PsiQuantumとMicrosoft**。それぞれ光量子方式、トポロジカル方式を研究し、米国防高等研究計画局（DARPA）のベンチマーク評価計画に参加している。
+ 
+-2026年10月にDARPAはQuantum Benchmarking Initiative（QBI）の審査を進めた。2033年までに計算の価値がコストに見合う実用規模の量子計算を、どの方式で実現できるかを検証する。Atom Computing、Diraq、IBM、IonQなどが最終段階の審査に進んだ。実用規模と評価されるには、RSAを解けることまで求められるわけではない。 [DARPA QBI](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative)
++2026年10月にDARPAはQuantum Benchmarking Initiative（QBI）の審査を進めた。2033年までに計算の価値がコストに見合う実用規模の量子計算を、どの方式で実現できるかを検証する。2026年10月7日、Atom Computing、Diraq、IBM、IonQが最終段階のStage Cに進み、先行のMicrosoftとPsiQuantumに加わることが公表された。実用規模と評価されるには、RSAを解けることまで求められるわけではない。 [DARPA QBI](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative) [GoogleのWillow発表](https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/) · [中性原子による論理量子プロセッサー論文](https://www.nature.com/articles/s41586-023-06927-3) · [DARPAの最終評価段階の公表](https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage)
+ 
+ ## 07. AIが暗号研究に加わると何が変わるか
+ 
+@@ -182,20 +182,22 @@
+ 
+ Anthropicは7月、HAWKと縮小版AESの2件について、モデルのAPI利用料をそれぞれ約10万ドルと見積もった。成果の対象は限られており、稼働中の主要暗号が無効になったことを示すものではない。一定の計算資源と自動実験を組み合わせて、暗号研究を進められるようになった点に意味がある。
+ 
+-数学的な発見、形式検証、アルゴリズムの改善、実験結果の反映を繰り返す研究の進め方が考えられる。モデルの研究能力が伸び続けるなら、発見1件あたりの追加コストが下がる可能性がある。かつて複数の博士研究者が何年もかけた探索を、研究者と多数のAIエージェントが共同で担うこともありうる。再帰的自己改善（RSI）の実現や、あらゆる困難な数学問題の解決まで、今回の成果からは結論できない。
++数学的な発見、形式検証、アルゴリズムの改善、実験結果の反映を繰り返す研究の進め方が考えられる。モデルの研究能力が伸び続けるなら、発見1件あたりの追加コストが下がる可能性がある。かつて複数の博士研究者が何年もかけた探索を、研究者と多数のAIエージェントが共同で担うこともありうる。再帰的自己改善（RSI）の実現や、あらゆる困難な数学問題の解決まで、今回の成果からは結論できない。 [Anthropicの7月暗号研究公表](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) · [OpenAIの8月の数学研究](https://openai.com/index/ten-advances-in-mathematics/) · [OpenAIのETHに関する研究公表](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [Anthropicの11月30日公開記録](https://github.com/anthropics/formal-math/commits)
+ 
+ ### 7.2 Anthropicの研究が示した範囲
+ 
+ CIRGが2026年11月30日に公開した独立評価によると、Anthropicの主な成果はModule-LWEとRing-LWEの一部を対象とする。モジュールのランクを固定して環の次元を大きくする特定の問題族では、新手法の実行時間を準多項式の `T(n) = n^{O(log n)} = 2^{O((log n)²)}` で表せる。構造化格子が持つ代数構造を量子アルゴリズムが利用できることは、将来の安全余裕を検討する材料になる。
+ 
+ - 実際のNIST標準パラメーターでは、新手法は既知の解析手法より大幅に高コストになる。
+-- CIRGによると、最小の標準パラメーターに適用する場合でも、必要資源ははるかに大きい。独立評価では規模を伝えるため、量子操作2¹⁰⁰⁰回でも大幅に足りないという比較例を示した。
++- CIRGによると、最小の標準パラメーターに適用する場合でも、必要資源ははるかに大きい。独立評価では規模を伝えるため、攻撃に有利な仮定でも量子操作2¹⁰⁰⁰回では大幅に足りないという比較例を示した。
+ - 別の研究結果は、構造化されていない格子に基づく暗号の理論面を補強する。
+ - NISTのML-KEMとML-DSAの導入は継続すべきである。
+ - 暗号基盤では方式を多様化し、短期間で切り替えられる設計が望ましい。
+ 
+ CIRGの評価は、今後検討すべき安全性の条件を示す。現行システムの実用的な解読は立証していない。 [CIRGの初期評価](https://cirg.org/statements/1/)
+ 
++ML-KEMとML-DSAの標準パラメーターでは環の次元を256に固定し、強度を上げる際にモジュールのランクを増やす。固定ランクで環の次元を増やす漸近的な結果を、そのまま現行方式の安全性に当てはめることはできない。 [Anthropicの11月30日公開記録](https://github.com/anthropics/formal-math/commits)
++
+ ### 7.3 暗号の前提を変えうる3つの経路
+ 
+ | 経路 | 想定する変化 | 量子コンピューター |
+@@ -208,7 +210,7 @@
+ 
+ ## 08. Q-Dayが到来する時期のシナリオ
+ 
+-Global Risk InstituteとevolutionQは2026年3月に『Quantum Threat Timeline Report 2025』を公表した。量子計算の専門家26人に、CRQCが現れる時期の見通しを尋ねている。
++Global Risk InstituteとevolutionQは2026年3月9日に『Quantum Threat Timeline Report 2025』を公表した。量子計算の専門家26人に、CRQCが現れる時期の見通しを尋ねている。
+ 
+ ### CRQCの実現可能性に関する専門家調査
+ 
+@@ -217,7 +219,7 @@
+ | 今後10年以内 | 28%–49% |
+ | 今後15年以内 | 51%–70% |
+ 
+-数値は専門家の判断を集約した範囲であり、過去の発生頻度で校正した確率ではない。 [GRI・evolutionQ共同報告書](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)
++数値は調査時点を起点とした専門家判断の範囲で、過去の発生頻度による校正は行っていない。 [GRI・evolutionQ共同報告書](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)
+ 
+ ハードウェア、暗号解析の資源見積もり、企業の開発計画、AIによる数学研究を踏まえ、次の時期を想定する。
+ 
+@@ -226,7 +228,7 @@
+ | 2027～2029年 | 急速に前倒しされる場合 | AIによるアルゴリズムの発見、新しい誤り訂正方式、量子ハードウェアの飛躍 |
+ | 2030～2035年 | 重点的にリスクを観測する期間 | 誤り耐性量子計算を継続して拡張できる |
+ | 2036～2040年 | 実装により長い時間がかかる場合 | 大規模量子システムが段階的に暗号解析に必要な規模に達する |
+-| 2040年以降 | 開発の遅れが続く場合 | 製造、誤り訂正、システム間接続、費用面の制約が長引く |
++| 2041年以降 | 開発の遅れが続く場合 | 製造、誤り訂正、システム間接続、費用面の制約が長引く |
+ 
+ いずれも研究上のシナリオで、統計的な信頼区間ではない。2029年には政策面の移行目標と工学面の開発目標が重なる。Q-Dayそのものの到来時期は確定していない。
+ 
+@@ -242,7 +244,7 @@
+ | 2033年 | DARPA | 実用規模の量子計算が可能かを評価する目標年。 |
+ | 2035年 | 米国と英国 | 広範なPQC移行を終える目標年。 |
+ 
+-各組織の政策期限、企業のロードマップ、工学上の評価目標は適用範囲が異なる。
++各組織の政策期限、企業のロードマップ、工学上の評価目標は適用範囲が異なる。 [NSAの国家安全保障システム移行要件](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4615285/nsa-announces-post-quantum-cryptography-measures-to-safeguard-national-security/) · [NCSCの英国移行マイルストーン](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) · [Googleの移行計画](https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/) · [Cloudflareの耐量子移行計画](https://blog.cloudflare.com/post-quantum-roadmap/) · [EFの9月計画](https://blog.ethereum.org/2026/09/07/protocol-priorities) · [IBMのStarling計画](https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling) · [米国連邦システムの期限](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) · [DARPAの最終評価段階の公表](https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage) · [NIST IR 8547の移行指針](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
+ 
+ ## 09. Moscaの不等式と移行開始時期
+ 
+@@ -266,7 +268,7 @@
+ | リスク期間の差 `X + Y − Z` | 6年 |
+ | 理論上の最遅着手年 `2026 + Z − X − Y` | 2020年 |
+ 
+-この例では、移行着手の目安をすでに6年過ぎている。入力値から計算した計画上の結果で、暗号が破られる時期を確率的に予測したものではない。
++この例では、移行着手の目安をすでに6年過ぎている。入力値から計算した計画上の結果で、暗号が破られる時期を確率的に予測したものではない。 [ETSIのMoscaモデル解説](https://www.etsi.org/deliver/etsi_tr/104000_104099/104016/01.01.01_60/tr_104016v010101p.pdf#page=31)
+ 
+ ### 9.1 Harvest Now, Decrypt Later
+ 
+@@ -289,7 +291,7 @@
+ | HQC | HQC | 誤り訂正符号 | 鍵カプセル化 | 標準化作業中 |
+ | LMS / XMSS | — | ハッシュ関数 | 状態管理が必要なデジタル署名 | 関連する標準あり |
+ 
+-PQCの安全性評価は、現在の標準パラメーターを現実的なコストで破れる既知のアルゴリズムがないことに基づく。新たな数学的知見が得られれば、評価を更新する必要がある。 [NISTのPQC標準](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography)
++PQCの安全性評価は、現在の標準パラメーターを現実的なコストで破れる既知のアルゴリズムがないことに基づく。新たな数学的知見が得られれば、評価を更新する必要がある。 [NISTのPQC標準](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography) [NISTの最初のPQC標準](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/) · [NISTが選定したPQC方式](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/selected-algorithms)
+ 
+ ### 10.2 鍵と署名のサイズが実装に与える影響
+ 
+@@ -314,13 +316,13 @@
+ | 1日あたり | 55.3 GB | 2.86 TB |
+ | 1年あたり | 20.2 TB | 1.04 PB |
+ 
+-表は365日、10進単位で原データの署名だけを積算した試算である。トランザクション命令、アカウント情報、ネットワークの冗長性、圧縮、保管方針、署名集約の効果は含めない。Falcon、ハッシュ署名、再帰的な証明集約、新しいアカウント抽象化が移行設計で重視される背景に、この負荷がある。
++表は365日、10進単位で原データの署名だけを積算した試算である。トランザクション命令、アカウント情報、ネットワークの冗長性、圧縮、保管方針、署名集約の効果は含めない。Falcon、ハッシュ署名、再帰的な証明集約、新しいアカウント抽象化が移行設計で重視される背景に、この負荷がある。 [IETF RFC 9958の技術解説](https://www.rfc-editor.org/rfc/rfc9958.html) · [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)
+ 
+ ### 10.3 暗号アジリティを設計に組み込む
+ 
+ RSAを使う鍵確立をML-KEMへ移しても、今後30年の安全性は保証されない。署名は用途に合った方式へ別途移行する。暗号アジリティとは、安全性の状況に応じて暗号方式を速やかに切り替えられる能力を指す。業務ロジックを具体的な方式から分離し、共通の暗号サービス層で切り替えを管理する。
+ 
+-暗号関連資産の台帳、アルゴリズムの抽象化、鍵のバージョン管理、ハイブリッド方式、方式の廃止方針、鍵の自動更新、緊急時の移行が主な仕組みとなる。TLS 1.3の鍵確立では、RFC 10024のX25519MLKEM768がX25519とML-KEM-768を組み合わせる。組み合わせ方とプロトコルの安全性に関する仮定を満たす限り、一方を破っただけでは共有秘密を復元できない。長期運用を支えるのは、新しい問題が見つかったときに安全に切り替えられる設計である。
++暗号関連資産の台帳、アルゴリズムの抽象化、鍵のバージョン管理、ハイブリッド方式、方式の廃止方針、鍵の自動更新、緊急時の移行が主な仕組みとなる。TLS 1.3の鍵確立では、RFC 10024のX25519MLKEM768がX25519とML-KEM-768を組み合わせる。組み合わせ方とプロトコルの安全性に関する仮定を満たす限り、一方を破っただけでは共有秘密を復元できない。長期運用を支えるのは、新しい問題が見つかったときに安全に切り替えられる設計である。 [TLS 1.3のハイブリッド鍵合意 RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)
+ 
+ ## 11. Bitcoin、Ethereum、Solana、Web3への影響
+ 
+@@ -367,7 +369,7 @@
+ | データ可用性 | KZGから、耐量子のデータコミットメントへ | ハッシュに基づくコミットメントなど |
+ | 証明基盤 | 量子計算への耐性がないプリミティブから、耐量子性を備えた証明へ | STARK、ハッシュ型などの証明方式 |
+ 
+-アカウント抽象化の長期的な価値は過小評価されているかもしれない。ガスの支払い、ソーシャルリカバリー、スマートウォレットの使い勝手に加え、資産の所有権を固定の署名方式から切り離せる。将来のEthereumアカウントは、ECDSA、ML-DSA、Falcon、ハッシュ署名、マルチシグ、今後登場する方式を選んで検証するようになる可能性がある。アカウント層に暗号アジリティを持たせる考え方だ。 [Post-Quantum Ethereum](https://pq.ethereum.org/)
++アカウント抽象化の長期的な価値は過小評価されているかもしれない。ガスの支払い、ソーシャルリカバリー、スマートウォレットの使い勝手に加え、資産の所有権を固定の署名方式から切り離せる。将来のEthereumアカウントは、ECDSA、ML-DSA、Falcon、ハッシュ署名、マルチシグ、今後登場する方式を選んで検証するようになる可能性がある。アカウント層に暗号アジリティを持たせる考え方だ。 [Post-Quantum Ethereum](https://pq.ethereum.org/) [EFの9月計画](https://blog.ethereum.org/2026/09/07/protocol-priorities) · [EFの11月更新](https://blog.ethereum.org/2026/11/23/pqai-0) · [Ethereumの耐量子FAQ](https://pq.ethereum.org/#faq)
+ 
+ ### 11.4 Solanaの耐量子性と処理性能
+ 
+@@ -451,7 +453,7 @@
+ | Compliance Agent | 方針とコンプライアンス報告書を作成する |
+ | Research Agent | 公開された暗号解析研究の進展を追う |
+ 
+-いずれも製品構想を示すシミュレーションデータである。Cloudflareは2026年9月、AIを用いるCryptoLabeを使ってコードの暗号依存性を洗い出し、用途を整理してPQCへの移行経路を検討する取り組みを公開した。暗号関連資産を見つける工程にはすでに需要がある。長期の事業機会は、一回のPQC移行支援に加えて、企業の暗号ライフサイクル全体を継続管理するサービスにあると考える。
++いずれも製品構想を示すシミュレーションデータである。Cloudflareは2026年9月、AIを用いるCryptoLabeを使ってコードの暗号依存性を洗い出し、用途を整理してPQCへの移行経路を検討する取り組みを公開した。暗号関連資産を見つける工程にはすでに需要がある。長期の事業機会は、一回のPQC移行支援に加えて、企業の暗号ライフサイクル全体を継続管理するサービス（Cryptography Lifecycle Management）にあると考える。 [CloudflareのCryptoLabeでの取り組み](https://blog.cloudflare.com/ai-driven-cryptography-discovery/)
+ 
+ ## 13. Q-Dayを追うための観測指標
+ 
+@@ -514,7 +516,7 @@
+ | Bitcoinの移行提案 | [Bitcoin BIPs](https://github.com/bitcoin/bips) |
+ | Solanaの耐量子研究 | [Solana Quantum Readiness](https://solana.com/news/quantum-readiness) |
+ 
+-調査は2026年12月3日までに公開された論文、政府声明、企業のロードマップに基づく。原稿は8社の共同声明を報道で照合している。OpenAIとAnthropicの公式サイトに掲載された全文は、その時点で独立に確認できていない。各国が公表していない暗号解析能力も観測の対象外となる。将来の時期と事業機会にはシナリオとして幅を持たせた。
++調査は2026年12月3日までに公開された論文、政府声明、企業のロードマップに基づく。8社の共同声明はAnthropicの公式公開版に基づく。掲載日は12月2日で、ページの更新日は12月3日。各国が公表していない暗号解析能力も観測の対象外となる。将来の時期と事業機会にはシナリオとして幅を持たせた。 [ONCD・NSA・CISAの共同声明](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [8社の共同声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+ 
+ ## 16. 結論
+ 

@@ -1,0 +1,103 @@
+---
+title: "What Quantum Computing and Q-Day Mean for Bitcoin — 2026-12-03"
+publishedAt: "2026-12-03"
+summary: "Bitcoin’s December 3 sell-off revived concerns about quantum risk. This analysis reviews the evidence, measures public-key exposure, and examines what a viable signature migration would require."
+slug: "bitcoin-quantum-risk-market-selloff-q-day-en"
+category: "thoughts"
+language: "en"
+translationKey: "bitcoin-quantum-risk-market-selloff-q-day"
+sourceSlug: "bitcoin-quantum-risk-market-selloff-q-day"
+---
+
+## TL;DR
+
+Bitcoin fell sharply on December 3 amid calls from government agencies and tech companies to accelerate post-quantum migration, and remarks from Cloudflare’s CEO on advances in cryptographic research. Four lattice cryptography papers released on November 30 addressed specific mathematical problems. On **July 28**, Anthropic published advances in the cryptanalysis of HAWK, a post-quantum signature candidate, using Claude Mythos Preview. The project took about **60 hours** from discovery to validation. At the time of writing, there was no public verification of a practical break of Bitcoin’s standard secp256k1 parameters and no demonstration of a quantum computer capable of one.
+
+Using comparable Binance five-minute candles, BTC fell from about **59,862 USDT** to **55,288 USDT**, a **7.6% decline over 24 hours**. It fell about **5.0%** in the four hours from 04:35 to 08:35 UTC. Using the starting price for the full 24 hours as the denominator, the four-hour price change amounted to about **4.9 percentage points** of the day’s decline. The contemporaneous liquidation snapshot was about **$810 million**, November net outflows from US spot BTC ETFs were about **$6.2 billion**, and BTC was down about **31.8%** over 90 days. The figures are consistent with the news amplifying an existing sell-off in a fragile market. Prices alone cannot isolate its effect.
+
+**The near-term shock was moderate to large. Over the medium term, Bitcoin may trade at a recurring quantum discount. The long-term risk to its survival remains a tail scenario.** Two Glassnode snapshots identified **6.04 million and 7.12 million BTC**, respectively, in unspent outputs with exposed public keys. At the price used here, those holdings were worth about **$333.9 billion and $393.7 billion**, respectively. The scale matters for migration, especially for coins that have sat untouched for years.
+
+---
+
+## 1. What Was Announced and What the Research Shows
+
+Q-Day is the day quantum computing becomes capable of posing a practical threat to existing public-key cryptography. The recent public announcements concern AI-assisted cryptanalysis and migration. They have prompted the market to reconsider how long existing cryptography will protect cryptoassets. A practical-scale break of RSA or Bitcoin signatures using Shor’s algorithm would still face engineering and verification hurdles.
+
+| Time (UTC) | Event | Market implication |
+| --- | --- | --- |
+| July 28–29 | Anthropic published its HAWK candidate signature research, reporting about 60 hours for discovery, development, and validation. The HAWK team subsequently withdrew from NIST’s additional signatures process | AI can shorten the cryptanalysis cycle for candidate schemes |
+| November 30 | Four lattice cryptography papers and formalization materials were published. CIRG’s preliminary assessment distinguished theoretical results from the parameters in current standards | The market began repricing safety margins around some mathematical assumptions |
+| December 2 | ONCD, NSA, and CISA issued a joint statement calling for faster post-quantum migration and said the advances posed no imminent broad threat. NSA separately issued migration requirements | Officials emphasized the urgency of migration. Technical results still need to be read within their scope |
+| December 2 | Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle jointly called for adopting NIST’s post-quantum cryptography standards | Several security infrastructure providers called for migration at the same time |
+| December 2–3 | According to ChainCatcher, Cloudflare CEO Matthew Prince urged early migration, compared the situation with a break of RSA-2048, and subsequently deleted some of those remarks | The comments drew more market attention. The briefing itself has not been made public |
+| December 3, 04:35–08:35 | Binance’s five-minute candle closes fell from 58,940.01 to 56,010.98 USDT | The change over four hours was about −5.0% |
+
+The July research on HAWK and the November lattice papers were separate announcements. CIRG’s assessment of the recent papers was limited to specific lattice problems and parameter conditions. The public findings give too little evidence to revise the practical security assessment for standardized parameters. The joint statement gave no empirical result on the curve Bitcoin uses. Adam Back argued that listing existing elliptic-curve algorithms should not be read as disclosing a new vulnerability in secp256k1. [Anthropic’s July research](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) · [NIST candidate status](https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures) · [November publication record](https://github.com/anthropics/formal-math/commits) · [CIRG assessment](https://cirg.org/statements/1/) · [Joint statement from three US agencies](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [NSA migration requirements](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4615285/nsa-announces-post-quantum-cryptography-measures-to-safeguard-national-security/) · [Joint statement from eight companies](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) · [ChainCatcher coverage](https://www.chaincatcher.com/en/article/2309871) · [Coverage of Adam Back’s comments](https://beincrypto.com/adam-back-nsa-advisory-bitcoin-quantum/)
+
+On November 16, NVIDIA announced a collaboration with IBM and Fermilab on quantum-classical co-design. It separately reported a speedup of **up to 13,000 times** on its benchmark for quantum error-correction decoding research. Measured decoder speed tells us little on its own about how many logical qubits are usable or how long an error-corrected computation can run. See the [related Q-Day analysis published the same day](/en/blog/q-day-quantum-ai-cryptographic-transition-en) for a broader look at industry migration and resource estimates. [NVIDIA announcement](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Collaboration-With-IBM-and-Fermi-National-Accelerator-Laboratory-to-Launch-Quantum-Classical-Codesign-Platform-Plus-Error-Correction-Breakthrough-to-Advance-Practical-Quantum-Computing/default.aspx)
+
+## 2. The Market Shock and the Existing Downtrend
+
+Before the incident, BTC had retreated from about **81,000 USDT** 90 days earlier to around **59,000–60,000 USDT**. ETF redemptions and leveraged positions were already sources of pressure. Interest rate expectations and the cooling AI trade were also affecting the market’s capacity to take risk. Those pressures were already in place when BTC dropped on December 3. [CF Benchmarks November report](https://docs.cfbenchmarks.com/Monthly%20Recap%20-%20November%202026.pdf#page=18) · [Bitfinex market report](https://blog.bitfinex.com/bitfinex-alpha/bitcoins-weak-november-leaves-december-exposed/)
+
+| Measure | Value | Basis |
+| --- | ---: | --- |
+| BTC price | 55,288.26 USDT | Close of Binance’s five-minute candle labeled 2026-12-03 09:30 UTC |
+| 24 hours | −7.6% | The prior day’s five-minute candle at the same timestamp closed at 59,862.46 USDT |
+| 7 days | −9.1% | Candle close on the same exchange at the same UTC time |
+| 90 days | −31.8% | Candle close on the same exchange at the same UTC time |
+| From the high within the 90-day window | −36.7% | Binance intraday high of 87,395.67 USDT on September 21 |
+| Crypto market liquidations | About $810 million in 24 hours and $580 million in 4 hours | Contemporaneous CoinGlass snapshot. Totals depend on exchange coverage and timing |
+| Fear & Greed Index | 13/100 | Alternative.me’s reading for the day, extreme fear |
+| US spot BTC ETFs in November | About $6.2 billion in net outflows | CF Benchmarks’ 30-day total through November 30 |
+
+The minute timestamps in the table are **candle-opening labels**. Prices are the closes of those candles. BTC fell from **58,940.01** to **56,010.98 USDT** between 04:35 and 08:35 UTC, an interval return of about **−5.0%**. Expressed against the same 24-hour starting price, the moves before, during, and after those four hours came to about **1.5, 4.9, and 1.2 percentage points** of decline, respectively. These are segments of the price change over time. They cannot establish how much any statement, ETF redemption, or position closure moved the market. The sample’s intraday low was **55,170 USDT**. [Binance BTC/USDT five-minute candles](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1796203800000&limit=289) · [Alternative.me index](https://alternative.me/crypto/fear-and-greed-index/) · [CoinGlass liquidation methodology](https://www.coinglass.com/liquidations) · [CF Benchmarks November report](https://docs.cfbenchmarks.com/Monthly%20Recap%20-%20November%202026.pdf#page=18)
+
+A **7.6%** decline from a pre-event market cap of roughly **$1.2 trillion** implies a drop of about **$91 billion** in estimated market value. On the same five-minute candle, ETH closed at about **1,562 USDT**, and SOL at **66.32 USDT**. Declines across several assets are consistent with deleveraging spreading across markets. I would call this a moderate-to-large market shock. [Binance ETH/USDT five-minute candles](https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1796290200000&limit=1) · [Binance SOL/USDT five-minute candles](https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1796290200000&limit=1)
+
+## 3. Dormant Coin Movements and Exchange Flows
+
+When coins move after years of inactivity, concerns about key security can grow. On-chain data show funds moving. Distinguishing a custody change from an exchange deposit or a sale requires evidence of where the funds went next.
+
+- A contemporaneous CLS bulletin at **08:55 UTC on December 3** counted movement from **13 old addresses with 50 BTC each** and an address holding **799 BTC**, for a total of **1,449 BTC**, worth about **$80 million** at this price snapshot. The first group had been dormant for about 17 years and the latter for about 10.7 years. ChainCatcher reported a narrower sample of **999 BTC**. The samples have different coverage and may overlap.
+- Another tracker mentioned an early miner moving about **300 BTC**. Kairos Research’s Ian suggested the miner might be changing a multisignature or custody arrangement. There is too little public information to verify the estimated **8,250 BTC** in related holdings or the reason for moving the coins.
+- ChainCatcher reported about **7,315 BTC** flowing into Kraken and Coinbase Institutional over the same period, worth approximately **$428 million** at its quoted price at the time. Exchange inflows are a clue to possible selling. They cannot establish whether a sale took place.
+- According to the same report, BIP-360 contributor Hunter Beast said he had sold some BTC and referred to his ability to tolerate volatility. One holder’s decision may affect sentiment. The network’s technical risk requires separate evidence. [ChainCatcher on-chain and market coverage](https://www.chaincatcher.com/en/article/2309871)
+
+Early P2PK outputs expose their public keys before spending. Justin Drake’s “bunker mode” emphasizes reducing long-lived public-key exposure. Using public-key-hash outputs supported by the wallet and avoiding address reuse can reduce this kind of exposure before spending. Newly created Taproot outputs still reveal their output keys. Exposure at spending time requires separate treatment. Until there is more evidence, a custody migration remains one reasonable explanation for these old coins moving. Quantum news, dormant coin movements, and leveraged liquidations could reinforce one another. More evidence on the destination of the funds would help test that account. [Glassnode exposure categories](https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/) · [Fireblocks wallet exposure analysis](https://www.fireblocks.com/blog/bitcoin-bunker-mode-public-key-exposure)
+
+## 4. Public-Key Exposure and Migration Bottlenecks
+
+Bitcoin’s signature layer uses secp256k1. Legacy signatures use ECDSA. Taproot signatures use Schnorr. A sufficiently capable quantum computer could undermine the protection afforded by both signature schemes. SHA-256 proof of work faces a different kind of risk, and Shor’s algorithm does not directly break the hash function. The nearer-term signature risk depends on which holdings have exposed public keys and whether the protocol can offer a viable migration path.
+
+- **Two exposed public-key snapshots.** Glassnode counted **6.04 million BTC (30.2%)** on May 20 and updated the estimate to **7.12 million BTC (35.4%)** on November 10. At **55,288.26 USDT** per BTC and approximating USDT in dollars, those holdings were worth about **$333.9 billion** and **$393.7 billion**, respectively. Each figure is the value of holdings in unspent outputs with exposed public keys.
+- **Structural exposure.** About **1.92 million BTC** were in this category in May, including early P2PK, bare multisignature, and Taproot outputs. At the same price, those holdings were worth about **$106.2 billion**. Some keys to early coins may have been lost, or the owners may be unreachable. The classification itself does not assess whether the coins can migrate.
+- **Migration progress.** **BIP-360** (Pay-to-Merkle-Root, P2MR) is a draft specification that aims to reduce long-lived public-key exposure. It does not add post-quantum signatures to Bitcoin. **BIP-361** is an informational draft on migration and retiring legacy signatures. On December 1, Fireblocks announced **PQB**, a research proposal compatible with existing mainnet consensus. Ordinary nodes typically do not relay these transactions, so miners willing to include them would need to participate. The estimated GPU cost is about **$3** per spend, excluding miner fees. Ledger’s CTO expects a complete migration to take years.
+- **Timelines.** The GAO cited expert estimates that a cryptographically relevant quantum computer (CRQC) could appear as early as the **2030s**. Scott Aaronson raised the possibility of a small fault-tolerant Shor demonstration **before the 2028 US election**. The scale required for a demonstration falls short of what it would take to attack deployed cryptography. EU financial regulators warned that cryptographic threats may materialize before quantum computing becomes commercially viable. [Glassnode’s May study](https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/) · [Glassnode’s November update](https://x.com/glassnode/status/2120148394287280471) · [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) · [BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki) · [Fireblocks PQB](https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch) · [Ledger migration analysis](https://www.ledger.com/blog-shrincs-bitcoin-post-quantum-migration) · [GAO report](https://www.gao.gov/products/gao-27-108740) · [Aaronson’s clarification](https://scottaaronson.blog/?p=9344) · [EU Joint Committee risk report](https://eba.europa.eu/sites/default/files/2026-09/ef331e5c-7bdc-488f-adc8-ca6286530ea0/JC%20Update%20on%20Risks%20and%20Vulnerabilities%20Autumn%202026%29.pdf#page=17)
+
+In 2010, Satoshi Nakamoto discussed **a hypothetical complete failure of SHA-256**. He described how the community could agree on the history of the last honest segment of the chain and switch hash functions. Migrating or protecting older outputs after signature keys fail would require a different consensus approach. [Satoshi Nakamoto’s 2010 post](https://satoshi.nakamotoinstitute.org/posts/bitcointalk/119/)
+
+The hardest migration problem is older outputs that rely on legacy signatures and cannot readily be moved. Some Satoshi-era coins have not moved in years, and their owners may be unable to participate in a migration. Restricting older outputs, freezing them, or setting a migration deadline all raise questions about ownership and consensus. Regulated institutions can upgrade under mandatory requirements. Bitcoin needs its participants to coordinate adoption. That could sustain a quantum discount until an executable migration plan emerges.
+
+## 5. Three Scenarios and Four Indicators
+
+In my base case, the technical evidence falls short of justifying a lasting existential discount, although the market may keep reacting to new announcements. The weights are my own estimates. I use the realized-price estimate at the time, about **$53,000**, as a reference. Price bands and durations are scenario assumptions.
+
+| Scenario | Trigger | Implication for BTC | Subjective weight |
+| --- | --- | --- | ---: |
+| Base case, attention fades | No major new research or empirical break, and ETF outflows slow | Support near the roughly $53,000 realized price, with a $53,000–$60,000 range for 1–4 weeks | 60% |
+| Upgrade and recovery | BIP-360 advances in consensus discussions, custodians publish migration plans, and ETF flows turn positive | The risk premium eases and BTC could return above $60,000 | 25% |
+| Tail risk | An empirical break of current parameters is independently verified, or CRQC availability moves substantially closer | An existential discount could take BTC below $40,000 and weigh on the wider crypto market | 15% |
+
+I would watch these four indicators in this order.
+
+1. **Empirical evidence on standardized parameters.** Whether an independently verified break of secp256k1 signatures at a practical scale changes the current security assessment.
+2. **Where dormant coins go next.** Separate changes in a holder’s custody arrangements, net exchange inflows, and actual sales. The bulletin’s **1,449 BTC** total currently establishes only that old coins moved.
+3. **Consensus and deployment.** Whether BIP-360 or post-quantum outputs appear on a practical deployment agenda is a more direct measure of migration progress than hash rate alone.
+4. **ETF flows and the Federal Reserve.** Watch whether flows and interest rate expectations amplify the next news shock.
+
+## Conclusion
+
+The sell-off brought uncertainty about signature migration into today’s prices. For my near-term scenario, I use the realized-price estimate near **$53,000** as a benchmark and judge that most of the shock is already reflected in prices. In the medium term, a credible upgrade timeline remains important to narrowing the quantum discount. The long-term question is how consensus should handle old outputs with exposed public keys that might be hard to migrate. The **1.92 million BTC** estimate shows the scale of structural exposure. How much of that supply is unable to migrate remains uncertain.
+
+For now, I would avoid chasing a short on a single headline and look first to ETF flows and new technical evidence. Long-term holders can check public-key exposure and address reuse, while distinguishing public-key-hash outputs, Taproot outputs with exposed output keys, and actual post-quantum signatures. Researchers should follow independent verification, BIP-360 consensus progress, and available error-correction resources in parallel. Physical qubit count is just one measure of progress.

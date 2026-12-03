@@ -1,0 +1,532 @@
+{
+  "meta": {
+    "n_candidates": 52,
+    "n_rename": 19,
+    "n_cohesion": 19,
+    "n_colon": 14,
+    "n_iso3": 0,
+    "truncated": false
+  },
+  "rename": [
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 5,
+      "para": "13 个 2009-12-16 至 2010-01-10 的原始 coinbase 地址，在北京时间 12 月 3 日 12:27–16:18 被逐笔清空，合计 650 BTC（按现价约 3,485 万美元），全部转入 13 个全新的 P2WSH 地址；签名证明了动用的就是 2009 年那把原始私钥。币没有进交易所，转出 6 小时后仍原封不动地躺着。总量只占流通量的 0.0033%，砸不穿盘口；但它在“抗量子”警告引发 BTC 单日 -7% 的同一天发生，性质更像一次有计划的“换锁”，而非“出货”。真正的信号不是这 650 枚，而是“后面还有没有”。",
+      "label": "2组",
+      "reason": "先称原始 coinbase 地址、继而称币，把输出与地址写为同一对象。一次迁移又称换锁。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 11,
+      "para": "13 笔交易结构高度同质：一笔 50 BTC 的 P2PK coinbase，加上 2–5 笔几百聪的“零钱”，单输出、无找零，全部打进 v0p2wsh。 我们逐笔核对了区块高度、原始脚本类型与手续费：",
+      "label": "0组",
+      "reason": "P2PK 奖励、零钱输入和 P2WSH 输出分别指交易的不同成分。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 35,
+      "para": "另外，原文里的“挖出时间”比链上 UTC 时间统一晚了 8 小时（例如第 01 笔链上是 12-20 14:34 UTC，文中写作 22:34），属于时区标注错误；转出时间则是对的。",
+      "label": "0组",
+      "reason": "同一时间写成两个时区，后文的转出时间则对应另一事件。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 39,
+      "para": "13 个地址分布在 3.5 周里、跨过 12 月 30 日的首次难度调整，却由同一个签名者在 4 小时内一次性搬走，这本身就足以判定是单一控制者。 更硬的证据在输入脚本里：花费时用的公钥，与 2009 年 coinbase 输出里的那道公钥逐字节相同；这把私钥从创世后的第三个月一直保管到今天。",
+      "label": "1组",
+      "reason": "同一操作者假说先写同一个签名者，继而换作单一控制者。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 41,
+      "para": "这批区块有一个容易被忽略的特征：每个块里只有一笔交易，也就是只有 coinbase，没有其他转账。2009 年底全网还没有矿池（第一个矿池要到 2010 年底才出现），这是典型的单人 CPU 挖矿。13 个块占该区间约 3,900 个块的 0.3%。",
+      "label": "0组",
+      "reason": "区块、coinbase 与其他交易是包含关系，CPU 挖矿是另一个判断。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 43,
+      "para": "这个 0.3% 很关键，它基本可以否定“这是中本聪”的猜测。研究者 Sergio Lerner 标记的“Patoshi”实体，在同一区间（区块 1–36,288）被估计产出了全网约六成区块、累计约 110 万枚 BTC。如果这是那批币，样本应该是上千个块，而不是 13 个。 13 个块、3.5 周、0.3% 算力占比，恰好符合“一个用家用电脑挖矿、把奖励攒着不动的早期独立矿工”。当然，这个判断只基于区块字段，无法证伪；但市场会按“中本聪叙事”去定价，这两件事必须分开看。",
+      "label": "2组",
+      "reason": "Patoshi 先作为中本聪猜测，再称那批币。移动样本的区块占比又被写成算力占比。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 47,
+      "para": "原文说的“别人打进来的几笔零钱”，是四轮 dust 攻击的残留，不是朋友转账。 每个旧地址都收到过约 547 聪（当时约 0.3 美元）的小额输出，分别来自 2020 年 8–11 月、2021 年 1–2 月、2025 年 7 月 29–30 日、2026 年 5 月 22 日。其中 2021 年那轮尤其典型：一笔交易向近 200 个地址各发 547 聪，收款人里塞满了 1Lets1xxxx1use1…、1fuLL1xxxx1power1…、1of1xxxxx1anonymity1… 这类“炫技地址”，是当年规模最大的 dust 撒粉行动之一。",
+      "label": "1组",
+      "reason": "同一类小额付款先称零钱、继而称 dust 残留与撒粉。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 49,
+      "para": "今天操作者把这四轮 dust 全部当普通 UTXO 一起花掉了。后果是：13 个新地址被 dust 的父交易绑进了同一个分析集群，加上 4 小时内 13 笔同模板交易的时间相关性，链上分析公司几乎不需要额外信息就能把它们归为同一实体。“每个地址单独转到新地址”的隔离意图，被执行层“全选 UTXO”的习惯抵消了。",
+      "label": "1组",
+      "reason": "把同一组关联先称分析集群，后用归为同一实体重述。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 51,
+      "para": "更能说明问题的是新地址的遭遇：首次收款 36 分钟后（05:03），就有人往新地址打 dust；随后 05:10、05:28 又各来一笔。监控机器人是实时盯着的，搬迁完成的当天就开始给新地址“贴标签”。",
+      "label": "1组",
+      "reason": "说向新地址打 dust，段末换称给新地址贴标签。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 55,
+      "para": "同一天，八家美国科技巨头联署支持政府加速迁移到 NIST 后量子密码标准，NSA 罕见地承认 AI 公司向其披露了“影响现有密码系统安全的新发现”，Cloudflare CEO 公开说“这不是演习”。 联署方是 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle；市场解读为 AI 正在把量子破解的时间表提前。BTC 当日跌破 5.6 万美元、盘中最低约 5.36 万美元，月内 -26.7%，逼近两年低位；ETH 跌至 1,570 美元，SOL 跌至 66.9 美元，MSTR 跌超 8%。",
+      "label": "0组",
+      "reason": "联署、NSA 披露、Cloudflare 讨论与各市场价格是独立事实口径。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 57,
+      "para": "在这个背景下，老币搬迁被自动读成“知情者在换锁”。这个假说在技术上有一半成立：",
+      "label": "1组",
+      "reason": "将老币迁移再称知情者换锁，后者还额外引入动机假说。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 62,
+      "para": "所以更准确的读法是：这是防御性整理，不是恐慌性出逃。 费率贴着经济档、四小时分批、不留找零、不碰交易所，每一条都指向“计划好的”，而不是“看到新闻才动手”。",
+      "label": "1组",
+      "reason": "先称防御性整理，后再称计划好的操作。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 66,
+      "para": "650 枚、3,485 万美元，占 BTC 市值的 0.0033%，是一笔任何时段的盘口都能吸收的单子；今天真正的大数是另外那几笔。 同日还有一个休眠 10.7 年的地址转出 799 BTC（约 4,280 万美元）；Whale Alert 后续又补记了 6 个同批次 50 枚地址，当日同型地址合计约 19 个、950 枚。加上 799 枚，一天之内被唤醒的休眠币接近 1,749 枚、约 9,400 万美元。",
+      "label": "0组",
+      "reason": "650 BTC 样本、799 BTC 独立转移、后续补记和合计是不同集合。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 68,
+      "para": "价格下跌不是这 650 枚造成的。驱动项是量子警告叠加联储加息预期；这些休眠币转账只是给空头提供了一个叙事抓手。历史模板也支持这个判断：",
+      "label": "0组",
+      "reason": "量子声明、利率预期和休眠转账在文中被列作不同事件。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 73,
+      "para": "判断这批币的性质，看目的地比看数量有用得多：进交易所充值地址 = 卖；进新的自托管多签 = 换锁。",
+      "label": "0组",
+      "reason": "交易所入金与自托管多签被设定为不同动作及意图分类。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 79,
+      "para": "克制在于：13 笔单独成笔、不留找零、不合并、费率压在经济档、四小时分批、至今零花费。粗糙在于：把四轮 dust 攻击的残留一并花掉，等于主动把自己和新地址绑进同一个分析集群，而新地址在 36 分钟内就被监控机器人反向 dust。",
+      "label": "0组",
+      "reason": "两组句子分别列费率、时间结构和隐私线索，无同一对象换称。",
+      "confidence": "高"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 81,
+      "para": "“中本聪醒了”大概率是误读：13 个块只占该区间 0.3% 的算力份额，更像一个早期独立矿工的全部库存，而不是那个被估计挖出 110 万枚的实体。但市场不需要它是真的，只需要它像真的；在月内已跌 26.7%、逼近两年低位的盘面上，这类叙事会被放大。",
+      "label": "1组",
+      "reason": "同一 Patoshi 归属猜测先用中本聪醒了，后称挖出 110 万枚的实体。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 83,
+      "para": "底线判断：现在没有抛压，只有预期。 只要这 13 个 bc1q… P2WSH 地址不动，事件就停留在“安全整理”；一旦出现合并、或者向已知交易所/OTC 桌的充值地址转出，性质立刻变成供给冲击，而 650 枚只是开胃菜。",
+      "label": "2组",
+      "reason": "一次迁移被换作安全整理。一次可能转出又称供给冲击与开胃菜。",
+      "confidence": "中"
+    },
+    {
+      "type": "rename",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 85,
+      "para": "接下来盯四件事： ① 13 个新地址是否合并或首次花费；② 是否流向 Galaxy、FalconX、Cumberland 一类 OTC 桌或交易所充值地址；③ 同一矿工是否还有第二批 coinbase 跟进（这才是“110 万枚”叙事的真正触发器）；④ 新地址上的 dust 是否持续，以及量子叙事是否落到具体 BIP 提案上。",
+      "label": "0组",
+      "reason": "四项要观察的行为、资金去向和提案是不同维度。",
+      "confidence": "高"
+    }
+  ],
+  "cohesion": [
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 11,
+      "prev_tail": "真正的信号不是这 650 枚，而是“后面还有没有”",
+      "next_head": "13 笔交易结构高度同质：一笔 50 BTC 的 P2PK coinbase，加上 2–5 笔几百聪的“零钱”，单输出、无找零，全部打进 v0p2wsh",
+      "label": "有关但转换突然",
+      "reason": "摘要结束在未来还有没有，正文转回实际花费的结构。",
+      "confidence": "中"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 35,
+      "prev_tail": "我们逐笔核对了区块高度、原始脚本类型与手续费：",
+      "next_head": "另外，原文里的“挖出时间”比链上 UTC 时间统一晚了 8 小时（例如第 01 笔链上是 12-20 14:34 UTC，文中写作 22:34），属于时区标注错误",
+      "label": "明确承接",
+      "reason": "两句都在写逐笔核查的时间与结构。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 39,
+      "prev_tail": "转出时间则是对的",
+      "next_head": "13 个地址分布在 3.5 周里、跨过 12 月 30 日的首次难度调整，却由同一个签名者在 4 小时内一次性搬走，这本身就足以判定是单一控制者",
+      "label": "有关但转换突然",
+      "reason": "从时间口径切到历史奖励与控制人推断。",
+      "confidence": "中"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 41,
+      "prev_tail": "这把私钥从创世后的第三个月一直保管到今天",
+      "next_head": "这批区块有一个容易被忽略的特征：每个块里只有一笔交易，也就是只有 coinbase，没有其他转账",
+      "label": "有关但转换突然",
+      "reason": "从保管历史切到产出区块内交易数量。",
+      "confidence": "中"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 43,
+      "prev_tail": "13 个块占该区间约 3,900 个块的 0.3%",
+      "next_head": "这个 0.3% 很关键，它基本可以否定“这是中本聪”的猜测",
+      "label": "明确承接",
+      "reason": "明确调用前段的样本比例作身份推断，另在事实校验中纠正推断。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 47,
+      "prev_tail": "但市场会按“中本聪叙事”去定价，这两件事必须分开看",
+      "next_head": "原文说的“别人打进来的几笔零钱”，是四轮 dust 攻击的残留，不是朋友转账",
+      "label": "有关但转换突然",
+      "reason": "从市场如何理解身份叙事切至小额输入来源。",
+      "confidence": "中"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 49,
+      "prev_tail": "其中 2021 年那轮尤其典型：一笔交易向近 200 个地址各发 547 聪，收款人里塞满了 1Lets1xxxx1use1…、1fuLL1xxxx1power1…、1of1xxxxx1anonymity1… 这类“炫技地址”，是当年规模最大的 dust 撒粉行动之一",
+      "next_head": "今天操作者把这四轮 dust 全部当普通 UTXO 一起花掉了",
+      "label": "明确承接",
+      "reason": "继续处理刚提到的历史小额输出。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 51,
+      "prev_tail": "“每个地址单独转到新地址”的隔离意图，被执行层“全选 UTXO”的习惯抵消了",
+      "next_head": "更能说明问题的是新地址的遭遇：首次收款 36 分钟后（05:03），就有人往新地址打 dust",
+      "label": "明确承接",
+      "reason": "替换旧输出之后又出现小额付款。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 55,
+      "prev_tail": "监控机器人是实时盯着的，搬迁完成的当天就开始给新地址“贴标签”",
+      "next_head": "同一天，八家美国科技巨头联署支持政府加速迁移到 NIST 后量子密码标准，NSA 罕见地承认 AI 公司向其披露了“影响现有密码系统安全的新发现”，Cloudflare CEO 公开说“这不是演习”",
+      "label": "有关但转换突然",
+      "reason": "从小额付款切到量子政策外部背景。",
+      "confidence": "中"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 57,
+      "prev_tail": "ETH 跌至 1,570 美元，SOL 跌至 66.9 美元，MSTR 跌超 8%",
+      "next_head": "在这个背景下，老币搬迁被自动读成“知情者在换锁”",
+      "label": "明确承接",
+      "reason": "市场行情承接到为何同日迁移会被解读成风险应对。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 62,
+      "prev_tail": "这个假说在技术上有一半成立：",
+      "next_head": "所以更准确的读法是：这是防御性整理，不是恐慌性出逃",
+      "label": "明确承接",
+      "reason": "引入假说随后给出对迁移动机的概括。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 66,
+      "prev_tail": "费率贴着经济档、四小时分批、不留找零、不碰交易所，每一条都指向“计划好的”，而不是“看到新闻才动手”",
+      "next_head": "650 枚、3,485 万美元，占 BTC 市值的 0.0033%，是一笔任何时段的盘口都能吸收的单子",
+      "label": "有关但转换突然",
+      "reason": "从动机和操作形态切到金额与盘口假说。",
+      "confidence": "中"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 68,
+      "prev_tail": "加上 799 枚，一天之内被唤醒的休眠币接近 1,749 枚、约 9,400 万美元",
+      "next_head": "价格下跌不是这 650 枚造成的",
+      "label": "明确承接",
+      "reason": "上段给出转账规模，后段判断它与价格的关系。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 73,
+      "prev_tail": "历史模板也支持这个判断：",
+      "next_head": "判断这批币的性质，看目的地比看数量有用得多：进交易所充值地址 = 卖",
+      "label": "明确承接",
+      "reason": "先引历史样本，再提据其判断资金去向。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 77,
+      "prev_tail": "进新的自托管多签 = 换锁",
+      "next_head": "这是一次执行得相当克制、但隐私处理得很粗糙的老币迁移",
+      "label": "明确承接",
+      "reason": "按上一段定义的动作重新总结这批币的迁移。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 79,
+      "prev_tail": "这是一次执行得相当克制、但隐私处理得很粗糙的老币迁移",
+      "next_head": "克制在于：13 笔单独成笔、不留找零、不合并、费率压在经济档、四小时分批、至今零花费",
+      "label": "明确承接",
+      "reason": "随后列前段执行和隐私评语的具体证据。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 81,
+      "prev_tail": "粗糙在于：把四轮 dust 攻击的残留一并花掉，等于主动把自己和新地址绑进同一个分析集群，而新地址在 36 分钟内就被监控机器人反向 dust",
+      "next_head": "“中本聪醒了”大概率是误读：13 个块只占该区间 0.3% 的算力份额，更像一个早期独立矿工的全部库存，而不是那个被估计挖出 110 万枚的实体",
+      "label": "有关但转换突然",
+      "reason": "前段说关联性，后段突然恢复到中本聪身份猜测。",
+      "confidence": "中"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 83,
+      "prev_tail": "在月内已跌 26.7%、逼近两年低位的盘面上，这类叙事会被放大",
+      "next_head": "底线判断：现在没有抛压，只有预期",
+      "label": "明确承接",
+      "reason": "从新闻叙事放大承接到价格影响属于预期的说法。",
+      "confidence": "高"
+    },
+    {
+      "type": "cohesion",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 85,
+      "prev_tail": "一旦出现合并、或者向已知交易所/OTC 桌的充值地址转出，性质立刻变成供给冲击，而 650 枚只是开胃菜",
+      "next_head": "接下来盯四件事： ① 13 个新地址是否合并或首次花费",
+      "label": "明确承接",
+      "reason": "继续列出哪些后续事件会改变前面的判断。",
+      "confidence": "高"
+    }
+  ],
+  "colon": [
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 5,
+      "colon_before": "在北京时间 12 月 3 日 **12",
+      "colon_after": "27–16:18** 被逐笔清空，合计 **650 BTC**（按现价约 **3,485 万美元**），全部转入 13 ",
+      "sentence": "13 个 **2009-12-16 至 2010-01-10** 的原始 coinbase 地址，在北京时间 12 月 3 日 **12:27–16:18** 被逐笔清空，合计 **650 BTC**（按现价约 **3,485 万美元**）",
+      "label": "标题时间比例元数据或版式用途",
+      "reason": "北京时间数字的一部分。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 11,
+      "colon_before": "**13 笔交易结构高度同质",
+      "colon_after": "一笔 50 BTC 的 P2PK coinbase，加上 2–5 笔几百聪的“零钱”，单输出、无找零，全部打进 v0_p",
+      "sentence": "**13 笔交易结构高度同质：一笔 50 BTC 的 P2PK coinbase，加上 2–5 笔几百聪的“零钱”，单输出、无找零，全部打进 v0_p2wsh。** 我们逐笔核对了区块高度、原始脚本类型与手续费：",
+      "label": "结论提示",
+      "reason": "冒号前有独立判断，后面展开构成该同质结构的项目。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 35,
+      "colon_before": "统一晚了 8 小时（例如第 01 笔链上是 12-20 14",
+      "colon_after": "34 UTC，文中写作 22:34），属于时区标注错误；转出时间则是对的。",
+      "sentence": "另外，原文里的“挖出时间”比链上 UTC 时间统一晚了 8 小时（例如第 01 笔链上是 12-20 14:34 UTC，文中写作 22:34），属于时区标注错误；转出时间则是对的。",
+      "label": "标题时间比例元数据或版式用途",
+      "reason": "UTC 小时与分钟的分隔符。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 39,
+      "colon_before": "** 更硬的证据在输入脚本里",
+      "colon_after": "花费时用的公钥，与 2009 年 coinbase 输出里的那道公钥逐字节相同；这把私钥从创世后的第三个月一直保管到今天",
+      "sentence": "**13 个地址分布在 3.5 周里、跨过 12 月 30 日的首次难度调整，却由同一个签名者在 4 小时内一次性搬走，这本身就足以判定是单一控制者。** 更硬的证据在输入脚本里：花费时用的公钥，与 2009 年 coinbase 输出里的",
+      "label": "其他正文冒号",
+      "reason": "比较证据强度的提示语，判断内容要到右侧才首次出现。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 41,
+      "colon_before": "这批区块有一个容易被忽略的特征",
+      "colon_after": "**每个块里只有一笔交易，也就是只有 coinbase，没有其他转账**。2009 年底全网还没有矿池（第一个矿池要到 ",
+      "sentence": "这批区块有一个容易被忽略的特征：**每个块里只有一笔交易，也就是只有 coinbase，没有其他转账**。2009 年底全网还没有矿池（第一个矿池要到 2010 年底才出现），这是典型的**单人 CPU 挖矿**。13 个块占该区间约 3,",
+      "label": "其他正文冒号",
+      "reason": "预告将给一个特征，冒号前未陈述特征。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 47,
+      "colon_before": "其中 2021 年那轮尤其典型",
+      "colon_after": "一笔交易向近 200 个地址各发 547 聪，收款人里塞满了 `1Lets1xxxx1use1…`、`1fuLL1xxx",
+      "sentence": "**原文说的“别人打进来的几笔零钱”，是四轮 dust 攻击的残留，不是朋友转账。** 每个旧地址都收到过约 **547 聪**（当时约 0.3 美元）的小额输出，分别来自 2020 年 8–11 月、2021 年 1–2 月、2025 年",
+      "label": "结论提示",
+      "reason": "先判断这一轮尤其典型，随后列样本交易作依据。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 49,
+      "colon_before": "后果是",
+      "colon_after": "**13 个新地址被 dust 的父交易绑进了同一个分析集群**，加上 4 小时内 13 笔同模板交易的时间相关性，链上",
+      "sentence": "今天操作者把这四轮 dust 全部当普通 UTXO 一起花掉了。后果是：**13 个新地址被 dust 的父交易绑进了同一个分析集群**，加上 4 小时内 13 笔同模板交易的时间相关性，链上分析公司几乎不需要额外信息就能把它们归为同一实体",
+      "label": "其他正文冒号",
+      "reason": "分隔泛称的后果与第一次给出的具体判断。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 51,
+      "colon_before": "更能说明问题的是新地址的遭遇",
+      "colon_after": "首次收款 36 分钟后（05:03），就有人往新地址打 dust；随后 05:10、05:28 又各来一笔。**监控机器",
+      "sentence": "更能说明问题的是新地址的遭遇：首次收款 36 分钟后（05:03），就有人往新地址打 dust；随后 05:10、05:28 又各来一笔。**监控机器人是实时盯着的，搬迁完成的当天就开始给新地址“贴标签”。**",
+      "label": "其他正文冒号",
+      "reason": "泛指新地址的遭遇，未给出独立结论。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 62,
+      "colon_before": "所以更准确的读法是",
+      "colon_after": "**这是防御性整理，不是恐慌性出逃。** 费率贴着经济档、四小时分批、不留找零、不碰交易所，每一条都指向“计划好的”，而",
+      "sentence": "所以更准确的读法是：**这是防御性整理，不是恐慌性出逃。** 费率贴着经济档、四小时分批、不留找零、不碰交易所，每一条都指向“计划好的”，而不是“看到新闻才动手”。",
+      "label": "其他正文冒号",
+      "reason": "右侧首次给出作者定性，左侧是预告。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 73,
+      "colon_before": "看目的地比看数量有用得多",
+      "colon_after": "**进交易所充值地址 = 卖；进新的自托管多签 = 换锁。**",
+      "sentence": "判断这批币的性质，看目的地比看数量有用得多：**进交易所充值地址 = 卖；进新的自托管多签 = 换锁。**",
+      "label": "结论提示",
+      "reason": "先作应重看去向的独立判断，右侧给出两个判定例子。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 79,
+      "colon_before": "克制在于",
+      "colon_after": "13 笔单独成笔、不留找零、不合并、费率压在经济档、四小时分批、至今零花费。粗糙在于：把四轮 dust 攻击的残留一并花",
+      "sentence": "克制在于：13 笔单独成笔、不留找零、不合并、费率压在经济档、四小时分批、至今零花费。粗糙在于：把四轮 dust 攻击的残留一并花掉，等于主动把自己和新地址绑进同一个分析集群，而新地址在 36 分钟内就被监控机器人反向 dust。",
+      "label": "其他正文冒号",
+      "reason": "克制在于只提示后文，左侧没有完整论断。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 81,
+      "colon_before": "“中本聪醒了”大概率是误读",
+      "colon_after": "13 个块只占该区间 0.3% 的算力份额，更像一个早期独立矿工的全部库存，而不是那个被估计挖出 110 万枚的实体。但",
+      "sentence": "“中本聪醒了”大概率是误读：13 个块只占该区间 0.3% 的算力份额，更像一个早期独立矿工的全部库存，而不是那个被估计挖出 110 万枚的实体。但市场不需要它是真的，只需要它像真的；在月内已跌 26.7%、逼近两年低位的盘面上，这类叙事会",
+      "label": "结论提示",
+      "reason": "先给归属判断，接着给分母和推断依据。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 83,
+      "colon_before": "**底线判断",
+      "colon_after": "现在没有抛压，只有预期。** 只要这 13 个 `bc1q…` P2WSH 地址不动，事件就停留在“安全整理”；一旦出现",
+      "sentence": "**底线判断：现在没有抛压，只有预期。** 只要这 13 个 `bc1q…` P2WSH 地址不动，事件就停留在“安全整理”；一旦出现合并、或者向已知交易所/OTC 桌的充值地址转出，性质立刻变成供给冲击，而 650 枚只是开胃菜。",
+      "label": "标题时间比例元数据或版式用途",
+      "reason": "作为粗体的结论标签使用。",
+      "confidence": "高"
+    },
+    {
+      "type": "colon",
+      "file": "miner.baseline.zh-CN.md",
+      "line": 85,
+      "colon_before": "**接下来盯四件事",
+      "colon_after": "** ① 13 个新地址是否合并或首次花费；② 是否流向 Galaxy、FalconX、Cumberland 一类 OT",
+      "sentence": "**接下来盯四件事：** ① 13 个新地址是否合并或首次花费；② 是否流向 Galaxy、FalconX、Cumberland 一类 OTC 桌或交易所充值地址；③ 同一矿工是否还有第二批 coinbase 跟进（这才是“110 万枚”叙",
+      "label": "空转提示",
+      "reason": "后接四项观察清单，前半没有独立判断。",
+      "confidence": "高"
+    }
+  ],
+  "iso3": []
+}

@@ -24,6 +24,14 @@ export function countProjectsByType(types: readonly string[]): number {
 
 export const PROJECTS = [
   {
+    name: "Stablecoin Cards",
+    description: "Global stablecoin card industry study covering spending, issuing APIs, unit economics, and regulation",
+    type: "PayFi",
+    slug: "global-crypto-card-and-stablecoin-payment-industry-research",
+    color: "#0F766E",
+    initial: "API",
+  },
+  {
     name: "OpenHype",
     description: "Physical trading card packs on X Layer, with estimated buybacks, vault custody, and limits on draw verification",
     type: "RWA",

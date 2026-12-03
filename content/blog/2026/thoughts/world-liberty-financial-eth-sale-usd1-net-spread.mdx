@@ -1,0 +1,139 @@
+---
+title: "World Liberty Financial：12,121 枚 ETH 的止损与 USD1 的净利差"
+publishedAt: "2026-12-03"
+summary: "复盘 World Liberty Financial 出售 ETH 等值资产、退出 WLFI 抵押仓位的过程，核算 USD1 储备收益与 Dolomite 资金成本，并分析脱锚时的流动性。"
+slug: "world-liberty-financial-eth-sale-usd1-net-spread"
+category: "thoughts"
+language: "zh-CN"
+translationKey: "world-liberty-financial-eth-sale-usd1-net-spread"
+sourceSlug: "world-liberty-financial-eth-sale-usd1-net-spread"
+---
+
+## TL;DR
+
+- **国库暂时脱离了清算压力。** 11 月 27–28 日，World Liberty Financial（WLF）卖出约 **12,121 枚 ETH 等值资产**。WLFI 在 11 月 28 日跌破原先 **0.02 美元以上**的估算清算线，WLF 公布减债后该线已降至约 **0.0063 美元**。12 月 1 日，WLF 结清以 WLFI 抵押的仓位，取回 **49.9 亿枚 WLFI**，仍有以 USDC 作抵押的 USD1 债务。
+- **去杠杆消耗了国库的 ETH。** 11 月 27 日至 12 月 1 日，WLF 共卖约 **19,308 枚 ETH 等值资产**，含 mETH。按均价 **1,652 美元**、估算成本 **3,244 美元**计，亏损约 **3,074 万美元（−49%）**。计入 SOL，出售所得约 **3,320 万美元**。战略储备钱包的估值中 **94.8% 是 WLFI**，ETH 余额已归零。
+- **USD1 的薄弱环节是流动性与分发成本。** 储备年化收益率约 **3.5%**。Dolomite 的 USD1 供应利率曾报 **10.43%**，借款利率一度达 **30%**，对应的压力测算分别为 **−6.9、−26.5 个百分点**。11 月 28 日，USD1 流通量净减约 **2.58 亿枚**，Binance 盘中跌至 **0.94 USDT**。12 月初流通量约 **24 亿枚**，比 10 月高点少约 **46%**。
+- **ETH 亏损约相当于 4.4 个月的储备收入估算。** 若按 3.5% 外推，当前流通量较 10 月日均水平减少的储备收入约为 **6,100 万美元／年**，接近 ETH 亏损的两倍。减债解决了这笔抵押仓位的清算风险，尚未解决高成本渠道的盈利问题。
+
+---
+
+## 交易解剖
+
+这次卖出发生在 WLFI 抵押仓位承压时。WLF 用外部资产换流动性，目的是降低贷款敞口。
+
+11 月 27–28 日，战略储备钱包 `0x5be9…57dBB` 在约 30 分钟内经 CoW Swap 卖出约 **10,600 ETH 和 1,378 mETH**，折合约 **12,121 ETH**，换回 **1,758 万 USDC 和 248 万 USD1**。按折合卖价 **1,655 美元**和 2025 年买入成本估计 **3,244 美元**计，这一批亏损约 **1,926 万美元**。Binance 的 WLFI/USDT 收盘价从 11 月 27 日的 **0.0357** 跌至次日的 **0.0169**，已经低于原先的清算线。 [EmberCN](https://x.com/EmberCN/status/2126481214953738353) · [Bitquery 链上分析](https://bitquery.io/investigations/usd1-dolomite-pool-stuck-lenders) · [Binance 日线](https://data-api.binance.vision/api/v3/klines?symbol=WLFIUSDT&interval=1d&startTime=1795737600000&limit=5)
+
+11 月 28 日，WLF 称减债将 Dolomite 上该仓位的估算清算价从 **0.02 美元以上**降至约 **0.0063 美元**，降幅约七成。12 月 1 日，钱包再卖 **1,461.7 ETH**，共分两笔偿还约 **252 万 USD1**。随后，WLF 通过一笔独立的内部转账，将剩余约 **820 万 USD1** 债务转到以 USDC 作抵押的账户，并释放 **49.9 亿枚 WLFI**。这笔转账本身没有向池中净补入 USD1。 [WLF 11 月 28 日说明](https://x.com/worldlibertyfi/status/2126770483752325494) · [EmberCN](https://x.com/EmberCN/status/2127793582258143528) · [Bitquery 链上分析](https://bitquery.io/investigations/usd1-dolomite-pool-stuck-lenders) · [WLF 12 月 1 日披露](https://x.com/worldlibertyfi/status/2127788658308546775)
+
+| 日期 | 操作 | 规模与价格 | 结果 |
+| --- | --- | --- | --- |
+| 11/27–28 | 卖出 ETH 和 mETH，换回 USDC、USD1 | 约 12,121 ETH 等值，所得 2,006 万美元，均价 1,655 美元 | 估算亏损 1,926 万美元，减债后清算线降至约 0.0063 美元 |
+| 12/1 | 卖出 ETH 还款，随后移转剩余债务 | 1,461.7 ETH，两笔还款合计约 252 万 USD1 | 释放 49.9 亿枚 WLFI，该仓位关闭 |
+| 11/27–12/1 | 合计约 17,787 ETH、1,378 mETH、18,392 SOL | ETH 与 mETH 折合约 19,308 ETH，所得 3,190 万美元，均价 1,652 美元 | ETH 等值资产估算亏损 3,074 万美元（−49%），计入 SOL 后总所得约 3,320 万美元 |
+
+WLF 的 WLFI 抵押物未被强制平仓，Dolomite 表示没有坏账，并把原生 WLFI 市场调为仅减仓（reduce-only）。池里的 USD1 提现流动性仍然紧张。ETH 是国库当时可在不卖 WLFI 的情况下大笔变现的资产。变现所得用于应对贷款，降低了该仓位的清算风险。 [Dolomite 公告](https://x.com/Dolomite_io/status/2127925774841712965) · [Lookonchain](https://x.com/lookonchain/status/2127939957155324409) · [CryptoSlate](https://cryptoslate.com/world-liberty-sacrificed-30-million-in-ethereum-value-to-unwind-its-risky-wlfi-borrowing-strategy/)
+
+若以原稿的 **1,578 美元**作事后参照，ETH 较 **1,655 美元**卖价低约 **4.7%**。用 ETH 等值资产的出售所得除以最终释放的数量，**3,190 万美元 ÷ 49.9 亿枚 WLFI ≈ 0.0064 美元／枚**，接近减债后估算的清算线。按 **0.0123 美元**的 WLFI 参考价，释放的抵押物账面价值约为出售所得的 **1.9 倍**。抵押物原已归 WLF 所有，0.0064 美元只是两笔规模的比较基准。若 WLFI 跌破它，释放的抵押物账面价值便会低于这批 ETH 等值资产的出售所得。
+
+## 国库现状
+
+贷款关闭后，国库少了以 WLFI 抵押的仓位，剩余资产却更集中于 WLFI。
+
+按原稿 2026 年 12 月 3 日的估值快照，战略储备钱包账面净资产约 **2.287 亿美元**，其中 **176.3 亿枚 WLFI** 价值约 **2.168 亿美元（94.8%）**，ETH 余额已归零。Curve 稳定币 LP 和 Dolomite 净头寸合计约 **1,167 万美元（5.1%）**。这两项能拿出多少现金，取决于协议当时的退出和提现条件。 [OwlChart 钱包快照](https://owlchart.com/journal/02-12-2026-usd1-got-its-stolen-money-back-and-a-london-data-centre-just-signed-up)
+
+| 资产 | 账面规模 | 占净资产 | 流动性 |
+| --- | --- | --- | --- |
+| 176.3 亿枚 WLFI | 2.168 亿美元 | 94.8% | 极低，约占总量 18.2%，大额出售有价格冲击 |
+| Curve 稳定币 LP | 1,007 万美元 | 4.4% | 中高，视池深而定 |
+| Dolomite 净头寸 | 160 万美元 | 0.7% | 受池内可用流动性约束 |
+| 其他代币 | 约 19 万美元 | 0.1% | 低 |
+| 合计 | 约 2.287 亿美元 | 100% | — |
+
+WLF 12 月 1 日披露 **902 万 USDC** 对应 **743 万 USD1** 债务。12 月 2 日 **21:33 UTC**，OwlChart 读到 **534 万 USDC** 和 **375 万 USD1** 债务。约 1,167 万美元的账面缓冲大于后一个债务读数，实际可调动额还要看资金能否退出。运营、回购与 USD1 激励仍争用这笔缓冲。按原稿 **966.2 亿枚**的总量口径，钱包持有的 WLFI 约相当于总量的 **18.2%**，大额变现将冲击价格。 [WLF 债务披露](https://x.com/worldlibertyfi/status/2127788658308546775) · [OwlChart 链上读数](https://owlchart.com/journal/02-12-2026-usd1-got-its-stolen-money-back-and-a-london-data-centre-just-signed-up)
+
+WLF 称减债期间没有卖出 WLFI。不过，以 WLFI 抵押借出稳定币也能使团队取得可支配资金，同时承担清算风险。2026 年 4 月，WLF 存入约 **50 亿枚 WLFI**，借出约 **7,500 万美元**的稳定币，随后有逾 **4,000 万美元**转往 Coinbase Prime。 [Crypto.news](https://crypto.news/world-liberty-addresses-risk-concerns-over-5b-wlfi-collateral-position-on-dolomite/)
+
+WLF 在 11 月推出 WLFI 回购，首批资金可包括 USD1 储备相关收入和其他资金。回购可能为币价提供买盘。流通量收缩时，回购与资产负债表修复也要分同一笔有限的资金。 [Phemex 公告报道](https://phemex.com/news/article/trumpbacked-world-liberty-financial-announces-wlfi-token-buyback-program-funded-by-usd1-reserve-revenue-102591) · [DefiLlama 回购追踪](https://defillama.com/protocol/world-liberty-financial)
+
+减债后的主要风险变成了 WLFI 的价格和市场深度。若 WLFI 再跌 **50%**，以表中的持仓估值计算，国库账面将损失约 **1.084 亿美元**，约为这次 ETH 亏损的 **3.5 倍**。ETH 有更深的外部市场，176.3 亿枚 WLFI 则很难按屏幕报价变现。
+
+## USD1 的账本
+
+稳定币的毛储备收益来自短期美债和现金等价物。能留下多少，还要扣分发与渠道成本，包括交易所、DeFi 激励、做市和空投。USD1 的关键问题是一些渠道的资金成本高于储备收益。
+
+DefiLlama 的 UTC 日末序列显示，USD1 流通量从 **2026 年 10 月 6 日**的阶段高点 **44.69 亿枚**降至 **12 月 1 日**的 **24.24 亿枚（−45.8%）**，12 月 2 日末进一步降到 **24.08 亿枚（较高点 −46.1%）**。11 月 28 日净减少约 **2.58 亿枚**，从 11 月 2 日到 12 月 2 日的日末读数累计缩减约 **14.83 亿枚**。DefiLlama 的 10 月储备收入估算合计 **1,209 万美元**，以约 **41.63 亿枚**的月内平均流通量计算，隐含简单年化约 **3.5%**，接近 Circle 第三季度披露的 **3.5%**。按当下约 **24 亿枚**静态折算，毛储备收入约 **700 万美元／月、8,400 万美元／年**。 [DefiLlama 供应](https://defillama.com/stablecoin/world-liberty-financial-usd) · [DefiLlama 收入](https://defillama.com/protocol/world-liberty-financial) · [Circle 季报](https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm)
+
+| UTC 日期 | USD1 日末流通量 | WLFI/USDT 收盘价 |
+| --- | ---: | ---: |
+| 11/27 | 28.51 亿枚 | 0.0357 |
+| 11/28 | 25.92 亿枚 | 0.0169 |
+| 11/29 | 25.19 亿枚 | 0.0154 |
+| 11/30 | 24.43 亿枚 | 0.0131 |
+| 12/1 | 24.24 亿枚 | 0.0142 |
+
+表中 USD1 流通量采用次日 00:00 UTC 快照，WLFI 采用 Binance 现货日线。两个指标在 11 月最后一周同时走弱，这与流动性、抵押品价格互相施压的判断相符。表中没有区分各条链净缩量背后的逐笔赎回，也无法单凭两列数据确认因果。 [DefiLlama 供应](https://defillama.com/stablecoin/world-liberty-financial-usd) · [Binance 日线](https://data-api.binance.vision/api/v3/klines?symbol=WLFIUSDT&interval=1d&startTime=1795737600000&limit=5)
+
+挤兑初期，Dolomite 的 USD1 池规模约 **1.05 亿美元**，其中 **超过 99%** 的贷款集中在三组借款人手中。WLF 两个账户当时共欠约 **3,120 万 USD1**（约 30%），通过 Concrete 的另两笔敞口约 **4,530 万**和 **2,840 万 USD1**。两个与 Gate 相关的钱包供应约 **9,190 万 USD1**，约占 **87%**。2026 年 4 月的观测中，USD1 供应利率曾报 **10.43%**，此前峰值 **34%**，同一读数中 USDC 为 **9.07%**、USDT 为 **7.74%**。USD1 借款利率一度达 **30%**，当时池中资金几乎被借尽。 [Bitquery 链上分析](https://bitquery.io/investigations/usd1-dolomite-pool-stuck-lenders) · [BlockBeats 利率快照](https://en.theblockbeats.news/flash/340640) · [Phemex 借款利率](https://phemex.com/news/article/wlfi-borrows-5044m-on-dolomite-amid-30-loan-rate-71651)
+
+| 项目 | 数值 | 含义 |
+| --- | --- | --- |
+| 储备收益率 | 约 3.5% | 按原有储备规模和毛储备收入估算，与 Circle 披露接近 |
+| Dolomite USD1 供应利率 | 10.43% 的快照，此前峰值 34% | 池中存款端的利率，随利用率和激励变化 |
+| Dolomite USD1 借款利率 | 一度约 30% | 当时借款端资金成本的估计 |
+| 负利差压力测算 | −6.9 和 −26.5 个百分点 | 分别以 3.5% 减去 10.43% 和 30% |
+| 每 10 亿美元高成本流通量 | 每年约 6,930 万美元负差额 | 假设这部分资金全部按 10.43% 融入并取得 3.5% |
+| ETH 估算亏损／当前月毛储备收入 | 约 4.4 个月 | 3,074 万美元 ÷ 约 700 万美元 |
+
+Dolomite 的存贷款利率随资金利用率变化。这些差值衡量 WLF 在高成本渠道买流动性或自行借款的压力，公开数据不足以据此推出 USD1 的整体净利润率。Dolomite 承载 WLFI Markets 的借贷界面。其联合创始人 Corey Caplan 同时在 WLF 任职，WLF 也披露从 Dolomite 获得整合及营销费用。BitGo 承担 USD1 的发行和直接赎回，WLF 关联方拥有品牌、提供部分服务并享有储备利息权益。供应与借款都集中在少数账户，这组池子的数据难以证明有独立、稳定的需求。 [Dolomite 利率机制](https://docs.dolomite.io/guide/stats) · [Cointelegraph](https://cointelegraph.com/news/wlfi-crash-world-liberty-lending-dolomite) · [AI Financial 申报文件](https://www.sec.gov/Archives/edgar/data/862861/000149315226054713/form10-qa.htm) · [WLF 披露](https://worldlibertyfinancial.com/multichain)
+
+BitGo 的 10 月 31 日鉴证列出 **38.751 亿美元**赎回资产与 **38.468 亿枚**当时可赎回 USD1，简单覆盖率约 **100.74%**。计入 **2,782.4 万枚**当时暂受限制的 USD1 后，鉴证列报的盈余约 **45.44 万美元**。这确认了 10 月月末口径，11 月 28 日当天的储备情况仍须看后续鉴证。Binance 的 USD1/USDT 当日最低为 **0.94**，收于约 **0.9990**。当 Dolomite 资金已被借走，存款人须等资金回流才有提现空间。手中能转让 USD1 的交易者可以在二级市场卖出，但要承受折价。BitGo 的直接赎回则面向符合其条件的账户。 [BitGo 10 月鉴证](https://landing.bitgo.com/rs/552-OGK-141/images/USD1_Reserve_Attestation_Report_October_2026.pdf) · [Binance USD1 日线](https://data-api.binance.vision/api/v3/klines?symbol=USD1USDT&interval=1d&startTime=1795824000000&limit=2) · [Bitquery 链上分析](https://bitquery.io/investigations/usd1-dolomite-pool-stuck-lenders)
+
+## 竞争坐标
+
+USD1 的流通量收缩后，RLUSD 与 USDG 已排在它前面。以下按 DefiLlama 在 2026 年 12 月 3 日的美元锚定代币流通量快照排序，规模按面值估计。 [DefiLlama 稳定币数据](https://stablecoins.llama.fi/stablecoins)
+
+| 稳定币 | 流通规模 | 相对位置 |
+| --- | ---: | --- |
+| USDT | 1,729.7 亿美元 | 第 1 |
+| USDC | 684.8 亿美元 | 第 2 |
+| USDe | 47.94 亿美元 | 收益型 |
+| USDS | 38.08 亿美元 | DeFi 原生 |
+| DAI | 37.00 亿美元 | DeFi 原生 |
+| RLUSD | 28.51 亿美元 | 已超过 USD1 |
+| USDG | 26.29 亿美元 | 交易所联盟，已超过 USD1 |
+| **USD1** | **约 24.0 亿美元** | **第 8** |
+| PYUSD | 22.99 亿美元 | 紧随其后 |
+
+USD1 10 月初的阶段高点约 **44.69 亿枚**，本次快照仅约 **24 亿枚**，不足 USDT、USDC 合计约 **2,415 亿美元**的 **1%**。按 **3.5%** 的储备收益率，以 10 月日均作对照，当前规模每年少带来约 **6,100 万美元**毛储备收入。此时继续用高息换规模，会进一步压缩留给运营的资金。
+
+Circle 第三季度的储备回报率为 **3.5%**，同比下降 **61 个基点**。规模更大的发行方也在承受利率回落。USD1 要在这个底盘上竞争。若高成本渠道缺少有机流量，补贴退坡后流通量还可能缩减。 [Circle 季报](https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm) · [Circle 业绩声明](https://www.sec.gov/Archives/edgar/data/1876042/000187604226000309/finalq3epr-110326.htm)
+
+12 月 1 日听证会上，美国货币监理署（OCC）负责人表示会了解 USD1 脱锚和 BitGo 发行安排。Warren 此前已敦促审查相关安排。OCC 公告称，《GENIUS Act》及实施最终规则将于 **2027-01-18** 生效。OCC 于 **2026-08-14** 对 World Liberty Trust Company 发出有条件的初步批准。若信托银行获准开业并承接 BitGo 的 USD1 储备资产与负债，WLF 有机会把部分发行经济收益留在集团内。听证和牌照附带条件仍使时间表与最终成本不确定。 [国会听证](https://financialservices.house.gov/calendar/eventsingle.aspx?EventID=411254) · [Decrypt 听证报道](https://decrypt.co/384406/occ-to-look-into-world-libertys-usd1-depeg-comptroller-tells-congress) · [Warren 致 OCC 函](https://www.banking.senate.gov/imo/media/doc/20250731_letter_to_gould_re_occ.pdf) · [OCC 有条件批准](https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1385.pdf) · [OCC 最终规则公告](https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-92.html)
+
+## 情景与观察指标
+
+基准情形是继续经营、规模收缩，短期难见 V 型反转。下列收入区间为原稿的情景估算，按储备毛收入观察，尚未扣分发和运营开支。
+
+| 情景 | 触发条件 | 对国库与 USD1 的含义 |
+| --- | --- | --- |
+| 基准 | USD1 稳在 20 亿–25 亿枚，Dolomite 流动性恢复，WLFI 在 0.01–0.015 美元 | 年毛储备收入约 7,000 万–8,500 万美元，以利息维持运营、回购有限，未出现强制出售 WLFI |
+| 乐观 | OCC 信托牌照落地并承接发行，Binance／MGX 有机流量回归，USD1 超过 30 亿枚 | 净利差可能改善，WLFI 或回到 0.02–0.03 美元，国库缓冲增加 |
+| 悲观 | USD1 低于 20 亿枚，Dolomite 流动性持续受限，WLFI 跌破 0.006 美元 | 年毛储备收入低于 7,000 万美元，国库或被迫卖 WLFI 或再借款，流动性与价格可能互相拖累，监管压力增加 |
+
+接下来盯六个指标：
+
+1. **USD1 日度流通量**能否守住 **24 亿枚**，这决定储备收入的规模。
+2. **Dolomite USD1 池**可提现资金是否恢复，原生 WLFI 市场是否仍仅减仓。
+3. **BitGo 的 11 月储备鉴证**发布后，核对脱锚之后的储备覆盖率是否仍高于 100%。
+4. **WLFI 回购与储备收入**的变化。若规模继续收缩、回购持续，国库缓冲会被消耗。
+5. **OCC 与 GENIUS Act**的进展，包括 **2027-01-18** 生效节点和开业条件。
+6. **WLFI 相对 0.0064 美元**的位置，这是衡量回收抵押物账面价值与 ETH 出售所得的比较基准。
+
+## 结论
+
+WLF 先把原来 **0.02 美元以上**的估算清算线降到 **0.0063 美元**附近，再关闭以 WLFI 抵押的仓位。**49.9 亿枚 WLFI**得以取回，Dolomite 称没有坏账。这笔贷款的清算风险已解除。
+
+国库短期的代价是失去容易变现的 ETH，剩余资产几乎全部押在 WLFI 上。USD1 在其关键 DeFi 渠道之一的资金成本又远高于约 **3.5%** 的储备收益。Dolomite 的资金大量集中在少数借款人和存款人手中，流通量比 10 月阶段高点已少约 **46%**。发行、分发、借款与费用收入之间的利益和风险仍相互牵连。
+
+**短期去杠杆成功，高成本分发的问题仍在。** 后续最值得看的两个数字是 USD1 的 **24 亿枚**流通量和 WLFI 的 **0.0064 美元**。前者关系到储备收入规模，后者衡量被释放的抵押物价值能否覆盖同一期间 ETH 等值资产的出售所得。

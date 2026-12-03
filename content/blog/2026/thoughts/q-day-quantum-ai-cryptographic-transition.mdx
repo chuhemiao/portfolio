@@ -1,0 +1,743 @@
+---
+title: "Q-Day：量子计算、超级智能与全球密码学安全范式的重构"
+publishedAt: "2026-12-03"
+summary: "梳理 Q-Day 的五个阶段、AI 辅助密码研究与量子资源估算，核对后量子迁移政策、签名成本和 Bitcoin、Ethereum、Solana 的进展。"
+slug: "q-day-quantum-ai-cryptographic-transition"
+category: "thoughts"
+language: "zh-CN"
+translationKey: "q-day-quantum-ai-cryptographic-transition"
+sourceSlug: "q-day-quantum-ai-cryptographic-transition"
+---
+
+研究日期为 **2026 年 12 月 3 日**。本文讨论后量子密码学、AI 辅助密码研究及量子计算对国家安全、金融基础设施和区块链的影响，也分析产业机会。
+
+## 01. 核心摘要
+
+2026 年 12 月 2 日，美国国家网络总监办公室（ONCD）、国家安全局（NSA）与网络安全和基础设施安全局（CISA）发布联合声明，敦促加快后量子密码学（Post-Quantum Cryptography，PQC）迁移。Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 同日发布八方声明，支持加快这项迁移。
+
+数字基础设施同时受到量子计算和 AI 辅助研究的影响。
+
+- 量子计算正在降低执行密码破解算法的物理资源门槛。
+- AI 正在降低发现新数学定理、密码分析算法和量子计算优化方法的认知成本。
+- AI 与量子计算的结合，可能使传统密码安全生命周期的预测模型失效。
+- 后量子密码算法本身也不是绝对安全的，其安全性仍然建立在数学困难性假设之上。
+- 全球互联网、金融体系、区块链、数字身份、国家通信及软件供应链，将面临一场持续多年的密码基础设施迁移。
+
+截至 2026 年 12 月 3 日，公开证据尚不能证明 RSA-2048 已经被实际破解。美国政府的联合声明也明确指出，近期 AI 能力进展尚未对相关密码系统构成即时且广泛的威胁。
+
+密码迁移需要提前完成，尤其是仍有多年保密要求的数据。 [ONCD、NSA 与 CISA 联合声明](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [八家公司联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) · [CIRG 独立评估](https://cirg.org/statements/1/)
+
+## 02. 2026 年 12 月密码学事件：事实、传言与战略信号
+
+### 2.1 事件时间线
+
+| 日期 | 事件 | 事件性质 |
+| ------------- | --------------------------------- | ------ |
+| 2024.08 | NIST 发布首批三项后量子密码标准 | 正式技术标准 |
+| 2025.05 | Google 研究人员显著降低 RSA-2048 量子破解资源估算 | 理论研究 |
+| 2026.03 | Google 等研究人员公布新的椭圆曲线密码破解资源估算 | 理论研究 |
+| 2026.11.16 | Anthropic 向部分外部密码学专家披露研究成果 | 事前安全披露 |
+| 2026.11 下旬 | 社交媒体出现 RSA 已被 AI 实验室破解的传言 | 未经证实 |
+| 2026.11.30 | Anthropic 公开四篇格密码学研究论文 | 理论研究 |
+| 2026.12.01 | Cloudflare 表示现行后量子密码仍然安全 | 技术评估 |
+| 2026.12.02 | ONCD、NSA、CISA 发布联合声明 | 国家安全政策 |
+| 2026.12.02（12.03 更新） | 八家公司发表联合声明，支持加快 PQC 迁移 | 产业声明 |
+
+时间线根据政府及企业声明、研究发布记录、CIRG 与 Cloudflare 评估整理。 [ONCD、NSA 与 CISA 联合声明](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [八家公司联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) · [CIRG 独立评估](https://cirg.org/statements/1/) · [Anthropic 11 月 30 日论文公开记录](https://github.com/anthropics/formal-math/commits) · [Cloudflare 12 月 1 日评估](https://blog.cloudflare.com/pq-is-still-safe/) · [NIST 首批后量子标准](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/) · [Gidney 的 2025 年估算](https://arxiv.org/abs/2505.15917) · [2026 年 ECC 资源估算](https://arxiv.org/abs/2603.28846)
+
+### 2.2 RSA 究竟有没有被破解？
+
+目前应该严格区分以下四件事。
+
+| 事件 | 当前判断 |
+| --------------------- | -------- |
+| AI 发现新的数学与密码分析方法 | 已有公开研究支持 |
+| RSA-2048 被通用经典计算机实际破解 | 尚无公开证据 |
+| 大型容错量子计算机理论上能够破解 RSA | 已知数学理论 |
+| NIST 后量子密码标准已经失效 | 尚无证据支持 |
+
+Anthropic 近期发表的研究主要针对结构化格（Structured Lattices），涉及 ML-KEM 和 ML-DSA 背后的部分数学问题，而非 RSA 整数分解问题。
+
+其新算法在非常大的参数规模下具有渐近复杂度优势，但在目前实际部署的密码参数下，攻击成本仍然远高于已有方法。
+
+研究表明新的密码分析方法可能更快出现。已公开的结论限于特定格问题，当前标准参数的实用安全判断未因此改变。RSA-2048 实际分解仍无公开验证。 [CIRG 独立评估](https://cirg.org/statements/1/) · [Cloudflare 12 月 1 日评估](https://blog.cloudflare.com/pq-is-still-safe/)
+
+## 03. Q-Day 究竟是什么？
+
+Q-Day（Quantum Day）通常指量子计算机首次具备在现实时间与资源约束下，破解现行主流公钥密码系统能力的临界时刻。
+
+这种量子计算机被称为 CRQC（Cryptographically Relevant Quantum Computer），即具有密码分析实际意义的量子计算机。
+
+政府和金融基础设施可以按五个阶段观察能力进展。
+
+### Q-Day 的五个演化阶段
+
+| 阶段 | 含义 |
+| --- | --- |
+| Q0 理论突破 | 新方法显著改变复杂度或资源估算，工程上尚无法执行。已有这类成果。 |
+| Q1 工程可行性突破 | 大规模容错计算的资源需求进入工程可行范围。 |
+| Q2 隐蔽密码分析能力 | 国家机构或少数实验室可能先获得高价值密钥的密码分析能力，状态未必公开。 |
+| Q3 公开验证的 Q-Day | 主流公钥密码受到实际验证的破解，并获独立复核。 |
+| Q4 能力规模化 | 随着能力扩散、成本下降，未完成迁移的数字基础设施面临系统性风险。 |
+
+本文提出的分析框架，并非官方标准。各阶段可能重叠，隐蔽能力也可能无法被公开观测。
+
+Q2 可能带来更大的风险。率先获得能力的机构可能为了维持情报优势而暂不公开，所以公开验证的时间可能滞后。政府、金融机构及云服务商需要给迁移留出提前量。
+
+## 04. 量子计算究竟如何威胁现代密码学？
+
+### 4.1 现代数字文明的数学基础
+
+现代互联网用多种密码学原语处理签名、密钥建立、加密与完整性校验。
+
+| 密码算法 | 数学基础 | 主要用途 |
+| ----------- | ------------ | -------------- |
+| RSA | 大整数分解困难性 | 数字签名、传统密钥交换 |
+| ECC / ECDSA | 椭圆曲线离散对数 | 区块链、数字签名 |
+| ECDH | 椭圆曲线离散对数 | TLS 密钥交换 |
+| Ed25519 | 椭圆曲线离散对数 | Solana、SSH |
+| BLS | 配对友好曲线上的困难问题 | Ethereum 共识签名 |
+| AES | 对称密码安全性 | 数据加密 |
+| SHA-256 | 哈希函数安全性 | Bitcoin、数据完整性 |
+| KZG | 椭圆曲线与双线性配对 | Ethereum 数据可用性 |
+| ML-KEM | 模格困难性问题 | 后量子密钥封装 |
+| ML-DSA | 模格困难性问题 | 后量子数字签名 |
+
+传统公钥密码学的基本逻辑是：某些数学运算可以非常容易地正向执行，但逆向求解在现有计算资源下极其困难。
+
+以 RSA 为例：
+
+`N = p × q`
+
+将两个大素数相乘容易计算。仅根据乘积 N 恢复两个大素数，可能需要极高的计算成本。
+
+这类系统依赖逆向求解在可用资源下的计算不可行性。
+
+一旦计算模型或者求解算法发生根本变化，这种安全假设也可能失效。
+
+### 4.2 Shor 算法：公钥密码学的根本威胁
+
+1994 年，Peter Shor 提出了能够在理想量子计算模型下，以多项式时间解决整数分解与离散对数问题的量子算法。
+
+这意味着足够强大的容错量子计算机原则上可以威胁：
+
+- RSA、Diffie-Hellman 和 ECDH。
+- ECDSA、Ed25519 和 Schnorr 签名。
+- BLS 签名以及依赖相应离散对数困难性的密码系统。
+- KZG 和多种基于椭圆曲线的零知识证明系统。
+
+Shor 算法将这些问题在理想量子计算模型下的求解复杂度降至多项式时间。
+
+### 经典计算与量子计算的复杂度差异
+
+复杂度增长趋势示意图，并非实际运行时间测试。经典 RSA 分解的最佳通用已知算法属于亚指数复杂度。
+
+对 RSA 和 ECC 增加密钥长度会提高资源要求，Shor 算法的复杂度优势仍然存在。 [Shor 的原始论文](https://doi.org/10.1109/SFCS.1994.365700)
+
+### 4.3 Grover 算法：对称密码和哈希函数的威胁
+
+Grover 算法与 Shor 算法不同。
+
+它能够在理想量子查询模型下，为非结构化搜索提供平方级加速。
+
+`O(N) → O(√N)`
+
+对于理想化的对称密钥搜索：
+
+| 算法 | 经典穷举复杂度 | 理想量子查询复杂度 |
+| ------------ | ------- | --------- |
+| AES-128 | 2¹²⁸ | 2⁶⁴ |
+| AES-256 | 2²⁵⁶ | 2¹²⁸ |
+| SHA-256 原像搜索 | 2²⁵⁶ | 2¹²⁸ |
+| SHA-512 原像搜索 | 2⁵¹² | 2²⁵⁶ |
+
+表中是理想查询量。现实耗时还取决于量子电路、纠错和并行化开销，哈希碰撞需要另外分析。RSA 和 ECC 的数学假设面临直接挑战。AES-256 和 SHA-256 原像搜索在此模型中仍有较大的安全余量。
+
+这意味着 Bitcoin 更迫切的量子风险是数字签名与资产所有权，而非 SHA-256 本身。 [Grover 查询复杂度研究](https://arxiv.org/abs/quant-ph/9605043)
+
+## 05. 距离 Q-Day 还有多远？
+
+### 5.1 RSA-2048 的破解成本正在下降
+
+2025 年，Google Research 的 Craig Gidney 发表论文：
+
+《How to factor 2048 bit RSA integers with less than a million noisy qubits》
+
+该研究将 RSA-2048 分解所需的物理量子比特资源估算，从此前约 2000 万个降低到不足 100 万个，估算运行时间不到一周。
+
+### RSA-2048 量子攻击资源估算的变化
+
+| 研究 | 物理量子比特 | 估算执行时间 |
+| --- | --- | --- |
+| 2019 年（Gidney 与 Ekerå） | 约 20,000,000 | 约 8 小时 |
+| 2025 年（Gidney） | 约 900,000（原图取整，论文表述为不足 100 万） | 不到一周 |
+
+原图标出约 95% 的比特数下降和超过 20 倍的规模差异。两项估算的执行时间和工程条件不同，也不代表已经实现的硬件能力。
+
+资源估算下调主要来自算术、电路与纠错设计的进展，包括 Magic State 制备与量子电路资源分配。
+
+即使量子硬件发展速度没有超出预期，算法和纠错技术的进步，也可能不断降低 Q-Day 的实现门槛。 [Gidney 与 Ekerå 的 2019 年估算](https://arxiv.org/abs/1905.09749) · [Gidney 的 2025 年估算](https://arxiv.org/abs/2505.15917)
+
+### 5.2 ECC 的量子破解门槛可能低于 RSA
+
+2026 年 3 月 30 日，Google Quantum AI 等研究人员发表：
+
+《Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations》
+
+该研究指出，在特定超导量子计算架构及错误率假设下，256 位椭圆曲线离散对数问题可以使用少于 50 万个物理量子比特的系统，在分钟级时间内求解。
+
+| 研究对象 | 物理量子比特 | 估算时间 | 年份 |
+| --- | --- | --- | --- |
+| RSA-2048 | 不足 100 万 | 不到一周 | 2025 |
+| 256 位 ECC | 不足 50 万 | 分钟级 | 2026 |
+
+两者基于不同的攻击电路与工程假设，不能简单进行倍数比较。
+
+但从风险管理角度来看，Bitcoin、Ethereum 等使用椭圆曲线签名体系的区块链，并不一定比依赖 RSA 的传统金融基础设施更加安全。 [Gidney 的 2025 年估算](https://arxiv.org/abs/2505.15917) · [2026 年 ECC 资源估算](https://arxiv.org/abs/2603.28846)
+
+## 06. 全球量子计算产业的真实进展
+
+真正有意义的量子计算机，不能只看物理量子比特数量。
+
+一个具有大量物理量子比特、但无法长时间执行可靠量子电路的系统，与能够运行数十亿次逻辑门操作的容错量子计算机，存在本质区别。
+
+### 从物理量子比特到密码分析能力
+
+需要持续观察的核心工程指标包括逻辑量子比特数量、逻辑错误率、双量子比特门保真度、容错非 Clifford 门吞吐量、量子电路深度、纠错周期、系统连接性和规模化制造成本。
+
+### 6.1 六大技术路线
+
+| 技术路线 | 代表机构 | 主要优势 | 主要瓶颈 |
+| ---- | --------------------------- | ------------- | ------------- |
+| 超导量子 | Google、IBM、Rigetti | 门操作速度快、工程生态成熟 | 低温系统、布线、扩展与纠错 |
+| 离子阱 | IonQ、Quantinuum | 高保真度、良好连接性 | 操作速度、模块扩展 |
+| 中性原子 | QuEra、Atom Computing、Pasqal | 大规模原子阵列、可重构连接 | 门保真度、原子损失 |
+| 光量子 | PsiQuantum、Xanadu | 光子网络及制造扩展潜力 | 光子损耗、纠错资源 |
+| 硅自旋 | Diraq、Intel | 半导体制造兼容性潜力 | 器件一致性、系统控制 |
+| 拓扑量子 | Microsoft | 理论上的硬件级保护潜力 | 基础物理与工程验证 |
+
+### 6.2 主要研发团队与工程目标
+
+**Google Quantum AI**
+
+2024 年发布的 Willow 使用 105 个物理量子比特，并实现低于表面码阈值的量子纠错实验。其密码分析与量子算法团队也持续降低 RSA 和 ECC 的理论资源需求。
+
+**IBM Quantum**
+
+IBM 于 2026 年 11 月重申 Starling 路线图，目标是在 **2029 年**用 **200 个逻辑量子比特**执行 **1 亿次**容错量子操作。这是工程目标。
+
+**Quantinuum / IonQ**
+
+离子阱路线的重要参与者，其研究价值不仅在于量子比特数量，还包括高保真度操作、逻辑编码与量子系统互联。
+
+**QuEra / Atom Computing**
+
+中性原子路线适合扩展阵列。研究者已在数十个逻辑量子比特上展示编码和电路实验，距离密码分析所需的大规模容错计算仍有差距。
+
+**PsiQuantum / Microsoft**
+
+分别探索光量子与拓扑量子等差异化路线，均是美国 DARPA 量子基准评估项目的重要参与者。
+
+DARPA 的 Quantum Benchmarking Initiative（QBI）评估量子系统能否于 **2033 年**实现计算价值超过运行成本的实用规模。DARPA 于 **2026 年 10 月 7 日**宣布 Atom Computing、Diraq、IBM 和 IonQ 进入 Stage C，与早先进入最终阶段的 Microsoft 和 PsiQuantum 一同受评。
+
+但必须明确，工业级量子计算（Utility-Scale Quantum Computing）并不必然等价于能够破解 RSA 的量子计算。 [Google Willow 发布](https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/) · [IBM Starling 路线图](https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling) · [中性原子逻辑量子处理器论文](https://www.nature.com/articles/s41586-023-06927-3) · [DARPA 最终评估阶段公告](https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage)
+
+## 07. AI 与量子计算的结合：为什么 2026 年是一个重要转折点？
+
+过去，密码学界主要依赖两个相对独立的变量预测密码安全生命周期：
+
+1. 经典计算机的算力增长速度。
+2. 量子计算机的工程发展速度。
+
+现在必须引入第三个变量：机器智能发现新算法的能力。
+
+### 7.1 AI 正在成为数学与密码学研究主体
+
+2026 年已经出现了多个值得重视的研究事件。
+
+| 时间 | 研究机构 | 研究成果 |
+| ------- | --------- | ------------------------------ |
+| 2026.07 | Anthropic | 发现针对 HAWK 签名方案及缩减轮数 AES 的新攻击方法 |
+| 2026.08 | OpenAI | 公布数学与理论计算机科学领域的十项研究进展 |
+| 2026.10 | OpenAI | 公开声称反驳指数时间假设（ETH）的研究稿与 Lean 形式化，供独立复核 |
+| 2026.11 | Anthropic | 公布针对结构化格密码问题的新量子算法及相关数学证明 |
+
+Anthropic 在 **2026 年 7 月 28 日**披露 HAWK 候选签名方案及缩减轮数 AES 两项研究，报称每项的模型 API 成本约 **10 万美元**。
+
+这些成果并没有导致生产环境中的主流加密算法失效，但说明密码分析正在逐步成为一种可以投入计算资源、组织自动化实验并获取数学研究成果的活动。
+
+在公开、负责任的研究中，AI 可以参与数学发现、形式化验证和算法分析，并与实验结果相互校验。
+
+这与传统科研最大的区别在于，假设模型能够持续提高研究能力，数学发现的边际成本就可能持续下降。
+
+过去需要多个博士研究人员花费数年完成的探索，未来可能由人类研究人员与大规模 AI Agent 系统共同完成。
+
+但这种趋势不能被直接等同于 AI 已经实现递归自我改进（RSI），更不能证明所有数学困难性问题都会被解决。 [Anthropic 7 月密码研究披露](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) · [OpenAI 8 月数学研究](https://openai.com/index/ten-advances-in-mathematics/) · [OpenAI 关于 ETH 研究的披露](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [Anthropic 11 月 30 日论文公开记录](https://github.com/anthropics/formal-math/commits)
+
+### 7.2 Anthropic 此次研究究竟意味着什么？
+
+根据密码学事件审查组织 CIRG 在 2026 年 11 月 30 日发布的独立评估，Anthropic 的主要成果针对部分 Module-LWE 和 Ring-LWE 问题。
+
+对于固定模格秩、不断增大环维度的特定问题族，新算法可以获得准多项式时间复杂度：
+
+`T(n) = n^{O(log n)}`
+
+等价的指数形式为
+
+`T(n) = 2^{O((log n)^2)}`
+
+其数学意义在于，结构化格所包含的额外代数结构，可能被量子算法利用。
+
+CIRG 对现有标准的判断有以下几项。
+
+- 新攻击在实际 NIST 参数下远比现有攻击昂贵。
+- CIRG 用 2¹⁰⁰⁰ 次量子操作说明量级。即使是这一数量，在有利于攻击的假设下也远低于最小标准参数所需资源。
+- 其他研究成果反而增强了对非结构化格密码学的理论信心。
+- NIST 的 ML-KEM 和 ML-DSA 仍应继续部署。
+- 密码体系应该具备算法多样性和快速替换能力。
+
+复杂度结论考察模格秩固定、环维度增大的问题族。ML-KEM 与 ML-DSA 的标准参数维持环维度 256，提高安全等级时增加模格秩，不能直接把渐近优势换算成当前标准的实际风险。 [CIRG 独立评估](https://cirg.org/statements/1/) · [Anthropic 11 月 30 日论文公开记录](https://github.com/anthropics/formal-math/commits)
+
+### 7.3 Q-Day 可能不再只是量子计算问题
+
+从长期战略角度，可以将数字密码危机划分为三种不同路径。
+
+| 风险路径 | 技术机制 | 是否需要量子计算机 |
+| -------------------- | --------------------- | --------- |
+| Q-Day | Shor 等量子算法实现工程化 | 需要 |
+| AI Cryptanalysis Day | AI 发现具有实际意义的新经典密码分析算法 | 不一定 |
+| AI-Quantum Day | AI 优化量子算法、纠错及硬件设计 | 需要或部分需要 |
+
+第二种路径尤其值得关注。
+
+如果未来 AI 发现一种在经典计算机上就能高效解决整数分解、离散对数或者其他主流密码困难性问题的新算法，那么密码学危机甚至可能先于大型容错量子计算机出现。
+
+目前没有证据表明这已经发生。
+
+安全评估可同时追踪芯片、容错计算和前沿模型的数学与算法研究能力。
+
+## 08. Q-Day 时间窗口：2027—2040 年情景推演
+
+Global Risk Institute 与 evolutionQ 联合发布的《Quantum Threat Timeline Report 2025》于 **2026 年 3 月 9 日**公开，汇总 **26 位**专家的调查判断。
+
+### 专家调查：CRQC 出现的可能性
+
+| 调查时间窗 | CRQC 出现的可能性 |
+| --- | --- |
+| 未来 10 年 | 28%–49% |
+| 未来 15 年 | 51%–70% |
+
+这些区间汇总专家在调查时点的判断，以该调查为起点计算 10 年和 15 年，未按历史发生频率校准。
+
+结合当前硬件发展、密码分析资源估算、企业路线图和 AI 数学研究能力，可以构建以下情景。
+
+| 时间窗口 | 情景 | 主要观察条件 |
+| --------- | -------- | ---------------------- |
+| 2027–2029 | 极端加速情景 | AI 算法突破、新型纠错或量子硬件跨越式进展 |
+| 2030–2035 | 重点风险观察窗口 | 容错量子计算实现持续规模化扩展 |
+| 2036–2040 | 较长期工程化情景 | 大规模量子系统逐渐满足密码分析需求 |
+| 2040 年以后 | 技术延迟情景 | 制造、纠错、系统互联和经济成本长期受限 |
+
+表中的窗口是研究情景。多个机构把 2029 年列入工程或迁移路线图，具体目标的适用范围各异。
+
+### 全球量子安全迁移与工程节点
+
+| 时间 | 范围与目标 |
+| --- | --- |
+| 2027-01-01 | 美国国家安全系统（NSS）适用的新商业产品采购需支持规定的后量子密码，按政策处理例外。 |
+| 2028 | 英国 NCSC 目标为完成资产盘点、风险评估与初步迁移计划。 |
+| 2029 | Google 与 Cloudflare 的迁移路线图。Ethereum Foundation 以年底为 L1 协议层目标，IBM 计划交付 Starling。 |
+| 2030-12-31 | 美国高价值及高影响联邦系统的后量子密钥建立目标。 |
+| 2031-12-31／2031 | 美国上述系统的后量子数字签名目标。英国 NCSC 同年推进优先资产迁移。 |
+| 2033 | DARPA 评估有经济价值的实用规模量子计算。 |
+| 2035 | 美国面向联邦系统的迁移目标及 NIST 旧公钥算法退场计划。英国 NCSC 目标为完成迁移。 |
+
+上述节点分别属于监管进度、企业计划或工程评估。Q-Day 的实际时间仍未知。 [GRI 量子威胁时间调查](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/) · [NSA 国家安全系统迁移要求](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4615285/nsa-announces-post-quantum-cryptography-measures-to-safeguard-national-security/) · [NCSC 英国迁移分期](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) · [Google 迁移路线图](https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/) · [Cloudflare 后量子路线图](https://blog.cloudflare.com/post-quantum-roadmap/) · [Ethereum Foundation 9 月路线图](https://blog.ethereum.org/2026/09/07/protocol-priorities) · [IBM Starling 路线图](https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling) · [美国联邦系统期限](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) · [DARPA 最终评估阶段公告](https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage) · [NIST IR 8547 迁移指南](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
+
+## 09. 为什么现在就必须迁移？Mosca 量子风险模型
+
+量子安全领域有一个经典的风险评估模型，被称为 Mosca's Inequality。
+
+`X + Y > Z`
+
+- **X** 为数据保密期限。
+- **Y** 为密码迁移所需时间。
+- **Z** 为估计的剩余安全时间。
+
+当数据保密期限与迁移周期之和大于剩余安全时间时，组织就已经面临量子风险。
+
+### Q-Day 迁移算例
+
+以 2026 年为基准，原稿的三项输入及计算结果如下。
+
+| 项目 | 算例 |
+| --- | --- |
+| 数据保密期限 X | 10 年 |
+| 迁移周期 Y | 5 年 |
+| 假设距 Q-Day 的时间 Z | 9 年 |
+| 风险时间缺口（X + Y − Z） | 6 年 |
+| 理论最迟启动年份 | 2020 年 |
+
+假设的 Q-Day 为 2035 年，倒推 2035 − 10 − 5 = 2020。该情景的风险窗口已打开。模型只为迁移规划提供算例。 [ETSI 的 Mosca 模型说明](https://www.etsi.org/deliver/etsi_tr/104000_104099/104016/01.01.01_60/tr_104016v010101p.pdf#page=31)
+
+### 9.1 Harvest Now, Decrypt Later
+
+先收集、后解密，是目前最现实的量子安全威胁之一。
+
+攻击者不需要现在就拥有量子计算机，只需要提前收集具有长期价值的加密通信数据，然后等待未来的解密能力成熟。
+
+例如：
+
+例如，2026 年留下的加密军事通信、医疗记录、企业技术或金融数据，可能在 2035 年出现相应密码分析能力后面临解密风险。
+
+如果相关数据使用了未来可被破解的公钥密钥交换机制，那么攻击者可能从历史通信记录恢复会话密钥。
+
+即使企业在 2030 年完成密码迁移，也未必能够保护此前已经被收集的数据。
+
+需要长期保密的数据在今天就有迁移需求。
+
+## 10. 后量子密码学：下一代数字文明的安全基础
+
+后量子密码算法可在普通 CPU、服务器、手机及嵌入式设备上运行，目标是防御已知的经典与量子攻击。
+
+### 10.1 主流后量子密码算法
+
+| 算法 | 原始名称 | 数学基础 | 用途 | 标准状态 |
+| ---------- | --------- | ------ | ------- | -------- |
+| ML-KEM | Kyber | 模格 | 密钥封装 | FIPS 203 |
+| ML-DSA | Dilithium | 模格 | 数字签名 | FIPS 204 |
+| SLH-DSA | SPHINCS+ | 哈希函数 | 数字签名 | FIPS 205 |
+| FN-DSA | Falcon | NTRU 格 | 紧凑数字签名 | 标准化推进中 |
+| HQC | HQC | 纠错码 | 密钥封装 | 标准化推进中 |
+| LMS / XMSS | — | 哈希函数 | 有状态数字签名 | 已有相关标准 |
+
+现行标准依据已知的经典和量子分析评估，未来新算法仍可能改变安全判断。 [NIST 首批后量子标准](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/) · [NIST 后续入选算法](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/selected-algorithms)
+
+### 10.2 PQC 最大的工程问题之一：密钥和签名体积
+
+### 传统与后量子数字签名大小对比
+
+| 签名算法 | 签名大小（字节） |
+| --- | --- |
+| Ed25519 | 64 |
+| RSA-2048 | 256 |
+| ML-DSA-65 | 3,309 |
+| SLH-DSA-128s | 7,856 |
+| SLH-DSA-128f | 17,088 |
+
+不同算法的安全等级、性能及功能有差异。数据参考 IETF RFC 9958 及算法标准。
+
+ML-DSA-65 的签名体积约为 Ed25519 的 51.7 倍。
+
+这对于普通企业服务器可能主要表现为网络、计算和存储开销，但对于高性能区块链，则会直接影响交易吞吐量、区块大小、Gas 成本、节点传播速度和共识效率。
+
+假设某条公链持续处理每秒 10,000 笔交易，每笔交易包含一个签名：
+
+| 指标 | Ed25519 | ML-DSA-65 |
+| ------- | ------- | --------- |
+| 单个签名 | 64 B | 3,309 B |
+| 每秒签名数据量 | 0.64 MB | 33.09 MB |
+| 每天签名数据量 | 55.3 GB | 2.86 TB |
+| 每年签名数据量 | 20.2 TB | 1.04 PB |
+
+该模型按 365 天和十进制单位连续计算原始签名字节。交易指令、账户信息、网络冗余、压缩、归档和聚合另计。
+
+这也是为什么 Falcon、哈希签名、递归证明聚合和新的账户抽象方案，对于区块链的后量子迁移具有特殊价值。 [IETF RFC 9958 工程综述](https://www.rfc-editor.org/rfc/rfc9958.html) · [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)
+
+### 10.3 Crypto Agility：密码敏捷性比单一算法更重要
+
+密码敏捷性（Crypto Agility）让业务逻辑通过统一的密码服务替换原语。比如迁移传统 RSA 密钥建立时，可评估 ML-KEM，签名用途需选择对应的签名方案。长期安全还依赖后续可替换性。
+
+其核心机制包括密码资产清单、算法抽象、密钥版本管理、混合密码方案、算法废弃策略、自动轮换和紧急迁移能力。
+
+TLS 1.3 的 RFC 10024 定义了混合密钥建立组 X25519MLKEM768，将 X25519 与 ML-KEM-768 组合。在组合正确、协议假设成立且另一组件保持安全时，单个组件失效不会透露最终共享秘密。
+
+长期运行的系统需要能在出现新证据时安全更换算法。 [TLS 1.3 混合密钥建立标准 RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)
+
+## 11. Q-Day 对 Bitcoin、Ethereum、Solana 和 Web3 的影响
+
+传统金融系统可以通过中心化机构完成密钥轮换、账户恢复、交易冻结和基础设施升级。
+
+区块链面临的问题则复杂得多，因为密码学不仅用于保护通信，还用于直接定义资产所有权和系统共识。
+
+签名算法失效后，协议可能无法区分伪造签名和资产所有者的有效签名。
+
+### 11.1 主流区块链风险矩阵
+
+| 生态 | 主要密码体系 | 主要量子风险 | 迁移难点 |
+| ------------------ | --------------- | ------------- | ---------- |
+| Bitcoin | ECDSA、Schnorr | UTXO 资产所有权 | 休眠资产、协议共识 |
+| Ethereum | ECDSA、BLS、KZG | 账户、验证者、数据承诺 | 多层密码体系迁移 |
+| Solana | Ed25519 | 用户账户、交易及验证者签名 | 签名体积、高吞吐量 |
+| BNB Chain | ECDSA 等 | EVM 账户及共识安全 | 生态兼容性 |
+| Sui / Aptos | Ed25519、ECDSA 等 | 账户认证及验证者签名 | 多种认证体系迁移 |
+| ZK Rollup | SNARK、KZG 等 | 证明可靠性及桥接资产 | 证明系统重构 |
+| Cross-chain Bridge | MPC、BLS、ECDSA 等 | 跨链资产授权 | 多链协同升级 |
+| Stablecoin | 公链签名与发行方密钥 | 发行、赎回、资产控制 | 发行方与底层公链协同 |
+
+这是基于密码体系依赖关系的风险分析，并不代表这些系统目前已遭遇实际量子攻击。
+
+### 11.2 Bitcoin：最大的问题可能是休眠资产
+
+Bitcoin 较紧迫的风险是公开的椭圆曲线公钥及其签名用途。
+
+Bitcoin 不同地址类型具有不同程度的公钥暴露：
+
+- P2PK：公钥直接公开。
+- P2PKH、P2WPKH：通常在首次花费时公开公钥。
+- P2TR：输出公钥直接可见。
+- 重复使用地址：可能使仍未花费的资产对应公钥长期暴露。
+
+目前 Bitcoin 社区已经提出相关迁移草案。
+
+BIP-360 是 Pay-to-Merkle-Root（P2MR）规范草案，旨在减少对易受量子威胁的公开密钥路径的依赖。BIP-361 是关于后量子迁移及旧签名退出的信息性草案。两者截至 12 月 3 日均为 Draft。
+
+Bitcoin 还要决定如何处理长期未迁移的资产。若涉及数百万枚 BTC，治理成本可能超过实现新签名的工程成本。
+
+如果允许它们继续使用旧签名体系，未来可能被量子攻击者转移。
+
+如果冻结未迁移资产，则可能损害 Bitcoin 的不可篡改性和所有权承诺。
+
+如果允许历史资产恢复，又必须建立新的所有权验证机制。
+
+这最终会演变为密码学、经济学、政治哲学与去中心化治理共同面对的问题。 [Bitcoin BIP 提案索引](https://github.com/bitcoin/bips)
+
+### 11.3 Ethereum 的四层迁移
+
+Ethereum Foundation 的 9 月 7 日路线图以 **2029 年底**为 L1 执行、共识、数据三层的目标。11 月 23 日更新记录了提前至 2028 年底的提议，当时仍按 2029 年安排，并计划在 2027 年 1 月复审。用户账户的全面迁移可能另需数年。证明基础设施也有自己的研究及上线节奏。
+
+### Ethereum 后量子迁移架构
+
+| 层级 | 迁移对象 | 研发方向 |
+| --- | --- | --- |
+| 执行层 | ECDSA 账户签名 | 可替换的后量子账户签名、原生账户抽象 |
+| 共识层 | BLS 验证者签名 | 后量子签名、leanXMSS 及证明聚合 |
+| 数据可用性 | KZG 承诺 | 后量子承诺、哈希承诺等 |
+| 证明基础设施 | 依赖量子脆弱原语的证明 | STARK、基于哈希及其他后量子证明方案 |
+
+其中账户抽象的长期价值可能被低估了。
+
+账户抽象不仅能够解决 Gas 支付、社交恢复和智能钱包问题，还可以让资产所有权不再永久绑定于某一种固定签名算法。
+
+未来 Ethereum 用户可能拥有支持多种验证机制的账户：
+
+ECDSA、ML-DSA、Falcon、哈希签名、多签名策略及未来尚未出现的密码算法。
+
+这本质上是将密码敏捷性引入区块链账户层。 [Ethereum Foundation 9 月路线图](https://blog.ethereum.org/2026/09/07/protocol-priorities) · [Ethereum Foundation 11 月更新](https://blog.ethereum.org/2026/11/23/pqai-0) · [Ethereum 后量子研究 FAQ](https://pq.ethereum.org/#faq)
+
+### 11.4 Solana：量子安全与高性能之间的权衡
+
+2026 年 4 月 27 日，Solana Foundation 公布量子安全研究进展。
+
+Anza 与 Firedancer 两个客户端团队独立研究后，都认为 Falcon 是值得重点探索的后量子签名方案，并开发了初步实现。
+
+原因在于 Solana 的核心产品特征是高吞吐量、低延迟和较低交易成本，而后量子签名可能显著增加交易体积。
+
+Solana 需要解决的工程问题包括交易格式、签名验证成本、账户地址兼容性、GPU/SIMD 验证优化、历史账户迁移及验证者身份升级。
+
+Falcon 目前是研究与初步实现。主网迁移还涉及钱包、客户端、运行时及共识的联动升级。 [Solana Foundation 4 月研究进展](https://solana.com/news/quantum-readiness)
+
+### 11.5 量子计算是否会摧毁 Crypto？
+
+我的判断是，量子计算不会必然摧毁区块链产业，但可能迫使其经历一次深层次的协议与资产所有权重构。
+
+成功完成后量子迁移的区块链仍然可以运行。
+
+风险主要来自实用量子密码分析比协议升级及历史资产迁移更早出现。
+
+这可能成为未来不同公链之间的一个新的竞争维度：Quantum Readiness，即量子就绪度。
+
+未来评价公链时，除了 TPS、TVL、去中心化程度、收入、开发者数量，还应该增加以下指标：
+
+| 量子安全指标 | 评价内容 |
+| -------------------- | -------------- |
+| PQ Signature Support | 是否支持后量子签名 |
+| Signature Agility | 是否可以灵活替换签名算法 |
+| Legacy Migration | 历史账户与资产迁移能力 |
+| Consensus Security | 共识签名是否具备后量子安全性 |
+| ZK Security | 证明系统是否依赖量子脆弱原语 |
+| Bridge Security | 跨链通信与资产授权安全性 |
+| Emergency Governance | 紧急密码迁移的治理能力 |
+
+## 12. 量子安全产业：2026—2035 年创业机会
+
+量子计算产业与后量子安全产业是两个不同但相互关联的市场。
+
+前者需要解决复杂物理和工程问题，具有较高的资本投入及长期研发周期。
+
+后者则可以直接建立在现有计算基础设施上，并受到政府政策、金融安全和企业合规需求的推动。
+
+### 量子经济产业结构
+
+| 层级 | 产业能力 | 示例 |
+| --- | --- | --- |
+| L6 | 行业应用 | 金融、制药、能源、材料、国防 |
+| L5 | 量子安全 | PQC、密码迁移、数字身份、量子安全钱包 |
+| L4 | 量子云与软件 | 量子云、编译器、开发框架、算法平台 |
+| L3 | 量子智能 | AI 数学研究、算法生成、自动化量子编译 |
+| L2 | 纠错与控制 | 量子纠错、解码器、低温控制、系统互联 |
+| L1 | 量子硬件 | 超导、离子阱、光量子、中性原子、硅自旋 |
+
+### 12.1 值得研究的八个产品切入点
+
+| 创业方向 | 目标客户 | 商业模式 | 技术壁垒 |
+| --------------------------------- | ------------ | ---------- | ---- |
+| Cryptographic Asset Discovery | 金融、政府、大型企业 | SaaS、企业授权 | 中高 |
+| PQC Migration Platform | 银行、云服务商 | SaaS、迁移服务 | 高 |
+| Quantum Security Agent | 企业研发、安全团队 | 用量计费、订阅 | 中高 |
+| Post-Quantum KMS / HSM | 金融、托管机构 | 基础设施收费 | 高 |
+| Quantum-safe Wallet SDK | 钱包、交易所、公链 | SDK、API、授权 | 中高 |
+| Blockchain PQ Security Layer | L1、L2、跨链协议 | 企业服务、协议费用 | 高 |
+| PQC Audit & Certification | 金融、Web3、安全厂商 | 审计、持续监控 | 中高 |
+| AI Cryptography Research Platform | 实验室、政府、安全机构 | 算力、研究授权 | 极高 |
+
+从创业的资本效率和需求确定性来看，我更关注三类方向。
+
+第一，企业密码资产管理与自动迁移。
+
+第二，区块链后量子账户和签名基础设施。
+
+第三，AI 驱动的密码安全研究与持续监控系统。
+
+这些方向不需要等待 Q-Day 真正到来，就存在可验证的客户需求。
+
+### 12.2 Quantum Security OS：一个 AI 原生创业方向
+
+结合 AI Agent 与密码迁移，可以构建一个面向企业和 Web3 的 Quantum Security OS。
+
+其定位类似于面向密码生命周期的安全操作系统。
+
+### Quantum Security OS — 产品架构
+
+下列仪表盘为 Quantum Security Dashboard 的概念样例，所有数值均为模拟输入。
+
+| 整体指标 | 模拟值 |
+| --- | --- |
+| 密码资产 | 1,284 |
+| 待迁移资产 | 386 |
+| 迁移覆盖率 | 69.9% |
+
+| 示例系统 | 迁移进度 |
+| --- | --- |
+| TLS / API Gateway | 92% |
+| KMS / HSM | 76% |
+| Application Signatures | 58% |
+| Blockchain Accounts | 24% |
+
+| 模块 | 防御性工作 |
+| --- | --- |
+| Discovery Agent | 发现组织的密码依赖与资产 |
+| Risk Agent | 评估风险与生命周期 |
+| Migration Agent | 生成迁移计划、变更和测试 |
+| Verification Agent | 核验算法和兼容性 |
+| Compliance Agent | 生成政策与合规报告 |
+| Research Agent | 跟踪公开密码分析研究 |
+
+Cloudflare 在 2026 年 9 月介绍了用 CryptoLabe 发现代码中的密码依赖、理解用途并规划迁移的实践。作者更看好持续的密码生命周期管理（Cryptography Lifecycle Management）。一次性迁移服务可以成为入口。 [Cloudflare CryptoLabe 工程实践](https://blog.cloudflare.com/ai-driven-cryptography-discovery/)
+
+## 13. 建立 Q-Day 全球情报监控体系
+
+相比每天追踪量子计算新闻，我认为更有效的方法是建立一个具有可量化指标的 Q-Day Intelligence Index。
+
+以下是建议的六维指标体系。
+
+| 研究维度 | 建议权重 | 核心观察指标 |
+| -------------------------- | ---- | -------------------- |
+| Quantum Hardware | 20% | 物理量子比特、门保真度、规模化制造 |
+| Quantum Error Correction | 20% | 逻辑错误率、容错门数、纠错效率 |
+| Cryptanalysis Algorithms | 20% | RSA/ECC 破解资源估算、计算复杂度 |
+| AI Mathematical Capability | 20% | 原创算法、形式化证明、密码分析能力 |
+| Government & Regulation | 10% | 国家迁移期限、采购标准、政府预警 |
+| Industry Migration | 10% | 云服务商、金融机构、公链迁移进度 |
+
+上述权重属于本文建议的研究框架，尚未进行统计校准。
+
+监控系统不应该因为某家公司宣布量子比特数量翻倍，就直接判断 Q-Day 提前。
+
+更值得关注的信号是：
+
+- RSA-2048 和 ECC 的完整容错攻击资源估算持续下降。
+- 大规模逻辑量子比特实现稳定的通用容错计算。
+- 数十亿次量级逻辑操作逐步进入工程可行范围。
+- AI 发现适用于真实密码参数的新攻击算法。
+- 多国政府突然缩短后量子迁移期限。
+- 全球主流云服务商、证书机构、金融机构及公链启动加速迁移。
+
+这些指标必须相互验证，避免将技术营销、政策预防措施与真实密码破解能力混为一谈。
+
+## 14. 长期推演：2030—2040 年数字信任体系的重构
+
+如果 AI 持续学习、自动化数学研究以及量子计算都取得显著进展，未来十年的变化可能不仅是一次密码算法升级。
+
+它可能改变人类构建数字信任的方式。
+
+过去三十年，数字信任体系建立在相对稳定的数学困难性假设之上。
+
+未来的数字信任体系，可能建立在持续评估、持续验证、密码多样性、算法快速替换和动态安全治理之上。
+
+| 传统密码时代 | AI 与后量子密码时代 |
+| ---------- | ----------- |
+| 固定密码算法 | 可替换密码算法 |
+| 长期依赖单一数学假设 | 多种独立数学假设 |
+| 人工密码学研究 | 人类与 AI 协同研究 |
+| 周期性安全审计 | 持续自动安全评估 |
+| 静态密钥管理 | 动态密钥生命周期 |
+| 固定账户签名机制 | 可编程账户认证 |
+| 被动漏洞响应 | 主动密码风险监控 |
+
+在这种情况下，安全不再只是部署一个经过验证的算法，而是维持系统长期应对密码学变化的能力。
+
+这也会进一步提升前沿 AI 模型公司的战略价值。
+
+OpenAI、Anthropic、Google 等公司的潜在价值不仅来自销售 Token 或提供 AI 服务，还可能来自数学发现、量子算法优化、自动化科学研究及关键安全技术。
+
+不过，当前的研究成果尚不足以证明这些公司能够稳定、可重复地解决任意高难度数学问题。其长期价值仍取决于研究可靠性、独立验证、实际计算成本及成果转化效率。
+
+## 15. 核心研究资料与长期追踪入口
+
+| 机构或研究项目 | 官方入口 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NIST 后量子密码标准 | [Post-Quantum Cryptography](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography) |
+| NSA 2026 年 12 月联合声明 | [Joint Statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/) |
+| CIRG 密码学独立评估 | [Initial Assessment of Anthropic’s Findings](https://cirg.org/statements/1/) |
+| Anthropic 数学研究仓库 | [Formal Mathematics](https://github.com/anthropics/formal-math) |
+| OpenAI 数学研究 | [OpenAI Math](https://github.com/openai/math) |
+| Google RSA-2048 资源估算 | [arXiv:2505.15917](https://arxiv.org/abs/2505.15917) |
+| Google ECC 量子安全研究 | [arXiv:2603.28846](https://arxiv.org/abs/2603.28846) |
+| IBM 容错量子计算路线图 | [Path to Starling](https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling) |
+| DARPA 量子计算评估计划 | [Quantum Benchmarking Initiative](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative) |
+| Global Risk Institute | [Quantum Threat Timeline Report](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/) |
+| Cloudflare 后量子路线图 | [Post-Quantum Roadmap](https://blog.cloudflare.com/post-quantum-roadmap) |
+| Ethereum 后量子研究 | [Post-Quantum Ethereum](https://pq.ethereum.org/) |
+| Bitcoin 量子迁移提案 | [Bitcoin BIPs](https://github.com/bitcoin/bips) |
+| Solana 量子安全研究 | [Solana Quantum Readiness](https://solana.com/news/quantum-readiness) |
+
+本文以截至 **2026 年 12 月 3 日**的公开研究、政府声明和路线图为依据。八家公司声明采用 Anthropic 官网刊载的版本，页面标注 12 月 2 日发布、12 月 3 日更新。非公开的国家级能力不在证据范围内。未来时间窗口与商业机会均是情景。 [ONCD、NSA 与 CISA 联合声明](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [八家公司联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+
+## 16. 最终结论
+
+我认为，2026 年 12 月的密码学事件，可能标志着人类正式进入 AI 驱动的密码学竞争时代。
+
+握有长期机密或金融资产的组织需要面对更快变化的密码安全边界。
+
+2026—2035 年值得重点关注的三个技术变量是：
+
+量子计算的工程化。
+
+AI 对数学与算法发现过程的加速。
+
+全球数字基础设施完成后量子迁移的速度。
+
+三者之间将形成一场技术竞赛。
+
+如果量子计算和 AI 的发展速度超过密码迁移速度，全球数字系统将面临系统性风险。
+
+如果后量子迁移、算法多样性和密码敏捷性能够提前建立，那么 Q-Day 也可能不会演变成灾难，而成为数字文明的一次基础设施升级。
+
+从产业角度而言，我认为 Post-Quantum Security 有可能成为未来十年最具确定性需求的安全基础设施方向之一。
+
+量子计算机是否会在 2030 年前成熟，仍然具有很大的不确定性。但企业和政府已经开始进行密码迁移，则是正在发生的事实。
+
+作者倾向于关注能保护数十亿数字身份、数万亿美元级金融资产和全球互联网的密码基础设施。其长期价值取决于能否持续核验风险并安全地更换算法。
+
+后续可按周跟踪量子硬件、AI 密码研究及 Web3 抗量子迁移进展。

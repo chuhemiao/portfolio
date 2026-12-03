@@ -1,0 +1,306 @@
+--- baseline.en.md
++++ q-day-quantum-ai-cryptographic-transition-en.mdx (title and body)
+@@ -1,10 +1,10 @@
+-# Q-Day, Superintelligence, and the Cryptographic Transition
++# Q-Day — Quantum Computing, Superintelligence, and the Cryptographic Transition
+ 
+ December 3, 2026. This industry report examines quantum computing, AI-driven cryptanalysis, post-quantum cryptography, national security, financial infrastructure, blockchains, and the businesses that could emerge from the transition.
+ 
+ ## 01. Executive summary
+ 
+-On December 2, 2026, the U.S. Office of the National Cyber Director (ONCD), the National Security Agency (NSA), and the Cybersecurity and Infrastructure Security Agency (CISA) issued a joint statement. Eight technology companies, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle, subsequently backed faster migration to post-quantum cryptography (PQC).
++On December 2, 2026, the U.S. Office of the National Cyber Director (ONCD), the National Security Agency (NSA), and the Cybersecurity and Infrastructure Security Agency (CISA) issued a joint statement. The same day, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a joint statement supporting faster migration to post-quantum cryptography (PQC).
+ 
+ The statements arrive at a potential turning point for cryptography. Two lines of research are moving at once, and both affect how long today's systems can remain in use.
+ 
+@@ -14,7 +14,7 @@
+ - Post-quantum algorithms also depend on mathematical hardness assumptions. Those assumptions remain subject to research.
+ - The internet, financial systems, blockchains, digital identity, government communications, and software supply chains face a migration that could take years.
+ 
+-As of December 3, 2026, public evidence does not establish a practical break of RSA-2048. The U.S. agencies said recent advances in AI had yet to pose an immediate, widespread threat to the cryptographic systems at issue. Migration needs to be underway well before those systems fail. [Joint statement from ONCD, NSA, and CISA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)
++As of December 3, 2026, public evidence does not establish a practical break of RSA-2048. The U.S. agencies said recent advances in AI had yet to pose an immediate, widespread threat to the cryptographic systems at issue. Migration needs to be underway well before those systems fail. [Joint statement from ONCD, NSA, and CISA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/) [ONCD, NSA and CISA joint statement](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [Eight-company joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) · [CIRG independent assessment](https://cirg.org/statements/1/)
+ 
+ ## 02. The December 2026 cryptography disclosures
+ 
+@@ -25,14 +25,14 @@
+ | August 2024 | NIST publishes its first three post-quantum cryptography standards | Formal standards |
+ | May 2025 | Google research substantially lowers the quantum resource estimate for factoring RSA-2048 | Theoretical research |
+ | March 2026 | Google and collaborators release new resource estimates for elliptic-curve cryptanalysis | Theoretical research |
+-| November 16, 2026 | Anthropic privately shares results with selected outside cryptography experts | Advance security disclosure |
++| November 16, 2026 | Anthropic shares its findings with a limited group of outside cryptography experts | Advance security disclosure |
+ | Late November 2026 | A rumor circulates on social media that an AI lab broke RSA | Unverified |
+-| November 30, 2026 | Anthropic releases four lattice-cryptography papers | Theoretical research |
++| November 30, 2026 | Anthropic releases four lattice-cryptography papers and accompanying Lean work | Theoretical research |
+ | December 1, 2026 | Cloudflare assesses deployed post-quantum cryptography as still secure against the newly published methods | Technical assessment |
+ | December 2, 2026 | ONCD, NSA, and CISA issue a joint statement | National-security policy |
+-| December 2–3, 2026 | Eight technology companies call for faster PQC migration | Industry coordination |
++| December 2, 2026 (updated December 3) | Eight companies publish a statement supporting faster PQC migration | Industry statement |
+ 
+-The timeline draws on U.S. government releases, Google Research, the Anthropic disclosures, Cloudflare, and Reuters.
++The timeline draws on U.S. government releases, Google Research, the Anthropic disclosures, Cloudflare, and Reuters. [ONCD, NSA and CISA joint statement](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [Eight-company joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) · [CIRG independent assessment](https://cirg.org/statements/1/) · [Anthropic November 30 publication record](https://github.com/anthropics/formal-math/commits) · [Cloudflare December 1 assessment](https://blog.cloudflare.com/pq-is-still-safe/) · [NIST's first PQC standards](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/) · [Gidney's 2025 estimate](https://arxiv.org/abs/2505.15917) · [2026 ECC resource estimates](https://arxiv.org/abs/2603.28846)
+ 
+ ### 2.2 Has RSA been broken?
+ 
+@@ -45,7 +45,7 @@
+ 
+ Anthropic's recent papers examine structured lattices, including mathematical problems relevant to ML-KEM and ML-DSA. RSA relies on the difficulty of a different problem, integer factorization.
+ 
+-The new algorithm has an asymptotic advantage at very large parameter sizes. At the sizes used in deployed standards, its estimated cost remains far higher than that of preexisting methods. The results warrant monitoring the pace of cryptanalysis. They do not establish a practical break of RSA or standardized PQC. [CIRG's independent assessment](https://cirg.org/statements/1/)
++The new algorithm has an asymptotic advantage at very large parameter sizes. At the sizes used in deployed standards, its estimated cost remains far higher than that of preexisting methods. The results warrant monitoring the pace of cryptanalysis. They do not establish a practical break of RSA or standardized PQC. [CIRG's independent assessment](https://cirg.org/statements/1/) [Cloudflare December 1 assessment](https://blog.cloudflare.com/pq-is-still-safe/)
+ 
+ ## 03. What is Q-Day?
+ 
+@@ -97,7 +97,7 @@
+ 
+ ### Classical and quantum complexity
+ 
+-Shor's result changes how computational cost grows as the problem size increases. The best known general-purpose classical algorithms for RSA factorization have subexponential complexity. The comparison concerns complexity growth, not measured running times. Increasing key sizes can raise the cost of an attack on RSA or ECC, but the underlying mathematical exposure remains.
++Shor's result changes how computational cost grows as the problem size increases. The best known general-purpose classical algorithms for RSA factorization have subexponential complexity. The comparison concerns complexity growth, not measured running times. Increasing key sizes can raise the cost of an attack on RSA or ECC, but the underlying mathematical exposure remains. [Shor's original paper](https://doi.org/10.1109/SFCS.1994.365700)
+ 
+ ### 4.3 Grover's algorithm and the effect on symmetric cryptography
+ 
+@@ -110,7 +110,7 @@
+ | SHA-256 preimage search | 2²⁵⁶ | 2¹²⁸ |
+ | SHA-512 preimage search | 2⁵¹² | 2²⁵⁶ |
+ 
+-The table counts idealized queries. Real running times depend on circuit design, error correction, and parallelism. Hash collisions are a separate problem. RSA and ECC face a challenge to their mathematical foundations, while AES-256 and SHA-256 retain substantial margins under these models. For Bitcoin, securing signatures that authorize spending is more urgent than changing SHA-256.
++The table counts idealized queries. Real running times depend on circuit design, error correction, and parallelism. Hash collisions are a separate problem. RSA and ECC face a challenge to their mathematical foundations, while AES-256 and SHA-256 retain substantial margins under these models. For Bitcoin, securing signatures that authorize spending is more urgent than changing SHA-256. [Grover on query complexity](https://arxiv.org/abs/quant-ph/9605043)
+ 
+ ## 05. How far away is Q-Day?
+ 
+@@ -123,9 +123,9 @@
+ | Study | Physical qubits | Estimated runtime |
+ | --- | ---: | --- |
+ | 2019 study | About 20,000,000 | About 8 hours |
+-| 2025 study | About 900,000 in the original chart, below 1,000,000 in the paper's headline estimate | Under one week |
++| 2025 study | About 900,000 in the author's original chart, below 1,000,000 in the paper's headline estimate | Under one week |
+ 
+-On those illustrative figures, estimated physical qubit requirements fell by about **95%**, a reduction by a factor of **more than 20**. The runtime assumptions differ, so the estimates cannot be read as a like-for-like change in cost or speed. Both model hardware capabilities. Improvements in approximate residue arithmetic, error-correcting codes, magic-state preparation, and circuit resource allocation contributed to the lower qubit count. Advances in algorithms and error correction can bring forward the engineering threshold even if hardware develops at its expected pace.
++On those illustrative figures, estimated physical qubit requirements fell by about **95%**, a reduction by a factor of **more than 20**. The runtime assumptions differ, so the estimates cannot be read as a like-for-like change in cost or speed. Both model hardware capabilities. Improvements in approximate residue arithmetic, error-correcting codes, magic-state preparation, and circuit resource allocation contributed to the lower qubit count. Advances in algorithms and error correction can bring forward the engineering threshold even if hardware develops at its expected pace. [Gidney and Ekerå's 2019 estimate](https://arxiv.org/abs/1905.09749)
+ 
+ ### 5.2 A potentially lower resource threshold for ECC
+ 
+@@ -136,7 +136,7 @@
+ | RSA-2048 | 2025 | Fewer than 1 million | Under one week |
+ | 256-bit ECC | 2026 | Fewer than 500,000 | Minutes |
+ 
+-These are models of different circuits under different engineering assumptions. A simple ratio would conceal those differences. The results warrant attention from blockchains such as Bitcoin and Ethereum, whose elliptic-curve signatures also depend on problems that a sufficiently capable quantum computer could solve.
++These are models of different circuits under different engineering assumptions. A simple ratio would conceal those differences. The results warrant attention from blockchains such as Bitcoin and Ethereum, whose elliptic-curve signatures also depend on problems that a sufficiently capable quantum computer could solve. [Gidney's 2025 estimate](https://arxiv.org/abs/2505.15917)
+ 
+ ## 06. What quantum hardware can demonstrate
+ 
+@@ -169,7 +169,7 @@
+ 
+ **PsiQuantum and Microsoft.** The two companies explore photonic and topological approaches, respectively. Both are participants in DARPA's quantum benchmarking efforts.
+ 
+-In October 2026 DARPA advanced its Quantum Benchmarking Initiative (QBI), designed to assess whether competing approaches can reach economically useful industrial-scale quantum computing by 2033. Atom Computing, Diraq, IBM, and IonQ advanced to final-stage assessment. A system demonstrating utility for an industrial workload would need further evidence of cryptographic relevance. [DARPA's Quantum Benchmarking Initiative](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative)
++In October 2026 DARPA advanced its Quantum Benchmarking Initiative (QBI), designed to assess whether competing approaches can reach economically useful industrial-scale quantum computing by 2033. On October 7, DARPA announced that Atom Computing, Diraq, IBM, and IonQ had advanced to the final assessment stage, joining Microsoft and PsiQuantum. A system demonstrating utility for an industrial workload would need further evidence of cryptographic relevance. [DARPA's Quantum Benchmarking Initiative](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative) [Google Willow announcement](https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/) · [Neutral-atom logical processor paper](https://www.nature.com/articles/s41586-023-06927-3) · [DARPA final-stage announcement](https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage)
+ 
+ ## 07. Why AI and quantum research converged in 2026
+ 
+@@ -179,26 +179,26 @@
+ 
+ | Date | Organization | Reported result |
+ | --- | --- | --- |
+-| July 2026 | Anthropic | New cryptanalysis of HAWK signatures and reduced-round AES |
+-| August 2026 | OpenAI | Ten reported advances in mathematics and theoretical computer science |
+-| October 2026 | OpenAI | A reported refutation of the Exponential Time Hypothesis (ETH) and Lean formal verification |
+-| November 2026 | Anthropic | New quantum algorithms and mathematical proofs for structured-lattice problems |
++| July 28, 2026 | Anthropic | Reported new cryptanalysis of HAWK signatures and reduced-round AES |
++| August 1, 2026 | OpenAI | Reported ten advances in mathematics and theoretical computer science |
++| October 26, 2026 | OpenAI | Made a claimed refutation of the Exponential Time Hypothesis (ETH) and its Lean formalization available for review |
++| November 30, 2026 | Anthropic | Released results on quantum algorithms for structured-lattice problems and related mathematical proofs |
+ 
+ Anthropic reported that the HAWK and reduced-round AES research each cost about **$100,000** in model API usage. The results did not invalidate mainstream production algorithms. They show that compute budgets and automated experiments can already support some cryptanalytic research. [Anthropic formal mathematics repository](https://github.com/anthropics/formal-math) · [OpenAI mathematical research](https://github.com/openai/math)
+ 
+-A research cycle could bring together mathematical discovery, formal verification, algorithm optimization, and experimental feedback. If models become more capable at each stage, finding the next result could become less expensive. Tasks that once kept several researchers occupied for years may be shared by humans and large systems of AI agents. These examples give no basis for concluding that models have achieved recursive self-improvement (RSI) or can solve arbitrary hardness problems.
++A research cycle could bring together mathematical discovery, formal verification, algorithm optimization, and experimental feedback. If models become more capable at each stage, finding the next result could become less expensive. Tasks that once kept several researchers occupied for years may be shared by humans and large systems of AI agents. These examples give no basis for concluding that models have achieved recursive self-improvement (RSI) or can solve arbitrary hardness problems. [Anthropic July cryptography disclosure](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) · [OpenAI August mathematics results](https://openai.com/index/ten-advances-in-mathematics/) · [OpenAI on its ETH research](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [Anthropic November 30 publication record](https://github.com/anthropics/formal-math/commits)
+ 
+ ### 7.2 What Anthropic's lattice results show
+ 
+-CIRG's November 30, 2026 independent assessment discusses results on some Module-LWE and Ring-LWE problems. For a particular problem family with fixed module rank and growing ring dimension, the new algorithm has quasi-polynomial asymptotic complexity, `T(n) = n^{O(log n)}`, equivalently `T(n) = 2^{O((log n)^2)}`. The result shows that the added algebraic structure of these lattices can be useful to a quantum algorithm.
++CIRG's November 30, 2026 independent assessment discusses results on some Module-LWE and Ring-LWE problems. For a particular problem family with fixed module rank and growing ring dimension, the new algorithm has quasi-polynomial asymptotic complexity, `T(n) = n^{O(log n)}`, equivalently `T(n) = 2^{O((log n)^2)}`. The result shows how the algebraic structure can affect asymptotic complexity. Standard NIST parameter sets keep the ring dimension at n = 256 and vary module rank or dimensions across security levels. That distinction matters when interpreting a result for fixed rank and growing ring dimension.
+ 
+ - At the NIST parameter sizes used in practice, the new method costs far more than previously known attacks.
+-- CIRG notes that even 2¹⁰⁰⁰ quantum operations would be far below the estimated cost of the method against the smallest standardized parameters.
++- CIRG uses 2¹⁰⁰⁰ quantum operations as an illustrative benchmark. Even that figure is far below the assessed cost of the method against the smallest standardized parameters, under assumptions favorable to the attack.
+ - Other results strengthen parts of the theoretical case for unstructured lattices.
+ - CIRG recommends continuing to deploy NIST's ML-KEM and ML-DSA.
+ - Deployments should support algorithm diversity and timely replacement.
+ 
+-The results refine understanding of the long-term security assumptions. Current deployments of the standardized schemes retain their assessed security against this method. [CIRG's independent assessment](https://cirg.org/statements/1/)
++The results refine understanding of the long-term security assumptions. Assessments at the same deployed parameter sets still put the method far beyond previously known attacks in cost. [CIRG's independent assessment](https://cirg.org/statements/1/) [Anthropic November 30 publication record](https://github.com/anthropics/formal-math/commits)
+ 
+ ### 7.3 Three paths to a cryptographic crisis
+ 
+@@ -212,7 +212,7 @@
+ 
+ ## 08. Q-Day scenarios for 2027–2040
+ 
+-The *Quantum Threat Timeline Report 2025*, published in 2026 by the Global Risk Institute and evolutionQ, surveyed 26 quantum computing experts.
++The *Quantum Threat Timeline Report 2025*, released on March 9, 2026 by the Global Risk Institute and evolutionQ, surveyed 26 quantum computing experts.
+ 
+ ### Expert assessment of a CRQC emerging
+ 
+@@ -221,7 +221,7 @@
+ | Within 10 years | 28%–49% |
+ | Within 15 years | 51%–70% |
+ 
+-The ranges summarize expert judgment. They lack calibration against a historical frequency of CRQC emergence. [Quantum Threat Timeline Report 2025](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)
++The ranges summarize expert judgment as of the survey. They lack calibration against a historical frequency of CRQC emergence. [Quantum Threat Timeline Report 2025](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)
+ 
+ Hardware progress, resource estimates for cryptanalysis, engineering roadmaps, and AI's research capabilities suggest several scenarios.
+ 
+@@ -236,48 +236,47 @@
+ 
+ ### Global quantum-security milestones
+ 
+-| Institution or scope | Milestone |
+-| --- | --- |
+-| U.S. national security systems | Relevant newly deployed commercial systems should support specified quantum-resistant capabilities. |
+-| U.K. National Cyber Security Centre | Complete cryptographic asset discovery, risk assessments, and initial migration planning. |
+-| Google, Cloudflare, Ethereum, and IBM | The first three have announced post-quantum migration milestones. IBM plans to deliver its Starling fault-tolerant quantum system. |
+-| High-value U.S. federal systems | Target for migration to post-quantum key establishment. |
+-| United States and United Kingdom | Targets for post-quantum signatures on relevant high-value U.S. systems and migration of priority U.K. assets. |
+-| DARPA | Target year for assessing the feasibility of utility-scale quantum computing. |
+-| United States and United Kingdom | Targets for broad completion of post-quantum migration. |
++| Date | Institution or scope | Milestone |
++| --- | --- | --- |
++| January 1, 2027 | U.S. National Security Systems | Relevant new equipment purchased under applicable rules should support specified quantum-resistant capabilities. |
++| 2028 | U.K. National Cyber Security Centre | Complete cryptographic asset discovery, risk assessments, and initial migration planning. |
++| 2029 | Google, Cloudflare, Ethereum, and IBM | Google and Cloudflare have post-quantum roadmap milestones. Ethereum's September 7 roadmap targeted quantum-resistant L1 execution, consensus, and data by year-end, with full account migration on a longer horizon. IBM targets Starling with 200 logical qubits and 100 million operations. |
++| December 31, 2030 | Covered high-value and high-impact U.S. federal systems | Target date for post-quantum key establishment. |
++| 2031 | United States and United Kingdom | December 31 target for post-quantum signatures on covered high-value and high-impact U.S. systems. The U.K. targets migration of priority assets in 2031. |
++| 2033 | DARPA | Target year for evaluating whether utility-scale quantum computing is feasible. |
++| 2035 | United States and United Kingdom | Broader U.S. migration objectives under national policy and NIST guidance, and the U.K. goal of completing migration of in-scope systems. |
+ 
+-The milestones cover policy deadlines, engineering assessments, and company targets. Their scopes differ from one another and from the scenario dates for Q-Day.
++Policy scopes vary, even when agencies name the same year. These are procurement or migration targets, engineering goals, and evaluation milestones. They provide no empirical estimate of Q-Day. DARPA's test concerns utility at scale. A cryptographically relevant system would need separate evidence. [NSA national security system migration](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4615285/nsa-announces-post-quantum-cryptography-measures-to-safeguard-national-security/) · [NCSC UK migration milestones](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) · [Google migration roadmap](https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/) · [Cloudflare post-quantum roadmap](https://blog.cloudflare.com/post-quantum-roadmap/) · [EF September roadmap](https://blog.ethereum.org/2026/09/07/protocol-priorities) · [IBM Starling roadmap](https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling) · [US federal system milestones](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) · [DARPA final-stage announcement](https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage) · [NIST IR 8547 transition guidance](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
+ 
+ ## 09. Why migration needs to begin now
+ 
+ Mosca's inequality compares the lifetime of sensitive data and the time needed to migrate with the time remaining before a cryptosystem could be broken.
+ 
+-| Variable | Meaning |
+-| --- | --- |
+-| X | How long the data must remain confidential |
+-| Y | Time needed to migrate the cryptography |
+-| Z | Estimated time before the current cryptography could be broken |
++- **X** is the required confidentiality period.
++- **Y** is the time needed to migrate.
++- **Z** is the estimated time remaining before the current cryptography could be broken.
+ 
+ When **X + Y > Z**, the combined confidentiality and migration horizon exceeds the remaining security horizon. On that assumption, an organization already has quantum risk to manage.
+ 
+ ### Q-Day planning example
+ 
++The example uses 2026 as the base year.
++
+ | Input or result | Value |
+ | --- | ---: |
+-| Baseline year | 2026 |
+ | Required confidentiality period, X | 10 years |
+ | Migration lead time, Y | 5 years |
+ | Assumed time until Q-Day, Z | 9 years |
+ | Risk gap, X + Y − Z | 6 years |
+ | Latest theoretical start year, 2026 + Z − X − Y | 2020 |
+ 
+-An assumed Q-Day in 2035 gives a theoretical migration start in 2020 under these inputs. The planning window has already opened in this scenario. The arithmetic answers a deterministic planning question. A different assumption about Q-Day yields a different result.
++An assumed Q-Day in 2035 gives a theoretical migration start in 2020 under these inputs. The planning window has already opened in this scenario. The arithmetic answers a deterministic planning question. A different assumption about Q-Day yields a different result. [ETSI on Mosca's inequality](https://www.etsi.org/deliver/etsi_tr/104000_104099/104016/01.01.01_60/tr_104016v010101p.pdf#page=31)
+ 
+ ### 9.1 Harvest now, decrypt later
+ 
+ Sensitive ciphertext can be collected before quantum computers attain useful cryptanalytic capabilities. An adversary could retain encrypted military communications, medical records, corporate research, or financial transaction data from 2026 and attempt to read it with new capabilities in 2035.
+ 
+-Historical communications that used a public-key exchange later found vulnerable could remain at risk. Completing a migration in 2030 would protect future communications, but could not retroactively protect earlier material already retained by an adversary. Organizations responsible for data that must remain confidential for years need to account for that exposure now.
++Historical communications that used a public-key exchange later found vulnerable could remain at risk. A migration completed in 2030 can protect future communications. Earlier material already retained by an adversary can remain exposed. Organizations responsible for data that must remain confidential for years need to account for that exposure now.
+ 
+ ## 10. Post-quantum cryptography
+ 
+@@ -294,7 +293,7 @@
+ | HQC | HQC | Error-correcting codes | Key encapsulation | Standardization in progress |
+ | LMS / XMSS | — | Hash functions | Stateful digital signatures | Existing standards |
+ 
+-The standardized parameter choices are intended to withstand known efficient classical and quantum attacks. Future algorithms can change that assessment. [NIST's PQC project](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography)
++The standardized parameter choices are intended to withstand known efficient classical and quantum attacks. Future algorithms can change that assessment. [NIST's PQC project](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography) [NIST's first PQC standards](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/) · [NIST selected PQC algorithms](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/selected-algorithms)
+ 
+ ### 10.2 The size of keys and signatures
+ 
+@@ -319,13 +318,13 @@
+ | Signature data per day | 55.3 GB | 2.86 TB |
+ | Signature data per year | 20.2 TB | 1.04 PB |
+ 
+-The calculation counts raw signatures only. Instructions, account data, redundant network traffic, compression, archival policy, and signature aggregation would change total storage or network load. These costs help explain the interest in Falcon, hash-based signatures, recursive proof aggregation, and new approaches to account abstraction.
++The calculation counts raw signatures only. Instructions, account data, redundant network traffic, compression, archival policy, and signature aggregation would change total storage or network load. These costs help explain the interest in Falcon, hash-based signatures, recursive proof aggregation, and new approaches to account abstraction. [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)
+ 
+ ### 10.3 Cryptographic agility
+ 
+-Security architecture needs to allow further changes after the first transition, including after a move from legacy RSA key establishment to ML-KEM. A common cryptographic service layer can separate business logic from the choice of algorithm, so teams can migrate without rewriting every application.
++Security architecture needs to allow further changes after a first transition. ML-KEM can replace legacy RSA key establishment in an appropriate design. Moving away from RSA signatures requires a separate signature scheme. A common cryptographic service layer can separate business logic from the choice of algorithm, so teams can migrate without rewriting every application.
+ 
+-An agile design inventories cryptographic assets and abstracts the algorithms in use. It tracks key versions and allows hybrid modes, algorithm retirement, automatic rotation, and emergency migration. For example, a TLS hybrid can combine X25519 and ML-KEM key establishment. With an appropriate combiner and the relevant protocol assumptions satisfied, compromise of just one component does not expose the combined secret.
++An agile design inventories cryptographic assets and abstracts the algorithms in use. It tracks key versions and allows hybrid modes, algorithm retirement, automatic rotation, and emergency migration. In TLS, the X25519MLKEM768 group combines X25519 with ML-KEM-768 under RFC 10024. With a correct combination and the relevant protocol assumptions satisfied, compromise of one component alone does not expose the combined secret. [Hybrid key establishment for TLS](https://www.rfc-editor.org/rfc/rfc10024.html)
+ 
+ The point of cryptographic agility is to make a safe, prompt replacement possible when an algorithm's security changes.
+ 
+@@ -357,13 +356,13 @@
+ - P2TR exposes its output public key directly.
+ - Address reuse can leave unspent outputs associated with a public key that has already been revealed.
+ 
+-The Bitcoin community has proposed migration options. BIP-360, Pay-to-Merkle-Root (P2MR), aims to reduce dependence on a vulnerable public-key path. BIP-361, Post Quantum Migration and Legacy Signature Sunset, considers migration to post-quantum signatures and the phaseout of old signature types. Both remain proposals. [Bitcoin Improvement Proposals](https://github.com/bitcoin/bips)
++BIP-360, Pay-to-Merkle-Root (P2MR), is a draft specification that seeks to reduce dependence on a vulnerable public-key path. BIP-361, Post Quantum Migration and Legacy Signature Sunset, is a draft informational proposal on migrating to post-quantum signatures and phasing out legacy ones. A network-wide upgrade still depends on adoption. [Bitcoin Improvement Proposals](https://github.com/bitcoin/bips)
+ 
+ A separate governance problem is how to treat millions of previously issued bitcoins if they remain unmigrated. Keeping legacy signatures available could leave such assets vulnerable. Freezing old outputs could undermine expectations of immutability and ownership. An asset recovery option would require a new way to establish a legitimate claim. The choice touches cryptography, economics, political philosophy, and decentralized governance.
+ 
+ ### 11.3 Ethereum has four layers to consider
+ 
+-The Ethereum Foundation has formed a dedicated post-quantum research team. The roadmap targets quantum security for execution, consensus, and data availability by the end of 2029. Work on proof infrastructure supports the broader transition. [Post-Quantum Ethereum](https://pq.ethereum.org/)
++The Ethereum Foundation has formed a dedicated post-quantum research team. Its September 7 roadmap targeted quantum-resistant L1 execution, consensus, and data availability by the end of 2029. Full account migration has a longer horizon. A November 23 review discussed a proposal to move the target to the end of 2028. The internal plan retained 2029 pending a January 2027 review. Work on proof infrastructure supports the broader transition. [Post-Quantum Ethereum](https://pq.ethereum.org/)
+ 
+ ### Ethereum's post-quantum migration architecture
+ 
+@@ -374,7 +373,7 @@
+ | Data availability | KZG to post-quantum data commitments | Hash commitments and related research |
+ | Proof infrastructure | Quantum-vulnerable proof primitives to post-quantum proofs | STARKs, hash-based methods, and other proof systems |
+ 
+-Account abstraction can support gas payment, social recovery, and smart-wallet features. Its longer-term value may be the ability to change how the account authorizes a transfer without permanently tying ownership to one signature scheme. A future account could support ECDSA, ML-DSA, Falcon, hash-based signatures, multisignature policies, and schemes still to be designed. That would bring cryptographic agility to the account layer.
++Account abstraction can support gas payment, social recovery, and smart-wallet features. Its longer-term value may be the ability to change how the account authorizes a transfer without permanently tying ownership to one signature scheme. A future account could support ECDSA, ML-DSA, Falcon, hash-based signatures, multisignature policies, and schemes still to be designed. That would bring cryptographic agility to the account layer. [EF September roadmap](https://blog.ethereum.org/2026/09/07/protocol-priorities) · [EF November update](https://blog.ethereum.org/2026/11/23/pqai-0) · [Ethereum post-quantum FAQ](https://pq.ethereum.org/#faq)
+ 
+ ### 11.4 Solana's performance trade-offs
+ 
+@@ -434,13 +433,16 @@
+ 
+ ### Quantum Security OS product architecture
+ 
+-The proposed **Quantum Security Dashboard** illustrates how a migration team might track its work.
++A migration team could use the proposed dashboard to track asset coverage and progress by system.
+ 
+ | Dashboard metric | Illustrative value |
+ | --- | ---: |
+ | Cryptographic assets | 1,284 |
+ | Assets awaiting migration | 386 |
+ | Migration coverage | 69.9% |
++
++| System | Illustrative migration progress |
++| --- | ---: |
+ | TLS / API gateway migration | 92% |
+ | KMS / HSM migration | 76% |
+ | Application signature migration | 58% |
+@@ -455,7 +457,7 @@
+ | Compliance Agent | Produce policy and compliance reports |
+ | Research Agent | Track published cryptanalysis findings |
+ 
+-The figures are simulated for the product concept. In September 2026, Cloudflare described using its AI-assisted CryptoLabe tool to find cryptographic dependencies in code, understand their purpose, and plan post-quantum migration. Work of that kind points to an existing engineering need. Ongoing cryptographic lifecycle management could give a business more room to grow than one-time migration projects.
++The dashboard uses simulated figures to illustrate the concept. In September 2026, Cloudflare described using its AI-assisted CryptoLabe tool to find cryptographic dependencies in code, understand their purpose, and plan post-quantum migration. Work of that kind points to an existing engineering need. Ongoing cryptographic lifecycle management could give a business more room to grow than one-time migration projects. [Cloudflare's CryptoLabe engineering work](https://blog.cloudflare.com/ai-driven-cryptography-discovery/)
+ 
+ ## 13. A framework for monitoring Q-Day
+ 
+@@ -518,7 +520,7 @@
+ | Bitcoin migration proposals | [Bitcoin BIPs](https://github.com/bitcoin/bips) |
+ | Solana quantum-security research | [Solana Quantum Readiness](https://solana.com/news/quantum-readiness) |
+ 
+-This report uses public research, government statements, and company roadmaps available through December 3, 2026. Media reports corroborated the eight-company statement. Full versions hosted by OpenAI and Anthropic were unavailable to the author. Public sources also provide limited insight into undisclosed state-level cryptanalytic capability. The time windows and business opportunities are scenarios.
++This report uses public research, government statements, and company roadmaps available through December 3, 2026. Anthropic's official copy of the eight-company statement is dated December 2, with site metadata recording an update on December 3. Public sources also provide limited insight into undisclosed state-level cryptanalytic capability. The time windows and business opportunities are scenarios. [ONCD, NSA and CISA joint statement](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf) · [Eight-company joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+ 
+ ## 16. Conclusion
+ 
