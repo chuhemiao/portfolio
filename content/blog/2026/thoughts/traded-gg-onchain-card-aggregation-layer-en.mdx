@@ -1,0 +1,111 @@
+---
+title: "Traded.gg: On-Chain Trading Card Aggregation and Data Infrastructure"
+publishedAt: "2026-12-04"
+summary: "A look at Traded.gg's cross-venue card catalog, market analytics and MCP layer, alongside Web2 secondary share, on-chain pack flows, Trainer Pack unit economics and competitive constraints."
+slug: "traded-gg-onchain-card-aggregation-layer-en"
+category: "thoughts"
+language: "en"
+translationKey: "traded-gg-onchain-card-aggregation-layer"
+sourceSlug: "traded-gg-onchain-card-aggregation-layer"
+---
+
+## TL;DR
+
+Traded.gg brings card catalogs, sales history, live listings and spreads from **14 trading card platforms**—including eBay, Fanatics, Alt, Courtyard and Collector Crypt—into a single interface, and exposes the data to developers and AI agents via REST API and MCP. Its product execution leads peers, while monetization remains in validation. Across the English Pokémon secondary market it tracks, eBay, Fanatics and Alt alone represent roughly **88%** of volume (rising to **98.3%** across all five tracked Web2 venues including TCGplayer and Goldin). Real on-chain capital flows concentrate in **pack openings rather than secondary trading**, and pack inventory and odds stay in Collector Crypt's hands. At this stage, Traded.gg makes more sense to **track as trading card data infrastructure than to value as an exchange**. There is no token today, and the terms explicitly define points as "non-transferable" with "no cash value," leaving no basis to price in an airdrop.
+
+---
+
+## Product: A Trading Card Terminal Spanning 14 Platforms
+
+**Traded has built a rare full-coverage catalog in trading cards, taking a different path from a vertical marketplace.** Its official coverage disclosures list **282** sets and **21,612** card entries for English Pokémon, with **100%** verification and **99.7%** pricing coverage. Japanese Pokémon spans **645** sets and **27,709** entries at **77.4%** pricing coverage. One Piece English has **8,015** entries still in preview (with only **0.5%** pricing coverage), and Simplified Chinese stands at **1,368** report-grade entries. [Traded Data Coverage](https://www.traded.gg/docs/datasets/coverage-freshness)
+
+Three product layers separate Traded from a basic price-comparison site. The catalog layer handles card identity and variants, the market layer tracks sales and liquidity, and the execution layer routes users via outbound redirects or wallet settlement.
+
+| Module | Status | Key Metrics |
+| --- | --- | --- |
+| Search & Catalog | Live | EN Pokémon 21,612 entries; JP Pokémon 27,709 entries; One Piece EN 8,015 entries; Simplified Chinese 1,368 entries |
+| Market Analytics | Live | 30-day EN Pokémon **$181.8M / 1.9M sales**; JP $53.6M / 360K sales; EN graded card total market cap $7.3B |
+| Deals | Live | 78 live discounted listings, ranked by relative valuation |
+| Packs | Live (white-label) | Pokémon 7 tiers ($25–$5,000); One Piece 3 tiers ($50–$1,000) |
+| API / MCP | Invite-only | 13 datasets, 15 tools, OAuth or Bearer Key |
+| Storefront / Mobile / Proprietary Gacha | Roadmap | Listed by the team as the next phase |
+
+Two product details stand out. First, **data granularity reaches an institutional standard**. Pricing is reported across `median_3`, `median_30d` and `median_90d` windows with supporting evidence sale IDs, going well beyond a single headline market price. The platform also publishes listing-to-auction ratios, inventory days-to-sell and grading population history. Second, **MCP is the real differentiator**. Claude, ChatGPT and Cursor can call tools such as `find`, `listings`, `deals`, `auctions` and `get_snapshot` directly to inspect card prices and liquidity. That embeds card market data inside AI workflows instead of relying solely on web browsing traffic.
+
+## Market: Secondary Trading Stays on Web2, Capital Flows Into Packs
+
+**Traded operates in a split market where secondary trading stays on Web2 while pack openings happen on-chain.** Over the November 2026 30-day window, English Pokémon recorded **$181.8M** in sales. eBay accounted for roughly **54.7%**, Fanatics **20.0%** and Alt **13.2%**, putting those top three Web2 venues at **87.9%** (about 88%); TCGplayer and Goldin added **7.5%** and **2.9%**. Under Traded's tracking scope, all on-chain venues combined accounted for only **1.6%**.
+
+| Venue | Channel Type | 30-Day Sales Share |
+| --- | --- | ---: |
+| eBay | Web2 Marketplace | 54.7% |
+| Fanatics | Web2 Marketplace | 20.0% |
+| Alt | Web2 Marketplace | 13.2% |
+| TCGplayer | Web2 Marketplace | 7.5% |
+| Goldin | Web2 Marketplace | 2.9% |
+| On-chain venues combined (Traded scope) | On-chain | 1.6% |
+
+*November 2026 30-day window ($181.8M total English Pokémon volume). eBay, Fanatics and Alt combine for 87.9% (~88%), and all five Web2 venues total 98.3%. Individual shares sum to 99.9% due to rounding.*
+
+That **1.6%** share is a **lower bound rather than the true figure**. Under an independent dataset, Courtyard generated **$27.6M** in total November platform sales across **1.18M** mints and **86,000** unique buyers, whereas Traded's Courtyard secondary volume figure was only around **$2.3M**. The gap shows that Traded's on-chain feed captures only partial listed secondary sales and leaves out packs and some matched trades. Even on an adjusted basis, on-chain secondary volume sits in the **high single digits** of the English Pokémon market and does not lead it. [CryptoSlam](https://www.cryptoslam.io/courtyard/sales/summary)
+
+The larger pool of capital flows into primary issuance. Collector Crypt processed **$118.5M** in pack volume over the 30 days through November 26, down **45.7%** from **$218.3M** in the prior 30 days. Across the broader gacha sector, monthly volume reached a record **$354.8M** in June and eased to **$290.3M** in July, up from just **$11.7M** in January 2025. The curve grew from near zero to a $3B annualized pace, yet is now cooling rapidly. [The Defiant](https://thedefiant.io/news/nfts-and-web3/collector-crypt-pack-volume-drops-46-after-october-peak) · [CoinMarketCap](https://coinmarketcap.com/academy/article/tokenization-pokemon-cards-nfts-rwas)
+
+Card price indices have cooled alongside pack demand. Over 30 days, English Pokémon indices across three eras moved **−5.6% (Vintage)**, **−4.0% (Mid-era)** and **−7.4% (Modern)**, while year-over-year volume changed **−28.2%**, **−26.1%** and **−1.0%**. Over a longer window, trading cards remain among 2026's strongest-performing alternative assets (up roughly **+28%** year to date), though the market is pulling back from highs rather than climbing in one direction.
+
+For market-size context, the physical trading card market is estimated at **$10B–$15B** and graded cards at roughly **$10.8B**, with eBay alone recording **$2.62B** in trading card sales in 2025. Traded's addressable market (TAM) covers the information, traffic and execution layers around those transactions, which is a distinct scope from gross transaction volume itself. [CoinDesk via CoinNess](https://coinness.com/en/news/1165278)
+
+## Business Model: Thin Take Rates and a Data Option
+
+**Traded currently makes money from referral fees and pack revenue shares, both of which are thin; its real option value lies in data and execution.** Revenue breaks down into four lines:
+
+- **Affiliate referrals**: Outbound links from Deals and Market carry tracking parameters (`/link/...?source=deals`). Transactions settle on eBay, Fanatics, Alt or on-chain venues, and Traded earns an undisclosed referral fee.
+- **Pack revenue share**: Packs are supplied by Collector Crypt (with VRF-verifiable draw proofs), and Traded takes a volume share as a distribution front end.
+- **Data subscriptions**: API and MCP access remain invite-only with no published pricing, so willingness to pay is still unproven.
+- **Execution and custody**: The project positions itself as an "aggregation and execution layer," yet trades mostly redirect to origin venues, and proprietary gacha and storefronts have not shipped.
+
+Pack unit economics are straightforward to model. For the **$50** Trainer Pack, official disclosures list an average pull value of **$54.75** and an **85%** buyback rate, giving an instant buyback payout of roughly **$46.5** ($46.54 exact). That leaves a **theoretical gross spread of roughly $3.5 per pack (6.9%)** before card sourcing costs as well as shipping, insurance and bad debt. An average pull value slightly above the pack price paired with an **85%** instant buyback is standard for this format. Players feel they are coming out ahead on paper, while the operator earns on the buyback discount and breakage.
+
+The points program should be viewed conservatively. The Terms of Service define Traded points as "promotional loyalty units" that are not currency, cryptocurrency, stored value or property, and are non-transferable with no cash value. The top account on the leaderboard has accumulated only **7,615 points**, with daily check-ins earning 25 points and card purchases or pack openings earning 10 points each. For now, points serve as a retention mechanic rather than a token precursor. [Terms of Service](https://www.traded.gg/terms)
+
+The durable asset is the **card identity graph**. It maps Traded IDs to venue item IDs, grading certificate numbers and aliases, then layers evidence-backed price benchmarks and portfolio/wallet views across Collector Crypt, Phygitals and Beezie. Once third-party systems integrate this layer, switching costs are much higher than for a standalone comparison page.
+
+## Competition: Squeezed from Three Sides
+
+**Traded differentiates on being "cross-chain, cross-platform, programmable" rather than on lower fees or exclusive inventory. That creates both its opening and its vulnerability.**
+
+| Camp | Examples | Scale & Metrics | Relationship to Traded |
+| --- | --- | --- | --- |
+| Web2 Marketplaces | eBay, Fanatics, Alt | Combined 88% of 30-day EN Pokémon volume; eBay 2025 card sales $2.62B | Data sources and outbound destinations |
+| Web2 Data | CardLadder, Collectr | Pricing, portfolios and indices with established user habits | Most direct substitutes |
+| On-Chain Issuance & Custody | Collector Crypt, Courtyard, Phygitals | CC cumulative $1.6B, 130K cards; Courtyard Nov $27.6M, $30M Series A; Phygitals 100K cards, $250M | Suppliers and potential competitors |
+| Distribution Gateways | Jupiter Gacha, Solflare Packs, Rarible | Jupiter **$50M+** volume in 10 weeks; Solflare 10K pulls in week one | Strongest channel rivals |
+
+The sharpest near-term threat comes from **Jupiter**. After launching Gacha with Collector Crypt on July 13, it hit **$3.3M** in 22 hours, **$9M / 60,000 packs** in 5 days, and crossed **$50M** in cumulative volume on September 21 while expanding from 2 to 5 categories. When a DEX with millions of wallet users distributes from the same supply pool, the gateway itself becomes a commodity. [Solana Compass](https://solanacompass.com/news/jupiter-gacha-crosses-50m-in-total-trading-volume-on-solana)
+
+Collector Crypt is equally dominant on the supply side. It has processed **$1.6B** in cumulative volume across **130,000** tokenized cards; as of December 4, its CARDS token trades at **$0.149**, implying roughly **$134M** in market cap and **$294M** in FDV, down **61%** from its October 21 peak. Because Collector Crypt supplies Traded's packs while running its own marketplace and aggregation portal, bargaining power sits with the supplier.
+
+Traded's relative edge rests on three strengths: **Japanese and Simplified Chinese coverage** (645 Japanese sets plus Mercari Japan, Yahoo Auctions and SNKRDUNK integrations, serving real cross-market arbitrage demand), a **unified on-chain and off-chain price benchmark**, and an **MCP interface for AI agents**. Its weaknesses are just as clear. It has no exclusive inventory, lacks distribution scale and has yet to publish pricing.
+
+## Team, Capital, and Risks
+
+**Traded is an early-stage team inside the Colosseum ecosystem whose product is ahead of its funding.** The project won at the Solana Frontier Hackathon and joined Colosseum Accelerator Cohort 5 (announced June 29, 2026; 21 startups chosen from 2,857 teams, a **0.7%** acceptance rate), with the team based in Indonesia. Colosseum's standard investment is **$250,000 per company** via a SAFE plus token warrant, which makes a token an optional path rather than a commitment. Public records do not disclose the full founding team, leaving an information gap. [Colosseum Accelerator Cohort 5](https://blog.colosseum.com/announcing-colosseums-accelerator-cohort-5/) · [Colosseum Accelerator Terms](https://www.colosseum.com/accelerator)
+
+Community traction remains in the triple digits. Discord has **178 members** (22 online) and Telegram has **43 members**. The leaderboard tops out at **7,615 points**, and Deals lists **78** live discounted items. The X account opened in March 2026 and the product launched publicly in August, about three months ago.
+
+Key risks, ordered by importance:
+
+1. **Supply dependency**: Pack inventory, odds and buyback terms are all set by Collector Crypt, while Traded controls only the front end.
+2. **Venue data dependency**: Sales and listings from eBay, Fanatics and Alt form the core feed; tighter API terms or anti-scraping defenses would directly weaken coverage.
+3. **Sector cyclicality**: Collector Crypt pack volume fell **45.7%** over 30 days, CARDS is down **61%** from its peak, and card price indices are down **4% to 7.4%**; Traded's revenue and user attention move with the cycle.
+4. **Unproven monetization**: API pricing, referral and revenue-share rates, and GMV are all undisclosed, leaving valuation without an anchor.
+5. **Regulation**: Randomized pack openings face gambling or consumer-protection rules in multiple jurisdictions; while the terms disclaim investment-product status and require local legal compliance, cross-border compliance costs rise with scale.
+6. **Capital gap**: A $250,000 accelerator check against Courtyard's $30M Series A leaves little room in a war of attrition.
+
+## Conclusion
+
+Traded.gg is the closest thing to **infrastructure** in this tokenized trading card cycle. Its catalog is comprehensive, its pricing methodology is granular, its developer interfaces opened early, and it covers Japanese and Simplified Chinese markets that English-first peers overlook. Still, it sits caught between two curves. Secondary trading remains overwhelmingly Web2, while on-chain growth concentrates in pack openings controlled by suppliers and wallets. In the short term, Traded looks more like a "Bloomberg for trading cards plus price-comparison portal" than an exchange. Medium-term value hinges on whether its API and MCP become the default interface for third-party apps and AI agents. Long-term value depends on moving from referrals into execution and custody so it can capture the **6.9%** gross pack spread and trading take rate on its own balance sheet.
+
+Three broad scenarios frame the outlook. In the **base case**, Traded establishes itself as the card data layer, reaching millions of dollars in annual revenue and a valuation in the tens of millions. In the **bull case**, proprietary gacha and mobile gain traction, pushing monthly GMV above $10M and annual revenue into the tens of millions. In the **bear case**, Jupiter, Solflare or CardLadder replicate its features and reduce it to a raw data vendor. Without disclosed GMV, ARR or a token, any precise valuation is narrative pricing.
+
+**Taken together, product execution merits an A- and commercialization a C+: worth keeping on a watchlist, but not worth pricing as "the next OpenSea."** Four signals will matter next: whether API pricing becomes public and draws third-party integrations; whether proprietary gacha launches with disclosed volume; whether One Piece English pricing coverage moves beyond **0.5%** to usable depth; and whether a seed round brings in strategic investors offering inventory or distribution.
