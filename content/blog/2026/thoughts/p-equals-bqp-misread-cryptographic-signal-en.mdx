@@ -1,0 +1,119 @@
+---
+title: "P=BQP Deep Dive: A Misread Cryptographic Signal"
+publishedAt: "2026-12-05"
+summary: "Examines the complexity-theory limits behind the P=BQP rumor, the official disclosure timeline and three logical contradictions, macro-driven BTC sell-off mechanics and small-cap liquidity, plus five subjective scenarios and six watchlist signals."
+slug: "p-equals-bqp-misread-cryptographic-signal-en"
+category: "thoughts"
+language: "en"
+translationKey: "p-equals-bqp-misread-cryptographic-signal"
+sourceSlug: "p-equals-bqp-misread-cryptographic-signal"
+---
+
+## TL;DR
+
+**P=BQP has not been proved, and it is most likely not what this episode is actually about.** The verifiable facts remain narrow. AI labs disclosed a finding to the U.S. government that weakens some deployed public-key cryptography, prompting the NSA's December 2 directive to accelerate post-quantum migration. OpenAI scientist Dan Roberts has publicly denied that the company achieved a P=BQP result, and no paper, named author, or reproducible experiment has appeared. Markets sold off on macro pressure, leverage, and narrative, not as a rational repricing of broken cryptography.
+
+- Official actions target **256-bit ECC** (P-256, X25519, and Ed25519) rather than RSA, which is very different from the full-model collapse implied by P=BQP.
+- A "galactic algorithm" and a "practical P-256 break" are mutually exclusive. Published ECDLP papers explicitly state they do not apply to P-256 or Ed25519.
+- BTC posted **−15.4% over 24h and −44.3% over 30d**, slipping below a **$1 trillion** market cap. Yet implied odds of a December Fed hike sit at 95% with the 10Y yield at 5.08%, making the crypto narrative a catalyst rather than the root cause.
+- Quantum-resistant small caps act as sentiment proxies. QRL reversed lower over 24h after a **+82%** 7d rally on just **$360K** in daily volume—do not treat them as fundamental hedges.
+
+---
+
+## Dissecting the Claim: How Strong P=BQP Is, and How Fragile
+
+P is the class of problems solvable by a classical computer in polynomial time, while BQP covers problems solvable by a quantum computer in polynomial time with bounded error. The known inclusion chain is **P ⊆ BPP ⊆ BQP ⊆ PP ⊆ PSPACE**, and none of those inclusions has been proved strict. Shor placed integer factorization and discrete logarithms in BQP in 1994, and Proos and Zalka extended that result to elliptic curves in 2003. If P=BQP holds, RSA, Diffie-Hellman, and ECDSA would all be breakable in polynomial time in theory.
+
+In practice, "in theory" must clear three gates: **whether a proof exists**, **whether the algorithm is explicit**, and **how large the polynomial degree is**. An `n^50` algorithm is a mathematical milestone, not an attack tool. "Galactic" describes exactly that kind of result—asymptotically valid, yet saddled with constants or degrees far too large to run on real-world inputs. CIRG estimates Anthropic's lattice attack would require more than **2^1000 quantum operations** just to touch minimal parameter sets, while Zhejiang University's ECDLP paper explicitly puts its threshold at networks of scale **2^(2^17)**. Both are victories on paper and failures in a data center.
+
+P=BQP is a far stronger claim than "factoring is in P." Beyond pulling a few number-theoretic problems into P, it asserts that the entire quantum polynomial-time model can be simulated classically, eliminating super-polynomial quantum advantage for decision problems. That explains why researchers remain deeply skeptical. Raz and Tal built an oracle in 2018 placing BQP outside the polynomial hierarchy PH, meaning any proof requires non-relativizing techniques. Proving P≠BQP would also prove P≠PSPACE, itself an open problem. Nor does it resolve P=NP: **P=BQP alongside P≠NP is logically consistent**. Even if P=BQP held, sampling advantages such as BosonSampling and random circuit sampling could survive because they are not decision problems. [VibeMathLab technical overview](https://vibemathlab.com/guide/has-anyone-proved-p-equals-bqp)
+
+## The Evidence Chain: Fact vs. Secondhand Reporting
+
+Laying out the timeline draws a sharp boundary between confirmed facts and secondhand claims.
+
+| Date | Event | Status |
+|---|---|---|
+| 11/26 | Rumors on X claim a closed-door MIT session proved P=BQP; attendee Tarun Kathuria denies it | Unconfirmed |
+| 11/28 | Zhejiang University team posts deterministic subexponential DLP paper building on OpenAI's October result, Lean-verified | Public, conditional |
+| 11/30 | Anthropic publishes 4 lattice papers; OpenAI restricts internal cryptography-related research | Public / media reports |
+| 12/2 | NSA issues directive to accelerate PQC; ONCD/NSA/CISA joint statement; eight tech companies co-sign | Official |
+| 12/3 | Schneier says a reliable source told him P-256 is broken; Chrome announces distrust of P-256 CA keys starting 2027-03-15; Mozilla pivots to P-384 | Public, no attack details |
+| 12/3 | 650 BTC dormant for roughly 17 years moves (1,449 BTC total) | Visible on-chain |
+| 12/4 | Shkreli posts three headlines including "OpenAI discloses P=BQP" | Single source, unconfirmed |
+| 12/4–5 | OpenAI scientist Dan Roberts issues denial; BTC hits intraday low of $42,615 | Denial / market action |
+
+Only three categories of hard facts are confirmed. **AI labs did make disclosures to the U.S. government** ([Financial Times](https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3)). **The NSA and three agencies issued directives on December 2 to accelerate PQC**, co-signed by eight technology companies ([NSA](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), [CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), and [OpenAI](https://openai.com/index/joint-statement-post-quantum-cryptography/)). **Chrome and Mozilla then tightened trust policies for 256-bit curves on the same day, December 3** ([Google Security Blog](https://blog.google/security/keeping-https-connections-safe-in-chrome/), [Mozilla](https://blog.mozilla.org/en/mozilla/post-quantum-transition/)). Beyond those three points, no public technical document explains which algorithm was found, what was weakened, or at what parameter sizes.
+
+Shkreli's headlines are the weakest link in this chain. They rely on a single unnamed source, he holds financial and personal ties to OpenAI (describing himself as an OpenAI shareholder whose partner has worked there for seven years), and Godel Terminal has a clear incentive to package "exclusive flashes" as a product. On December 4, OpenAI scientist Dan Roberts replied bluntly: "**Can confirm we do not have this result**," while former OpenAI researcher Will Depue added that insiders called the claim false. [TechFlow](https://www.techflowpost.com/en-US/newsletter/148378/openai-scientist-denies-p-bqp-result) Scott Aaronson's "virtually certain" addressed only whether AI labs hold a "cryptographic bombshell," not P=BQP, and he explicitly declined to comment on ECDSA. [Shtetl-Optimized](https://scottaaronson.blog/?p=10430) Citing his post as an endorsement of P=BQP is classic secondhand distortion.
+
+## Consistency Check: Three Self-Contradictions
+
+Placed side by side, Shkreli's three headlines contradict one another.
+
+**Contradiction 1: A galactic algorithm cannot also be a practical break.** "Presently galactic" means the polynomial degree or constants are too large to run on real inputs, whereas a practical P-256 break means private keys can be recovered on production parameters right now. Both cannot hold at once. Zhejiang University's published paper achieves `2^(O(b/√log log b))` complexity, yet depends explicitly on OpenAI's Boolean tensor contraction construction and yields savings only at network scales of **2^(2^17)**. Steven Galbraith put it plainly: "It has no impact on real-world curves like P-256 or Ed25519." [IACR ePrint 2026/3020](https://eprint.iacr.org/2026/3020) · [Steven Galbraith](https://ellipticnews.wordpress.com/2026/10/29/subexponential-time-elliptic-curve-discrete-logarithms/)
+
+**Contradiction 2: Under P=BQP, RSA would not survive as a safety cushion.** If P=BQP holds, integer factoring falls into P as well, leaving RSA theoretically broken alongside ECC. Yet the NSA directive retains RSA 3072 and P-384 as transitional root certificate baselines, and the FT reports that the findings "leave RSA intact." A genuine P=BQP proof would not produce that list. Even if the polynomial degree for RSA were unusable while ECC's degree were small enough to execute, that would be an **ECC-specific** result rather than a P=BQP headline.
+
+**Contradiction 3: P=BQP would actually leave post-quantum cryptography intact.** Coinbase's CTO and multiple cryptographers have noted that P=BQP merely converts quantum threats into classical ones without weakening ML-KEM/ML-DSA/SLH-DSA, since their security does not rely on problems known to sit in BQP. Claims that "most cryptography will not survive" therefore clash directly with P=BQP. On December 5, Elon Musk reposted researcher Luke Hutchison's analysis with the comment "Good assessment," reinforcing the same point: **P=BQP does not mean post-quantum cryptography fails**. Hutchison drew the boundary cleanly—even if P=BQP held, impact would fall mainly on Abelian-group cryptosystems (RSA, ECC, and DH), leaving mainstream assumptions such as LWE, BPR12, an infinite PH hierarchy, P≠NP, and ETH, along with lattice- and hash-based cryptography and 3-SAT, intact; likewise, decision-problem BQP is distinct from quantum sampling, so random circuit sampling (RCS) and BosonSampling could still remain hard to simulate classically.
+
+The real picture looks like a "path," not an active break. AI pushed the asymptotic frontier of subexponential attacks downward, intelligence agencies moved early for the worst case, and browser vendors downgraded 256-bit curves from "safe by default" to "scheduled for phase-out." All three developments are real, yet together they neither prove P=BQP nor allow anyone to forge Bitcoin signatures today. Seth Ginns of Franklin Crypto summed it up accurately: labs have demonstrated a **path**, not a live break; traversing that path still requires more compute or new forms of computation, but the path exists.
+
+## Policy and Markets: How Precaution Was Read as Confirmation
+
+The NSA advisory names no specific algorithm, yet its exclusions make the direction clear. CNSA 2.0 permits only P-384/P-521 while prohibiting EdDSA, pairing-based cryptography, and curves outside P-384/P-521. Filippo Valsorda read that as "**get off 256-bit ECC**," sweeping in X25519 and Ed25519 while leaving RSA as a transitional option. [Filippo Valsorda](https://words.filippo.io/nsa-advisory/) Chrome gave CAs until **2027-03-15**, and Mozilla shifted Firefox to prefer P-384. In Bitsight's scan of 100M certificates, **P-256 accounts for 43.05% while P-384 sits at just 7.48%**. [Bitsight](https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken) That lopsided footprint explains why a curve downgrade triggers a systemic migration.
+
+These steps show worst-case preparedness rather than proof of a live break. Misreading precaution as confirmation is what drove this week's market mispricing.
+
+BTC slid from $52k on December 3 to roughly $44,800 at 01:00 UTC on December 5—**24h −15.4%, 7d −25.1%, 30d −44.3%**—leaving it **64%** below its 2025-10-06 ATH of $126,080. Market cap fell to **$902B**, breaking under $1 trillion, with an intraday low of **$42,615**.
+
+| Timestamp | BTC Price / Market Cap | Move / Drawdown & Context |
+|---|---|---|
+| 2025-10-06 (ATH) | $126,080 | All-time high benchmark |
+| 2026-12-03 (Thu) | $52,177 (~$52k) | Down 12% on the day, >2-year low, ~40% YTD decline |
+| 2026-12-04–05 (Intraday low) | $42,615 | Over $2B in crypto liquidations alongside 650 BTC dormant movement & headlines |
+| 2026-12-05 01:00 UTC | ~$44,800 / $902B mcap | 24h −15.4%, 7d −25.1%, 30d −44.3%, −64% from ATH (below $1T mcap) |
+
+Blaming the entire sell-off on P=BQP misses the macro backdrop. Reuters laid out the setup plainly: BTC had already dropped 12% on Thursday to $52,177, a more than two-year low and roughly 40% lower year to date, as implied odds of a 25 bps Fed hike on December 9 reached **95%**, the 10Y yield held at **5.08%**, and ETF outflows stayed elevated. As one trader put it, "**buyers went on strike; the crypto story is just the excuse.**" Friday's Shkreli headlines, the movement of 650 dormant BTC, and over **$2B** in liquidations acted as accelerants, not the trigger.
+
+On Polymarket, the probability of quantum computing breaking Bitcoin before the end of 2026 sits at just **0.9%**, rising to **4%** by March 2027 and **15.5%** by end-2027. [CryptoBriefing](https://cryptobriefing.com/shkreli-claims-openai-revealed-pbqp-algorithm-potential-crypto-security-threat/) Prediction markets price an active break close to zero; the spot drop reflects leverage and macro tightening, not a rational repricing of quantum risk.
+
+Quantum-resistant tokens were the lone contrarian trade of the week, yet they have already run through a "buy the rumor, sell the news" round trip. QRL climbed **+82%** over 7d and **+38%** over 30d, peaking at $1.825 on December 3 before retreating to $1.56, flipping to −5.4% over 24h on just **$360K** in daily volume against a $121M market cap. QANX stood at +43% over 7d and −18% over 24h, while CELL posted +84% over 7d and −28% over 24h. ZEC was the only token backed by a real institutional narrative, announcing a PQC acceleration plan on December 3 and gaining **+20.6%** over 7d, yet it remains **−31.6%** over 30d at a $15.2B market cap.
+
+| Token | 24h | 7d | 30d | Market Cap | Volume / Notes |
+|---|---|---|---|---|---|
+| QRL | −5.4% | +82% | +38% | $121M | $360K daily volume; peaked at $1.825 on Dec 3, pulled back to $1.56 |
+| QANX | −18% | +43% | — | — | Small-cap quantum narrative name; sharp 24h reversal after rally |
+| CELL | −28% | +84% | — | — | Small-cap quantum narrative name; sharp 24h reversal after rally |
+| ZEC | — | +20.6% | −31.6% | $15.2B | Announced PQC acceleration plan on Dec 3; institutional narrative |
+
+Excluding $15.2B ZEC, the remaining small-cap quantum-resistant tokens range from $2.5M to $121M in market cap with typical daily volumes of $0.5M to $1.2M (QRL itself printing just $360K on the day), meaning any six-figure buy order can move price dramatically. They are **narrative thermometers, not cryptographic hedges**.
+
+## Scenarios and Watchlist Signals
+
+Separating confirmed facts from missing technical details makes the scenario map clear. The probabilities below are my subjective judgment, not market quotes.
+
+| Scenario | Description | Subjective Probability |
+|---|---|---|
+| A. Narrow real progress | ECC parameter-specific or asymptotic weakening, not a practical break; policy migrates on worst-case basis | 55% |
+| B. Precautionary overreaction | No new practical attack, only compressed timelines; Schneier's "broken" refers to security margin | 22% |
+| C. Practical P-256 break | Publicly demonstrated private-key recovery on production parameters within 12 months | 16% |
+| D. P=BQP proved | Including galactic constructions; does not alter near-term security | 5% |
+| E. Systemic collapse | RSA, ECC, and PQC fail simultaneously | 2% |
+
+Watchlist signals ranked by priority:
+
+1. **Papers and verification**: named authors, Lean/Coq formalizations, CIRG reviews, and new arXiv or IACR ePrint entries. CIRG's preliminary review of Anthropic's lattice work sets the template—check practicality first, then impact on NIST standards. [CIRG](https://cirg.org/statements/1/)
+2. **Browsers and CAs**: Chrome's 2027-03-15 cutoff, CA/Browser Forum moves, and Mozilla's P-384 plan.
+3. **Bitcoin upgrades**: adoption of BIP 360, Fireblocks Post-Quantum Bitcoin, and MARA Slipstream, plus whether any PQC signature proposal enters consensus review.
+4. **On-chain**: forged signatures, abnormal spending from exposed public-key addresses, and migration progress for **7.12M BTC (35.4%)** (another methodology puts the exposed set at 6.04M BTC).
+5. **Markets**: BTC's $42,615 low, funding rates, ETF flows, liquidations, and relative strength in QRL/QANX.
+6. **Official stance**: whether OpenAI, Anthropic, or the NSA name specific primitives, and CIRG's next statement.
+
+Any of the following would change my view: a verifiable **BQP ⊆ P** proof, publicly demonstrated private-key recovery on production P-256 or secp256k1 parameters, forged signatures on-chain, or OpenAI and Anthropic shifting their language from "migrate" to "broken."
+
+## Conclusion
+
+P=BQP is a circulating label, not a confirmed discovery. It compresses three distinct layers—asymptotic mathematical progress, precautionary policy action, and a leveraged market hungry for a narrative—into one catch-all tag. The real story is plainer and more serious. AI is pushing the asymptotic frontier of cryptanalysis downward, the security margin of 256-bit ECC is being repriced, and post-quantum migration has shifted from a "ten-year plan" to a "three-year sprint."
+
+**Trade the volatility, not the headline.** Until papers, CIRG evaluations, and browser/CA schedules deliver the next hard signal, treat P=BQP as an unconfirmed rumor and quantum-resistant small caps as sentiment gauges rather than hedges.
