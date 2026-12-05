@@ -1,6 +1,7 @@
 import { localizedPageMetadata } from '@/lib/localized-metadata';
 import { getTranslator, localizeHref, type Locale } from '@/lib/i18n';
 import BlurFade from '@/components/magicui/blur-fade';
+import { DATA } from '@/data/resume';
 import { TOPICS, localizedTopic } from '@/data/topics';
 import { getTopicPostCount } from '@/data/blog';
 import { countProjectsByType } from '@/data/research-projects';
@@ -8,11 +9,7 @@ import { ArrowRightIcon, LayoutGridIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = localizedPageMetadata('/topics', 'en', {
-  title: 'Topics',
-  description:
-    'Browse Crypto research by theme — Stablecoin, Perp DEX, CEX, L1/L2, AI×Crypto, RWA, Yield, and Market Structure.',
-});
+export const metadata: Metadata = localizedPageMetadata('/topics', 'en');
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -21,10 +18,52 @@ export default function TopicsPage() { return renderPage('en'); }
 export function renderPage(locale: Locale) {
   const t = getTranslator(locale);
   const href = (url: string) => localizeHref(url, locale);
+  const topics = TOPICS.map((topic) => ({
+    ...localizedTopic(topic, locale),
+    postCount: getTopicPostCount(topic.slug, locale),
+    projectCount: countProjectsByType(topic.relatedTypes),
+  }));
+  const pageUrl = `${DATA.url}${href('/topics')}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${href('/')}` },
+          { '@type': 'ListItem', position: 2, name: t('Topics', '研究主题', 'トピック'), item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        name: `${DATA.name} ${t('Research Topics', '研究主题', 'リサーチトピック')}`,
+        description: t(
+          'Structured research organized by narrative and sector — each topic aggregates articles, projects, and market observations into a coherent view.',
+          '按叙事与赛道组织研究，将相关文章、项目和市场观察汇集为主题视图。',
+          'テーマと分野別にリサーチを整理。記事、プロジェクト、市場の観察をまとめて閲覧できます。'
+        ),
+        url: pageUrl,
+        inLanguage: locale,
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: topics.length,
+          itemListElement: topics.map((topic, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: topic.name,
+            description: topic.tagline,
+            url: `${DATA.url}${href(`/topics/${topic.slug}`)}`,
+          })),
+        },
+      },
+    ],
+  };
+
   return (
     <div className='relative left-1/2 min-h-[100dvh] w-screen -translate-x-1/2 overflow-x-clip'>
-
       <main className='relative mx-auto w-full max-w-6xl px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8'>
+        <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Header */}
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className='mb-8 space-y-4'>
@@ -43,7 +82,7 @@ export function renderPage(locale: Locale) {
 
         {/* Topics grid */}
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
-          {TOPICS.map(topic => ({ ...localizedTopic(topic, locale), postCount: getTopicPostCount(topic.slug, locale), projectCount: countProjectsByType(topic.relatedTypes) })).map((topic, id) => (
+          {topics.map((topic, id) => (
             <BlurFade key={topic.slug} delay={BLUR_FADE_DELAY * 2 + id * 0.04}>
               <Link
                 href={href(`/topics/${topic.slug}`)}

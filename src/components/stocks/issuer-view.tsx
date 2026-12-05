@@ -72,12 +72,37 @@ export function renderIssuerPage(slug: string, locale: Locale) {
   const groups = INSTRUMENT_GROUPS.filter((group) => group.issuerSlug === slug);
   const unpriced = totals.instrumentCount - totals.quotedCount;
 
+  const issuerInstruments = getInstruments(slug);
+  const pageUrl = `${DATA.url}${href(`/stocks/${slug}`)}`;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: t('Tokenized Equities', '链上美股', 'オンチェーン米国株'), item: `${DATA.url}${href('/stocks')}` },
-      { '@type': 'ListItem', position: 2, name: issuer.name, item: `${DATA.url}${href(`/stocks/${slug}`)}` },
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${href('/')}` },
+          { '@type': 'ListItem', position: 2, name: t('Tokenized Equities', '链上美股', 'オンチェーン米国株'), item: `${DATA.url}${href('/stocks')}` },
+          { '@type': 'ListItem', position: 3, name: issuer.name, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        name: `${issuer.name} — ${t('Tokenized Equities', '链上美股', 'トークン化株式')}`,
+        description: L(issuer.note),
+        url: pageUrl,
+        inLanguage: locale,
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: issuerInstruments.length,
+          itemListElement: issuerInstruments.slice(0, 100).map((instrument, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: `${instrument.ticker} — ${instrument.underlying.name}`,
+            url: `${DATA.url}${href(`/stocks/${slug}/${instrument.ticker}`)}`,
+          })),
+        },
+      },
     ],
   };
 
@@ -129,7 +154,7 @@ export function renderIssuerPage(slug: string, locale: Locale) {
   ];
 
   return (
-    <div>
+    <main>
       <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className='border-b border-border'>
@@ -256,7 +281,7 @@ export function renderIssuerPage(slug: string, locale: Locale) {
           </div>
         </section>
       )}
-    </div>
+    </main>
   );
 }
 

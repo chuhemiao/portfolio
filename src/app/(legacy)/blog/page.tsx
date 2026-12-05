@@ -1,43 +1,13 @@
 import { localizedPageMetadata } from '@/lib/localized-metadata';
-import { getBlogPosts, getPostsForTopic, getPostHref, getLocalizedPosts } from '@/data/blog';
-import { TOPICS } from '@/data/topics';
-import { getTranslator, type Locale } from '@/lib/i18n';
+import { getBlogPosts, getPostHref, getLocalizedPosts } from '@/data/blog';
+import { getTranslator, localizeHref, type Locale } from '@/lib/i18n';
 import { DATA } from '@/data/resume';
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import BlogClient from './blog-client';
+import BlogClient, { type BlogListPost } from './blog-client';
 
-export const metadata: Metadata = localizedPageMetadata('/blog', 'en', {
-  title: 'Blog',
-  description: 'My thoughts on software development, life, crypto, and more.',
-  alternates: {
-    canonical: `${DATA.url}/blog`
-  },
-  openGraph: {
-    title: `Blog | ${DATA.name}`,
-    description: 'My thoughts on software development, life, crypto, and more.',
-    url: `${DATA.url}/blog`,
-    siteName: DATA.name,
-    locale: 'en_US',
-    type: 'website',
-    images: [
-      {
-        url: `${DATA.url}/og.svg`,
-        width: 1200,
-        height: 630,
-        alt: `${DATA.name} blog`
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Blog | ${DATA.name}`,
-    description: 'My thoughts on software development, life, crypto, and more.',
-    creator: '@0xkkdemian',
-    images: [`${DATA.url}/og.svg`]
-  }
-});
+export const metadata: Metadata = localizedPageMetadata('/blog', 'en');
 
+const POSTS_PER_PAGE = 12;
 const JSON_LD_ITEM_LIMIT = 100;
 
 export async function renderPage(locale: Locale) {
@@ -45,11 +15,7 @@ export async function renderPage(locale: Locale) {
   // blog-index.json is already sorted newest-first by the content compiler.
   const posts = await getBlogPosts();
   const sortedPosts = getLocalizedPosts(posts, locale);
-  // Only the fields BlogClient filters and renders on cross the wire. The index
-  // also carries build-internal ones (artifact, contentHash, sourcePath,
-  // translationSlug) that added ~2 MB to every render of this page and put the
-  // repository layout in the payload.
-  const listPosts = posts.map((post) => ({
+  const initialPosts: BlogListPost[] = sortedPosts.slice(0, POSTS_PER_PAGE).map((post) => ({
     slug: post.slug,
     metadata: {
       title: post.metadata.title,
@@ -62,17 +28,24 @@ export async function renderPage(locale: Locale) {
       translations: post.metadata.translations,
     },
   }));
-  const topicPostSlugs = Object.fromEntries(TOPICS.map((topic) => [topic.slug, getPostsForTopic(topic.slug).map((post) => post.slug)]));
+
+  const blogUrl = `${DATA.url}${localizeHref('/blog', locale)}`;
 
   const blogJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
+    '@id': `${blogUrl}#blog`,
     name: `${DATA.name} ${t('Blog', '博客', 'ブログ')}`,
-    description: t('My thoughts on software development, life, crypto, and more.', '关于软件开发、生活与加密资产的思考。', 'ソフトウェア開発、暮らし、暗号資産についての考察。'),
+    description: t(
+      'Deep-dive research, essays, and market observations on crypto, DeFi, tokenized equities, AI, and macro market structure.',
+      '关于加密资产、DeFi、链上美股、AI 与宏观市场结构的深度研究、长文分析与市场观察。',
+      '暗号資産、DeFi、トークン化米国株、AI、マクロ市場構造に関するリサーチ記事・考察・市場観察のアーカイブ。'
+    ),
     inLanguage: locale,
-    url: `${DATA.url}/${locale}/blog`,
+    url: blogUrl,
     author: {
       '@type': 'Person',
+      '@id': `${DATA.url}/#person`,
       name: DATA.name,
       url: DATA.url,
     },
@@ -83,10 +56,8 @@ export async function renderPage(locale: Locale) {
     '@type': 'ItemList',
     name: `${DATA.name} ${t('Blog Posts', '博客文章', 'ブログ記事')}`,
     description: t('Articles on Web3, DeFi, crypto investing, and blockchain technology.', '关于 Web3、DeFi、加密资产投资和区块链技术的文章。', 'Web3、DeFi、暗号資産投資、ブロックチェーン技術に関する記事。'),
-    url: `${DATA.url}/${locale}/blog`,
-    // A carousel sample, not a mirror of the archive: every entry here is inline
-    // in the HTML of all three locales, and the sitemap already carries the
-    // full set for discovery.
+    url: blogUrl,
+    numberOfItems: sortedPosts.length,
     itemListElement: sortedPosts.slice(0, JSON_LD_ITEM_LIMIT).map((post, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -95,9 +66,18 @@ export async function renderPage(locale: Locale) {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${localizeHref('/', locale)}` },
+      { '@type': 'ListItem', position: 2, name: t('Blog', '博客', 'ブログ'), item: blogUrl },
+    ],
+  };
+
   return (
     <div className='relative left-1/2 min-h-[100dvh] w-screen -translate-x-1/2 overflow-x-clip'>
-      <div className='relative mx-auto w-full max-w-4xl px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8'>
+      <main className='relative mx-auto w-full max-w-4xl px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8'>
         <script
           type='application/ld+json'
           suppressHydrationWarning
@@ -108,10 +88,13 @@ export async function renderPage(locale: Locale) {
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
         />
-        <Suspense>
-          <BlogClient posts={listPosts} topicPostSlugs={topicPostSlugs} />
-        </Suspense>
-      </div>
+        <script
+          type='application/ld+json'
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <BlogClient initialPosts={initialPosts} totalLocalizedCount={sortedPosts.length} />
+      </main>
     </div>
   );
 }

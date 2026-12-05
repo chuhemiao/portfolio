@@ -1,6 +1,6 @@
 import { renderPage } from '@/app/(legacy)/topics/[slug]/page';
 import { TOPICS, localizedTopic } from '@/data/topics';
-import { localizedPageMetadata } from '@/lib/localized-metadata';
+import { localizedDynamicMetadata } from '@/lib/localized-metadata';
 import { LOCALES, type Locale } from '@/lib/i18n';
 import { notFound } from 'next/navigation';
 
@@ -11,9 +11,13 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   const source = TOPICS.find((topic) => topic.slug === slug);
   if (!source) notFound();
-  const topic = localizedTopic(source, locale);
-  const metadata = localizedPageMetadata(`/topics/${slug}`, locale);
-  return { ...metadata, title: topic.name, description: topic.description, openGraph: { ...metadata.openGraph, title: topic.name, description: topic.description }, twitter: { ...metadata.twitter, title: topic.name, description: topic.description } };
+  const en = localizedTopic(source, 'en');
+  const zh = localizedTopic(source, 'zh-CN');
+  const ja = localizedTopic(source, 'ja');
+  return localizedDynamicMetadata(`/topics/${slug}`, locale, {
+    title: [`${en.name} Research`, `${zh.name}研究`, `${ja.name} リサーチ`],
+    description: [en.description, zh.description, ja.description],
+  });
 }
 export default async function Page({ params }: Props) {
   const { locale, slug } = await params;

@@ -1,8 +1,9 @@
-import { localizedPageMetadata } from '@/lib/localized-metadata';
+import { localizedDynamicMetadata } from '@/lib/localized-metadata';
 import { getTranslator, localizeHref, formatLocaleDate, type Locale } from '@/lib/i18n';
 import BlurFade from '@/components/magicui/blur-fade';
 import { getPostsForTopic, getLocalizedPosts, getPostHref, getTopicPostCount } from '@/data/blog';
 import { countProjectsByType } from '@/data/research-projects';
+import { DATA } from '@/data/resume';
 import { getTopicBySlug, TOPICS, localizedTopic } from '@/data/topics';
 import { ArrowRightIcon, ArrowUpRightIcon, BookOpenIcon, SearchIcon } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -22,11 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const topic = getTopicBySlug(slug);
   if (!topic) return {};
-  return {
-    ...localizedPageMetadata(`/topics/${slug}`, 'en'),
-    title: `${topic.name} Research`,
-    description: topic.description,
-  };
+  const en = localizedTopic(topic, 'en');
+  const zh = localizedTopic(topic, 'zh-CN');
+  const ja = localizedTopic(topic, 'ja');
+  return localizedDynamicMetadata(`/topics/${slug}`, 'en', {
+    title: [`${en.name} Research`, `${zh.name}研究`, `${ja.name} リサーチ`],
+    description: [en.description, zh.description, ja.description],
+  });
 }
 
 const BLUR_FADE_DELAY = 0.04;
@@ -46,18 +49,58 @@ export async function renderPage(locale: Locale, slug: string) {
   const relatedPosts = getLocalizedPosts(getPostsForTopic(topic.slug), locale).slice(0, 8);
   const postCount = getTopicPostCount(topic.slug, locale);
   const projectCount = countProjectsByType(topic.relatedTypes);
+  const pageUrl = `${DATA.url}${href(`/topics/${topic.slug}`)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${href('/')}` },
+          { '@type': 'ListItem', position: 2, name: t('Topics', '主题', 'トピック'), item: `${DATA.url}${href('/topics')}` },
+          { '@type': 'ListItem', position: 3, name: topic.name, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        name: t(`${topic.name} Research`, `${topic.name}研究`, `${topic.name} リサーチ`),
+        description: topic.description,
+        url: pageUrl,
+        inLanguage: locale,
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+        about: { '@type': 'Thing', name: topic.name },
+        ...(relatedPosts.length > 0
+          ? {
+              mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: postCount,
+                itemListElement: relatedPosts.map((post, index) => ({
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  name: post.metadata.title,
+                  url: `${DATA.url}${getPostHref(post, locale)}`,
+                })),
+              },
+            }
+          : {}),
+      },
+    ],
+  };
 
   return (
     <div className='relative left-1/2 min-h-[100dvh] w-screen -translate-x-1/2 overflow-x-clip'>
 
       <main className='relative mx-auto w-full max-w-5xl px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8'>
+        <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Breadcrumb */}
         <BlurFade delay={BLUR_FADE_DELAY}>
-          <div className='mb-6 flex items-center gap-2 text-xs text-muted-foreground'>
+          <nav aria-label={t('Breadcrumb', '面包屑', 'パンくず')} className='mb-6 flex items-center gap-2 text-xs text-muted-foreground'>
+            <Link href={href('/')} className='hover:text-foreground'>{t('Home', '首页', 'ホーム')}</Link>
+            <span aria-hidden='true'>/</span>
             <Link href={href('/topics')} className='hover:text-foreground'>{t('Topics', '主题', 'トピック')}</Link>
-            <span>/</span>
+            <span aria-hidden='true'>/</span>
             <span>{topic.name}</span>
-          </div>
+          </nav>
         </BlurFade>
 
         {/* Hero */}
@@ -106,10 +149,10 @@ export async function renderPage(locale: Locale, slug: string) {
         <section className='mt-8 space-y-5'>
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
             <div className='flex items-center justify-between gap-4'>
-              <div className='inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-muted-foreground'>
+              <h2 className='inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-muted-foreground'>
                 <BookOpenIcon className='size-3' />
                 {t('Related Posts', '相关文章', '関連記事')}
-              </div>
+              </h2>
               <Link
                 href={href(`/blog?topic=${encodeURIComponent(topic.slug)}`)}
                 className='inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground'>

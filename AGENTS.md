@@ -133,6 +133,10 @@
 
 > 记录每次重要对话的结论，保持最近 10 条，旧的删除。
 
+- **2026-12-05**：完成全站 SEO 与 GEO 专项审计与优化。消除 `/[locale]/blog` 的 `useSearchParams` 静态导出 SSR 退化并将 HTML 从 7.07 MB 压缩至 ~114 KB（改为按需加载 `/data/blog-list.json`）；新增 `1200×630` 位图封面 `public/og.png` 替换不可渲染的 `og.svg`；修复全站 `<title>` 品牌模板（`%s | kkdemian` / 首页 `kkdemian — ...`）并为全部 8,463 页及 4 个 sitemap 分片（8,295 URL）补全 `hreflang="x-default"` 与文章级 `og:locale:alternate`/分语种 RSS；升级 `llms.txt`（规范 `/en/...` 路径、12 主题、30 篇去重最新文章）、新增 `llms-full.txt`（94 KB 全量 GEO 摘要）、在 `robots.txt` 区分 AI 实时搜索爬虫（`Crawl-delay: 2`）与训练爬虫（`Crawl-delay: 10`）并支持 `/research?q=` 站内搜索；补齐首页 `Person`+`WebSite` `@graph`、文章动态 `keywords`/`about`/`wordCount`/`workTranslation`/面包屑、Topics/Library/Stocks/工具页 JSON-LD、全站 `<main>` 地标、标题层级与分语种页脚 RSS。7,581 篇内容校验、`tsc --noEmit`、8,463 页构建与 `check-i18n`、403/403 单元测试（含 `scripts/seo-geo.test.mjs`）全部通过。
+
+- **2026-12-05**：新增 PQC 迁移 PANW 与 CRWD 对比三语思考。核实 8 条官方与财报来源（Quantum-Safe Security 2026-01-30 GA、PANW Q1 FY27 `$3.445B`/`$1.842B` FCF/CyberArk 并表、CRWD Q3 FY27 `$1.583B`/4:1 拆股/Falcon for IT、Ondo `PANWON`/`CRWDON`），全量复算拆股后估值（`31x` vs `47x` P/S、`90x` vs `160–170x` P/FCF）并统一 GA 与 11 月以来窗口；独立复核修复日文 4 处 `暗号資産` 假友误译、`通期フル連結四半期` 矛盾、漏译对比从句及英文 10 处 ASCII `~` 与亏损符号冗余。7,581 篇内容检查、8,463 页构建及三语分类、语言分组、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-05-pqc-panw-vs-crwd/README.md)
+
 - **2026-12-05**：新增密码学赛道（P=BQP 争议产业影响）三语思考。核实 7 条外链、Cloudflare 2027 提前计划、Coinbase Code Red/`$377B`、EO 14412 与英国 NCSC 期限及 MarketsandMarkets 市场规模；澄清 Anthropic `$83` IPO 价（+43.6%）与破发后六交易日 `+45.5%` 基准、对齐 LAES/ARQQ 30 日 `+103%/+56%` 表文口径，移除重复 `<chart>` 占位并以 `–`/`〜` 避免 GFM 删除线误解析；独立复核修复符号冗余、Shkreli 自称归属与 5 处日文直译。7,578 篇内容检查、8,460 页构建及三语分类、语言分组、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-05-cryptography-sector-pbqp/README.md)
 
 - **2026-12-05**：新增 P=BQP 深度研究三语思考（并记录“全部由模型直接翻译、不调用本地翻译服务”偏好）。核实 15 条外部来源与 12 月 5 日马斯克转发 Luke Hutchison 分析（校正快讯中量子采样经典模拟困难的表述），澄清 Chrome/Mozilla 12 月 3 日同日公告与小市值样本剔除 ZEC 口径，用两张原稿数据表替换不可渲染 `<chart>`/`<tokentable>` 占位；独立复核校正英文 `public key recovery` 误译与日文 `公開秘密鍵復元`/`誤価格`/`転載した` 等 9 项细节。7,575 篇内容检查、8,457 页构建及三语分类、语言分组、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-05-p-equals-bqp/README.md)
@@ -148,7 +152,3 @@
 - **2026-12-03**：新增 ApeCoin 跨链背书事件三语思考。核对 2.68 亿枚异常余额、1.30 亿枚冻结和 Yuga 拟补足的 1.38 亿枚，区分以太坊固定供应、公司成本与持币者市值折价。按 Binance 同口径复算价格与市值，核对 AIP-596、停链与充提限制。7,554 篇内容检查、8,436 页构建和三语语言分组、分类、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-03-apecoin-apechain/README.md)
 
 - **2026-12-03**：新增 World Liberty Financial 与 USD1 三语思考。核对 12,121 枚 ETH 等值的首批处置、末批两笔偿债及独立债务移转，区分 3,074 万美元估算亏损与 3,320 万美元出售所得。补齐供给和价格日末对照、毛储备收益与利差压力测算，保留三档情景和六项观察指标。7,551 篇内容检查、8,433 页构建及三语分类、语言分组、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-03-wlfi-usd1/README.md)
-
-- **2026-12-03**：新增 Q-Day 三语思考，保留 16 章与五阶段模型。核实 12 月 2 日八家公司联合声明，区分 CIRG 的理论结果、物理与逻辑量子比特，补齐七项迁移节点。复算 Mosca、签名开销与模拟覆盖率。7,548 篇内容检查、8,430 页构建，以及三语 28 张表、分类、语言分组和 RSS 静态检查通过。[三语复核](docs/reviews/2026-12-03-q-day/README.md)
-
-- **2026-12-03**：新增全球 U 卡与稳定币支付产业三语研究，保留 15 章、25 家发行候选及两套公开 API。对齐 Visa 两次结算披露、Kulipa 历史状态及 Gnosis Pay 旧卡提款边界，复算 21,875 人盈亏平衡和 416,000 美元备付金。研究地图与 registry 新增一个 PayFi 专题。7,545 篇内容检查、8,427 页构建及三语静态检查通过。[三语复核](docs/reviews/2026-12-03-global-crypto-card-industry/README.md)

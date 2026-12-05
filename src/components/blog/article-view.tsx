@@ -21,16 +21,19 @@ import { ArrowUpRightIcon, RssIcon, ArrowRightIcon } from "lucide-react";
 import { LibraryArticleReading } from "@/components/library/related-reading";
 
 const CATEGORY_KEYWORDS: Record<string, string[]> = {
-  thoughts: ["Web3", "Blockchain", "Crypto Thoughts", "Opinion"],
-  research: ["Crypto Research", "Blockchain Analysis", "Investment Report", "DeFi Research"],
-  economics: ["Crypto Economics", "Token Economics", "Blockchain Economics", "Digital Assets"],
-  philosophy: ["Crypto Philosophy", "Decentralization", "Web3 Philosophy"],
-  investing: ["Crypto Investment", "DeFi Investing", "Digital Assets", "ETF", "Bitcoin", "Ethereum"],
+  thoughts: ["Crypto Market Analysis", "Market Structure", "Investment Thesis"],
+  research: ["Crypto Research", "Protocol Analysis", "Market Structure"],
+  economics: ["Token Economics", "Macroeconomics", "Digital Assets"],
+  philosophy: ["Decentralization", "Web3", "Crypto Philosophy"],
+  investing: ["Crypto Investment", "Capital Allocation", "Digital Assets"],
+  ai: ["AI", "AI Agents", "Crypto x AI"],
+  tech: ["Web3 Engineering", "Blockchain Architecture", "Software Engineering"],
+  story: ["Digital Nomad", "Web3 Builder", "Indie Hacker"],
 };
 
 function resolveOgImageUrl(image: string | undefined) {
   if (!image || image.trim().length === 0) {
-    return `${DATA.url}/og.svg`;
+    return `${DATA.url}/og.png`;
   }
 
   if (image.startsWith("http://") || image.startsWith("https://")) {
@@ -42,6 +45,30 @@ function resolveOgImageUrl(image: string | undefined) {
   }
 
   return `${DATA.url}/${image}`;
+}
+
+function resolveArticleXDefault(
+  translations: Partial<Record<Locale, string>> | undefined,
+  sourceSlug: string,
+  fallbackSlug: string,
+  fallbackLocale: Locale
+) {
+  const entries = Object.entries(translations ?? {}) as Array<[Locale, string]>;
+  if (translations?.en) return `${DATA.url}${articleHref(translations.en, "en")}`;
+  const sourceEntry = entries.find(([, target]) => target === sourceSlug);
+  if (sourceEntry) return `${DATA.url}${articleHref(sourceEntry[1], sourceEntry[0])}`;
+  return `${DATA.url}${articleHref(fallbackSlug, fallbackLocale)}`;
+}
+
+function countArticleWords(html: string) {
+  const text = html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z0-9#]+;/gi, " ");
+  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) ?? []).length;
+  const latin = (text.replace(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, " ").match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) ?? []).length;
+  return cjk + latin;
 }
 
 function toIsoOrNow(value: string) {
@@ -72,18 +99,31 @@ export async function generateMetadata({
     image,
     category,
     language,
+    sourceSlug,
     translations,
   } = post.metadata;
+  const postLocale = language ?? "en";
   const description = summary || `${title} - ${DATA.name}`;
   const ogImage = resolveOgImageUrl(image);
+  const socialTitle = title.includes(DATA.name) ? title : `${title} | ${DATA.name}`;
+  const translationEntries = Object.entries(translations ?? { [postLocale]: post.slug }) as Array<[Locale, string]>;
+  const topicKeywords = getRelatedTopicSlugs(post.slug)
+    .map((topicSlug) => TOPICS.find((topic) => topic.slug === topicSlug))
+    .filter((topic): topic is (typeof TOPICS)[number] => Boolean(topic))
+    .map((topic) => localizedTopic(topic, postLocale).name);
 
   const keywords = [
-    "Web3",
-    "Blockchain",
-    "Cryptocurrency",
-    "DeFi",
-    ...(category && CATEGORY_KEYWORDS[category] ? CATEGORY_KEYWORDS[category] : []),
+    ...new Set([
+      ...topicKeywords,
+      ...(category && CATEGORY_KEYWORDS[category] ? CATEGORY_KEYWORDS[category] : ["Crypto Research", "Market Structure"]),
+    ]),
   ];
+
+  const alternateLocale = translationEntries
+    .map(([loc]) => loc)
+    .filter((loc) => loc !== postLocale)
+    .map((loc) => OG_LOCALES[loc])
+    .filter(Boolean);
 
   return {
     title,
@@ -93,30 +133,38 @@ export async function generateMetadata({
     creator: DATA.name,
     publisher: DATA.name,
     alternates: {
-      canonical: `${DATA.url}${articleHref(post.slug, language ?? 'en')}`,
-      languages: Object.fromEntries(Object.entries(translations ?? { [language ?? 'en']: post.slug }).map(([locale, target]) => [locale, `${DATA.url}${articleHref(target as string, locale as Locale)}`])),
+      canonical: `${DATA.url}${articleHref(post.slug, postLocale)}`,
+      languages: {
+        ...Object.fromEntries(translationEntries.map(([loc, target]) => [loc, `${DATA.url}${articleHref(target, loc)}`])),
+        "x-default": resolveArticleXDefault(translations, sourceSlug, post.slug, postLocale),
+      },
+      types: {
+        "application/rss+xml": `${DATA.url}/rss-${postLocale}.xml`,
+      },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       type: "article",
       publishedTime,
-      url: `${DATA.url}${articleHref(post.slug, language ?? "en")}`,
+      url: `${DATA.url}${articleHref(post.slug, postLocale)}`,
       siteName: DATA.name,
-      locale: OG_LOCALES[language ?? "en"],
+      locale: OG_LOCALES[postLocale],
+      ...(alternateLocale.length > 0 ? { alternateLocale } : {}),
       authors: [DATA.name],
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
+          ...(ogImage.endsWith(".png") ? { type: "image/png" } : {}),
           alt: title,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       creator: "@0xkkdemian",
       images: [ogImage],
@@ -147,37 +195,74 @@ export async function renderPage(locale: Locale, slug: string) {
   const publishedAtIso = toIsoOrNow(post.metadata.publishedAt);
   const language = post.metadata.language ?? "en";
   const translations = post.metadata.translations ?? { [language]: post.slug };
+  const canonicalUrl = `${DATA.url}${articleHref(post.slug, language)}`;
+  const wordCount = countArticleWords(post.source);
+  const dynamicKeywords = [
+    ...(post.metadata.category ? [categoryLabel(post.metadata.category, locale)] : []),
+    ...relatedTopics.map((topic) => topic.name),
+    ...(relatedTopics.length === 0 ? ["Crypto Research", "Market Structure"] : []),
+  ].filter((value, index, array) => array.findIndex((item) => item.toLowerCase() === value.toLowerCase()) === index);
+  const workTranslation = (Object.entries(translations) as Array<[Locale, string]>)
+    .filter(([lang]) => lang !== language)
+    .map(([lang, targetSlug]) => ({
+      "@type": "BlogPosting",
+      inLanguage: lang,
+      url: `${DATA.url}${articleHref(targetSlug, lang)}`,
+    }));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${canonicalUrl}#article`,
     headline: post.metadata.title,
     description: post.metadata.summary || post.metadata.title,
     image: ogImage,
     datePublished: publishedAtIso,
     dateModified: publishedAtIso,
+    wordCount,
     author: {
       "@type": "Person",
+      "@id": `${DATA.url}/#person`,
       name: DATA.name,
       url: DATA.url,
+      jobTitle: "Web3 Product Engineer & Crypto Researcher",
+      image: `${DATA.url}${DATA.avatarUrl}`,
       sameAs: [
         "https://github.com/chuhemiao",
         "https://x.com/0xkkdemian",
         "https://www.youtube.com/@kkdemian",
+        "https://t.me/kkdemian2050",
       ],
     },
     publisher: {
       "@type": "Person",
+      "@id": `${DATA.url}/#person`,
       name: DATA.name,
       url: DATA.url,
+      image: `${DATA.url}${DATA.avatarUrl}`,
     },
-    url: `${DATA.url}${articleHref(post.slug, language ?? "en")}`,
+    isPartOf: {
+      "@type": "Blog",
+      "@id": `${DATA.url}/${locale}/blog#blog`,
+      name: `${DATA.name} ${t("Blog", "博客", "ブログ")}`,
+      url: `${DATA.url}/${locale}/blog`,
+    },
+    url: canonicalUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${DATA.url}${articleHref(post.slug, language)}`,
+      "@id": canonicalUrl,
     },
-    keywords: post.metadata.category
-      ? [post.metadata.category, "Web3", "Blockchain", "Cryptocurrency", "DeFi"]
-      : ["Web3", "Blockchain", "Cryptocurrency"],
+    keywords: dynamicKeywords,
+    ...(relatedTopics.length > 0
+      ? {
+          about: relatedTopics.map((topic) => ({
+            "@type": "Thing",
+            name: topic.name,
+            url: `${DATA.url}${href(`/topics/${topic.slug}`)}`,
+          })),
+        }
+      : {}),
+    ...(workTranslation.length > 0 ? { workTranslation } : {}),
     articleSection: post.metadata.category || "Technology",
     inLanguage: language,
   };
@@ -202,14 +287,14 @@ export async function renderPage(locale: Locale, slug: string) {
         "@type": "ListItem",
         position: 3,
         name: post.metadata.title,
-        item: `${DATA.url}${articleHref(post.slug, language)}`,
+        item: canonicalUrl,
       },
     ],
   };
 
   return (
     <>
-      <section
+      <main
         id="blog"
         className="mx-auto w-full max-w-6xl px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8"
       >
@@ -233,6 +318,29 @@ export async function renderPage(locale: Locale, slug: string) {
                 __html: JSON.stringify(breadcrumbJsonLd),
               }}
             />
+            <nav
+              aria-label={t("Breadcrumb", "面包屑", "パンくず")}
+              className="mb-5 flex flex-wrap items-center gap-2 font-mono text-[11px] text-subtle"
+            >
+              <Link href={href("/")} className="transition-colors hover:text-foreground">
+                {t("Home", "首页", "ホーム")}
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link href={href("/blog")} className="transition-colors hover:text-foreground">
+                {t("Blog", "博客", "ブログ")}
+              </Link>
+              {post.metadata.category && (
+                <>
+                  <span aria-hidden="true">/</span>
+                  <Link
+                    href={href(`/blog?category=${post.metadata.category}`)}
+                    className="transition-colors hover:text-foreground"
+                  >
+                    {categoryLabel(post.metadata.category, locale)}
+                  </Link>
+                </>
+              )}
+            </nav>
             <h1 className="mb-4 max-w-[760px] text-[27px] font-semibold leading-[1.22] tracking-[-0.028em] sm:text-[38px]">
               {post.metadata.title}
             </h1>
@@ -348,7 +456,7 @@ export async function renderPage(locale: Locale, slug: string) {
             )}
           </div>
         </div>
-      </section>
+      </main>
       <Mermaid />
       <ScrollToTop />
     </>

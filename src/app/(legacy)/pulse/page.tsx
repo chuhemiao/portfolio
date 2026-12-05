@@ -1,50 +1,45 @@
 import { localizedPageMetadata } from '@/lib/localized-metadata';
-import type { Locale } from '@/lib/i18n';
+import { getTranslator, localizeHref, type Locale } from '@/lib/i18n';
 import CardWeekly from './card-weekly';
 import PulseClient from './pulse-client';
 import { DATA } from '@/data/resume';
 import { getPulseData } from '@/lib/pulse-data';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = localizedPageMetadata('/pulse', 'en', {
-  title: 'Pulse',
-  description:
-    'Web3 market intelligence dashboard — social mindshare, prediction markets, crypto news and risk signals in one place.',
-  alternates: {
-    canonical: `${DATA.url}/pulse`
-  },
-  openGraph: {
-    title: `Pulse | ${DATA.name}`,
-    description:
-      'Real-time Web3 market pulse — mindshare ranking, Polymarket flows, news and risk feed.',
-    url: `${DATA.url}/pulse`,
-    siteName: DATA.name,
-    locale: 'en_US',
-    type: 'website',
-    images: [
-      {
-        url: `${DATA.url}/og.svg`,
-        width: 1200,
-        height: 630,
-        alt: `${DATA.name} pulse page`
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Pulse | ${DATA.name}`,
-    description:
-      'Real-time Web3 market pulse — mindshare, prediction markets, news, risk.',
-    creator: '@0xkkdemian',
-    images: [`${DATA.url}/og.svg`]
-  }
-});
+export const metadata: Metadata = localizedPageMetadata('/pulse', 'en');
 
 export default async function PulsePage() {
   return renderPage('en');
 }
 
 export async function renderPage(locale: Locale) {
+  const t = getTranslator(locale);
   const data = await getPulseData();
-  return <div lang={locale}><PulseClient data={data}><CardWeekly locale={locale} /></PulseClient></div>;
+  const pageUrl = `${DATA.url}${localizeHref('/pulse', locale)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${localizeHref('/', locale)}` },
+          { '@type': 'ListItem', position: 2, name: t('Market Pulse', '市场脉搏', 'マーケットパルス'), item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        name: t('kkdemian Market Pulse — Web3 Intelligence Dashboard', 'kkdemian 市场脉搏 — Web3 市场情报', 'kkdemian マーケットパルス — Web3 市場インテリジェンス'),
+        description: t('Web3 market intelligence, trends, signals, and weekly research snapshots.', 'Web3 市场情报、叙事热度、趋势信号与每周研究快照。', 'Web3 の市場情報、トレンド、シグナル、週次リサーチのスナップショット。'),
+        url: pageUrl,
+        inLanguage: locale,
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+      },
+    ],
+  };
+  return (
+    <div lang={locale}>
+      <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <PulseClient data={data}><CardWeekly locale={locale} /></PulseClient>
+    </div>
+  );
 }

@@ -1,51 +1,42 @@
 import { localizedPageMetadata } from '@/lib/localized-metadata';
-import type { Locale } from '@/lib/i18n';
+import { getTranslator, localizeHref, type Locale } from '@/lib/i18n';
 import StackClient from './stack-client';
 import { DATA } from '@/data/resume';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = localizedPageMetadata('/stack', 'en', {
-  title: 'Stack',
-  description:
-    'My tech stack: crypto cards, recommended books, data sources, and AI tools.',
-  alternates: {
-    canonical: `${DATA.url}/stack`
-  },
-  openGraph: {
-    title: `Stack | ${DATA.name}`,
-    description:
-      'My tech stack: crypto cards, recommended books, data sources, and AI tools.',
-    url: `${DATA.url}/stack`,
-    siteName: DATA.name,
-    locale: 'en_US',
-    type: 'website',
-    images: [
-      {
-        url: `${DATA.url}/og.svg`,
-        width: 1200,
-        height: 630,
-        alt: `${DATA.name} stack page`
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Stack | ${DATA.name}`,
-    description:
-      'My tech stack: crypto cards, recommended books, data sources, and AI tools.',
-    creator: '@0xkkdemian',
-    images: [`${DATA.url}/og.svg`]
-  }
-});
+export const metadata: Metadata = localizedPageMetadata('/stack', 'en');
 
 export default function StackPage() {
   return renderPage('en');
 }
 
 export function renderPage(locale: Locale) {
+  const t = getTranslator(locale);
+  const pageUrl = `${DATA.url}${localizeHref('/stack', locale)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${localizeHref('/', locale)}` },
+          { '@type': 'ListItem', position: 2, name: t('Stack', '工具栈', 'ツールスタック'), item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        name: `${DATA.name} ${t('Stack', '工具栈', 'ツールスタック')}`,
+        description: t('Tools, books, data sources, crypto cards, and AI workflows for building and research.', '用于 Web3 开发与加密研究的工具、推荐书籍、数据源、加密卡与 AI 工作流。', 'Web3 開発とリサーチに使うツール、書籍、データソース、暗号資産カード、AI ワークフロー。'),
+        url: pageUrl,
+        inLanguage: locale,
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+      },
+    ],
+  };
   return (
-    <div lang={locale} className='mx-auto w-full max-w-[1150px] px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8'>
+    <main lang={locale} className='mx-auto w-full max-w-[1150px] px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8'>
+      <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <StackClient />
-    </div>
+    </main>
   );
 }

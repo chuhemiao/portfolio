@@ -1,12 +1,21 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPostMeta } from '@/data/blog';
+import { DATA } from '@/data/resume';
 import { getTopicBySlug, localizedTopic } from '@/data/topics';
 import { formatLocaleDate, getTranslator, localizeHref, type Locale } from '@/lib/i18n';
 import { getLibrarySnapshot } from '@/lib/library/catalog';
 import { libraryArticleLinks } from '@/lib/library/relations';
 import { libraryKindLabel, libraryLanguageLabel, libraryLevelLabel, libraryPublicationDate, libraryValidityLabel } from '@/lib/library/presentation';
 import { LibraryItemActions, LibraryLocalProvider } from './local-state-provider';
+
+const SCHEMA_KIND: Record<string, string> = {
+  book: 'Book',
+  paper: 'ScholarlyArticle',
+  video: 'VideoObject',
+  spec: 'TechArticle',
+  article: 'Article',
+};
 
 export async function LibraryItemView({ locale, slug }: { locale: Locale; slug: string }) {
   const snapshot = await getLibrarySnapshot();
@@ -17,7 +26,44 @@ export async function LibraryItemView({ locale, slug }: { locale: Locale; slug: 
   const local = item.locales[locale];
   const articles = libraryArticleLinks(snapshot.relations.filter(relation => relation.item_id === item.id), locale, getPostMeta);
   const topics = item.topic_slugs.flatMap(slug => { const source = getTopicBySlug(slug); return source ? [localizedTopic(source, locale)] : []; });
+  const pageUrl = `${DATA.url}${localizeHref(`/library/items/${item.slug}`, locale)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${localizeHref('/', locale)}` },
+          { '@type': 'ListItem', position: 2, name: t('Library', '资料库', 'ライブラリ'), item: `${DATA.url}${localizeHref('/library', locale)}` },
+          { '@type': 'ListItem', position: 3, name: local.title, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+        url: pageUrl,
+        name: local.title,
+        description: local.description,
+        inLanguage: locale,
+        dateModified: local.reviewed_at,
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+        mainEntity: {
+          '@type': SCHEMA_KIND[item.kind] ?? 'CreativeWork',
+          name: item.original_title,
+          ...(local.title !== item.original_title ? { alternateName: local.title } : {}),
+          url: item.canonical_url,
+          sameAs: item.canonical_url,
+          description: local.description,
+          ...(item.creators.length > 0 ? { author: item.creators.map((creator) => ({ '@type': 'Person', name: creator })) } : {}),
+          ...(item.original_language !== 'und' ? { inLanguage: item.original_language } : {}),
+          ...(item.original_published_at ? { datePublished: item.original_published_at } : {}),
+          ...(topics.length > 0 ? { about: topics.map((topic) => ({ '@type': 'Thing', name: topic.name, url: `${DATA.url}${localizeHref(`/topics/${topic.slug}`, locale)}` })) } : {}),
+        },
+      },
+    ],
+  };
   return <main className="mx-auto w-full max-w-5xl px-4 pb-12 pt-7 sm:px-8 sm:pt-10">
+    <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <nav aria-label={t('Breadcrumb', '面包屑', 'パンくず')} className="mb-7 flex flex-wrap gap-2 text-xs text-subtle"><Link href={localizeHref('/library', locale)} className="hover:text-brand">{t('Library', '资料库', 'ライブラリ')}</Link><span aria-hidden="true">/</span><span>{libraryKindLabel(item.kind, locale)}</span></nav>
     <div className="mb-3 flex flex-wrap gap-3 text-xs text-subtle"><span className="text-brand">{t('Editorial pick', '编辑精选', '編集セレクト')}</span><span>{libraryKindLabel(item.kind, locale)}</span><span>{t('Original language', '原文语言', '原文の言語')}: {libraryLanguageLabel(item.original_language, locale)}</span></div>
     <h1 className="break-words text-[28px] font-semibold leading-snug tracking-tight sm:text-[38px]">{local.title}</h1>

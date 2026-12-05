@@ -66,6 +66,20 @@ export default function ResearchClient({ postLinks }: { postLinks: Record<string
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  // Sync `?q=` from SearchAction / deep links without useSearchParams SSR bailout
+  useEffect(() => {
+    const syncQuery = () => {
+      const initialQ = new URLSearchParams(window.location.search).get('q');
+      if (initialQ !== null) {
+        setQuery(initialQ);
+        setVisibleCount(PAGE_SIZE);
+      }
+    };
+    syncQuery();
+    window.addEventListener('popstate', syncQuery);
+    return () => window.removeEventListener('popstate', syncQuery);
+  }, []);
+
   const countsByType = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const p of PROJECTS) counts[p.type] = (counts[p.type] ?? 0) + 1;

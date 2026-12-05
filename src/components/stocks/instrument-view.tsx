@@ -160,7 +160,7 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
   ];
 
   return (
-    <div>
+    <main>
       {jsonLd.map((entry) => (
         <script
           key={entry['@type']}
@@ -315,6 +315,6 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
           </div>
         </section>
       )}
-    </div>
+    </main>
   );
 }

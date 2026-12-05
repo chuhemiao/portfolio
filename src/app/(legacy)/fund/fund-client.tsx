@@ -87,7 +87,7 @@ export default function FundClient() {
               <div className='group flex h-full flex-col overflow-hidden rounded border border-border bg-surface p-4 transition-all duration-300 hover:border-border-strong hover:bg-surface-2'>
                 <div className='flex items-start justify-between mb-2'>
                   <div>
-                    <h3 className='text-[15px] font-semibold tracking-[-0.02em] text-foreground'>{d(asset.name)}</h3>
+                    <h2 className='text-[15px] font-semibold tracking-[-0.02em] text-foreground'>{d(asset.name)}</h2>
                     {(asset.ticker || asset.handle) && (
                       <span className='text-xs text-muted-foreground'>
                         {asset.ticker ?? asset.handle}

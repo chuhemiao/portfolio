@@ -21,7 +21,7 @@ const TOOL_LINKS = [
 ];
 
 export default function SiteFooter() {
-  const { t, href } = useI18n();
+  const { locale, t, href } = useI18n();
   const socials = [
     DATA.contact.social.X,
     DATA.contact.social.GitHub,
@@ -56,7 +56,7 @@ export default function SiteFooter() {
               </Link>
             ))}
             <Link
-              href="/rss.xml"
+              href={`/rss-${locale}.xml`}
               className="rounded-sm border border-border px-2.5 py-1 font-mono text-[12px] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
             >
               RSS

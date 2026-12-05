@@ -3,7 +3,7 @@
 import type { Category, PostListItem } from '@/data/blog';
 import { TOPICS, localizedTopic } from '@/data/topics';
 import Link from 'next/link';
-import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useState, useEffect, useCallback } from 'react';
 import { ArrowUpRightIcon, SearchIcon, XIcon } from 'lucide-react';
 
@@ -40,9 +40,7 @@ const CHIP_OFF = 'border-border text-muted-foreground hover:border-border-strong
 const VALID_CATEGORIES = new Set(CATEGORIES.map((category) => category.key));
 const validTopic = (slug: string | null) => TOPICS.some((topic) => topic.slug === slug) ? slug : null;
 
-// The list page ships one of these per post to the browser, so the shape states
-// exactly what this component reads rather than re-using the whole index entry.
-type BlogListPost = {
+export type BlogListPost = {
   slug: string;
   metadata: Pick<
     PostListItem['metadata'],
@@ -50,38 +48,86 @@ type BlogListPost = {
   >;
 };
 
-export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListPost[]; topicPostSlugs: Record<string, string[]> }) {
+type BlogListPayload = {
+  posts: BlogListPost[];
+  topicPostSlugs: Record<string, string[]>;
+};
+
+let blogIndexPromise: Promise<BlogListPayload> | null = null;
+function loadBlogIndex(): Promise<BlogListPayload> {
+  if (!blogIndexPromise) {
+    blogIndexPromise = fetch('/data/blog-list.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<BlogListPayload>;
+      })
+      .catch((error) => {
+        blogIndexPromise = null;
+        throw error;
+      });
+  }
+  return blogIndexPromise;
+}
+
+export default function BlogClient({ initialPosts, totalLocalizedCount }: { initialPosts: BlogListPost[]; totalLocalizedCount: number }) {
   const { locale, t } = useI18n();
-  const searchParams = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
 
-  const initialCategory = (searchParams.get('category') as Category | 'all') ?? 'all';
-  const initialLanguage = searchParams.get('lang');
-  const safeInitialCategory = VALID_CATEGORIES.has(initialCategory) ? initialCategory : 'all';
+  const [selectedCategory, setSelectedCategory] = useState<Category | 'all'>('all');
+  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState<PostLanguageFilter>('auto');
+  const [fullData, setFullData] = useState<BlogListPayload | null>(null);
+  const [isLoadingIndex, setIsLoadingIndex] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const [selectedCategory, setSelectedCategory] = useState<Category | 'all'>(safeInitialCategory);
-  const [selectedTopic, setSelectedTopic] = useState<string | null>(validTopic(searchParams.get('topic')));
-  const [currentPage, setCurrentPage] = useState(parsePage(searchParams.get('page')));
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') ?? '');
-  const [selectedLanguage, setSelectedLanguage] = useState<PostLanguageFilter>(
-    initialLanguage === 'all' ? 'all' : normalizeLocale(initialLanguage) ?? 'auto'
-  );
+  const ensureFullIndex = useCallback(() => {
+    if (fullData) return;
+    setIsLoadingIndex(true);
+    setLoadError(false);
+    loadBlogIndex()
+      .then((data) => {
+        setFullData(data);
+        setIsLoadingIndex(false);
+      })
+      .catch(() => {
+        setLoadError(true);
+        setIsLoadingIndex(false);
+      });
+  }, [fullData]);
 
-  // Sync URL → state when user navigates back/forward
+  // Read URL filters after hydration (avoids useSearchParams static-export SSR bailout)
   useEffect(() => {
-    const cat = searchParams.get('category') as Category | 'all';
-    const language = searchParams.get('lang');
-    setSelectedLanguage(language === 'all' ? 'all' : normalizeLocale(language) ?? 'auto');
-    setSelectedCategory(cat && VALID_CATEGORIES.has(cat) ? cat : 'all');
-    setSelectedTopic(validTopic(searchParams.get('topic')));
-    setSearchQuery(searchParams.get('q') ?? '');
-    setCurrentPage(parsePage(searchParams.get('page')));
-  }, [searchParams]);
+    const syncFromLocation = () => {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('category') as Category | 'all';
+      const language = params.get('lang');
+      const nextCategory = cat && VALID_CATEGORIES.has(cat) ? cat : 'all';
+      const nextLanguage: PostLanguageFilter = language === 'all' ? 'all' : normalizeLocale(language) ?? 'auto';
+      const nextTopic = validTopic(params.get('topic'));
+      const nextQuery = params.get('q') ?? '';
+      const nextPage = parsePage(params.get('page'));
+
+      setSelectedCategory(nextCategory);
+      setSelectedLanguage(nextLanguage);
+      setSelectedTopic(nextTopic);
+      setSearchQuery(nextQuery);
+      setCurrentPage(nextPage);
+
+      if (nextCategory !== 'all' || nextLanguage !== 'auto' || nextTopic !== null || nextQuery.trim().length > 0 || nextPage > 1) {
+        ensureFullIndex();
+      }
+    };
+
+    syncFromLocation();
+    window.addEventListener('popstate', syncFromLocation);
+    return () => window.removeEventListener('popstate', syncFromLocation);
+  }, [ensureFullIndex]);
 
   const updateUrl = useCallback(
     (category: Category | 'all', language: PostLanguageFilter, filters: { query?: string; topic?: string | null; page?: number } = {}) => {
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(window.location.search);
       if (category === 'all') {
         params.delete('category');
       } else {
@@ -99,21 +145,43 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
       if (nextTopic) params.set('topic', nextTopic); else params.delete('topic');
       if (nextPage > 1) params.set('page', String(nextPage)); else params.delete('page');
       const query = params.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      window.history.replaceState(null, '', query ? `${pathname}?${query}` : pathname);
     },
-    [searchParams, router, pathname, searchQuery, selectedTopic]
+    [pathname, searchQuery, selectedTopic]
   );
 
-  const topicSlugs = selectedTopic ? new Set(topicPostSlugs[selectedTopic] ?? []) : null;
-  const filteredPosts = filterPostsForLocale(posts, locale, {
-    language: selectedLanguage,
-    category: selectedCategory,
-    topicSlugs,
-    query: searchQuery,
-  });
-  const { posts: paginatedPosts, page: visiblePage, totalPages, startIndex } = paginatePosts(filteredPosts, currentPage, POSTS_PER_PAGE);
+  const hasActiveFilter =
+    selectedCategory !== 'all' ||
+    selectedLanguage !== 'auto' ||
+    selectedTopic !== null ||
+    searchQuery.trim().length > 0;
+
+  const needsFullIndex = hasActiveFilter || currentPage > 1;
+  const waitingForFullIndex = needsFullIndex && !fullData;
+
+  const topicSlugs = selectedTopic && fullData ? new Set(fullData.topicPostSlugs[selectedTopic] ?? []) : null;
+  const filteredPosts = fullData
+    ? filterPostsForLocale(fullData.posts, locale, {
+        language: selectedLanguage,
+        category: selectedCategory,
+        topicSlugs,
+        query: searchQuery,
+      })
+    : null;
+
+  const totalCount = filteredPosts ? filteredPosts.length : totalLocalizedCount;
+  const pagination = filteredPosts
+    ? paginatePosts(filteredPosts, currentPage, POSTS_PER_PAGE)
+    : {
+        posts: waitingForFullIndex ? [] : initialPosts,
+        page: currentPage,
+        totalPages: Math.ceil(totalLocalizedCount / POSTS_PER_PAGE),
+        startIndex: (currentPage - 1) * POSTS_PER_PAGE,
+      };
+  const { posts: paginatedPosts, page: visiblePage, totalPages, startIndex } = pagination;
 
   const handleCategoryChange = (category: Category | 'all') => {
+    if (category !== 'all') ensureFullIndex();
     setSelectedCategory(category);
     setSelectedTopic(null);
     setCurrentPage(1);
@@ -122,12 +190,14 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
 
   const handleTopicChange = (slug: string) => {
     const topic = selectedTopic === slug ? null : slug;
+    if (topic) ensureFullIndex();
     setSelectedTopic(topic);
     setCurrentPage(1);
     updateUrl(selectedCategory, selectedLanguage, { topic });
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.value.trim().length > 0) ensureFullIndex();
     setSearchQuery(e.target.value);
     setCurrentPage(1);
     updateUrl(selectedCategory, selectedLanguage, { query: e.target.value });
@@ -142,13 +212,8 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
     updateUrl('all', 'auto', { query: '', topic: null });
   };
 
-  const hasActiveFilter =
-    selectedCategory !== 'all' ||
-    selectedLanguage !== 'auto' ||
-    selectedTopic !== null ||
-    searchQuery.trim().length > 0;
-
   const handlePageChange = (page: number) => {
+    if (page > 1) ensureFullIndex();
     setCurrentPage(page);
     updateUrl(selectedCategory, selectedLanguage, { page });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -192,6 +257,7 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
           placeholder={t('Search posts...', '搜索文章…', '記事を検索…')}
           aria-label={t('Search posts', '搜索文章', '記事を検索')}
           value={searchQuery}
+          onFocus={ensureFullIndex}
           onChange={handleSearchChange}
           className='min-w-0 flex-grow bg-transparent text-[14px] text-foreground outline-none placeholder:text-subtle'
         />
@@ -236,6 +302,7 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
               key={key}
               aria-pressed={selectedLanguage === key}
               onClick={() => {
+                if (key !== 'auto') ensureFullIndex();
                 setSelectedLanguage(key);
                 setCurrentPage(1);
                 updateUrl(selectedCategory, key);
@@ -265,10 +332,10 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
       </div>
 
       {/* Result count + clear */}
-      {(filteredPosts.length !== posts.length || hasActiveFilter) && (
+      {!waitingForFullIndex && (
         <div className='flex items-center justify-between gap-4'>
           <p className='tnum font-mono text-[12px] text-muted-foreground'>
-            {t(`${filteredPosts.length} posts found`, `找到 ${filteredPosts.length} 篇文章`, `${filteredPosts.length} 件の記事`)}
+            {t(`${totalCount} posts found`, `共 ${totalCount} 篇文章`, `${totalCount} 件の記事`)}
           </p>
           {hasActiveFilter && (
             <button
@@ -281,8 +348,33 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
         </div>
       )}
 
+      {/* Loading / error state for full archive */}
+      {waitingForFullIndex && (
+        <div className='rounded border border-border bg-surface p-10 text-center'>
+          {loadError ? (
+            <>
+              <p className='text-sm text-muted-foreground'>
+                {t('Failed to load the full article index.', '加载文章索引失败。', '記事インデックスの読み込みに失敗しました。')}
+              </p>
+              <button
+                onClick={ensureFullIndex}
+                className='mt-4 h-11 rounded border border-border-strong px-4 font-mono text-[12px] text-foreground transition-colors hover:bg-surface-2'
+              >
+                {t('Retry', '重试', '再試行')}
+              </button>
+            </>
+          ) : (
+            <p className='font-mono text-xs text-muted-foreground'>
+              {isLoadingIndex
+                ? t('Loading article index…', '正在加载文章索引…', '記事インデックスを読み込み中…')
+                : t('Preparing archive…', '正在准备文章列表…', '記事一覧を準備中…')}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Empty state */}
-      {filteredPosts.length === 0 && (
+      {!waitingForFullIndex && totalCount === 0 && (
         <div className='rounded border border-border bg-surface p-10 text-center'>
           <p className='text-sm text-muted-foreground'>{t('No posts found. Try adjusting your filters.', '没有匹配的文章，请调整筛选条件。', '該当する記事がありません。絞り込み条件を変更してください。')}</p>
           <button onClick={clearFilters} className='mt-4 h-11 rounded border border-border-strong px-4 font-mono text-[12px] text-foreground transition-colors hover:bg-surface-2'>
@@ -292,7 +384,7 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
       )}
 
       {/* Post list — separated by a 1px border grid, not by individual floating panels. */}
-      {paginatedPosts.length > 0 && (
+      {!waitingForFullIndex && paginatedPosts.length > 0 && (
         <div className='grid gap-px border border-border bg-border'>
           {paginatedPosts.map((post) => (
             <Link
@@ -302,9 +394,9 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
             >
               <div className='flex items-start justify-between gap-4'>
                 <div className='min-w-0 flex-1'>
-                  <p lang={post.metadata.language} className='truncate text-sm font-semibold leading-snug text-foreground'>
+                  <h2 lang={post.metadata.language} className='truncate text-sm font-semibold leading-snug text-foreground'>
                     {post.metadata.title}
-                  </p>
+                  </h2>
                   {post.metadata.summary && (
                     <p lang={post.metadata.language} className='mt-1.5 line-clamp-2 text-xs leading-5 text-muted-foreground'>
                       {post.metadata.summary}
@@ -333,7 +425,7 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
       )}
 
       {/* Pagination */}
-      {totalPages > 1 && (
+      {!waitingForFullIndex && totalPages > 1 && (
         <div>
           <div className='mt-8 flex items-center justify-center gap-2 border-t border-border pt-5'>
             <button
@@ -372,7 +464,7 @@ export default function BlogClient({ posts, topicPostSlugs }: { posts: BlogListP
             </button>
           </div>
           <p className='tnum mt-3 text-center font-mono text-[11.5px] tracking-[0.06em] text-subtle'>
-            {t(`${startIndex + 1}–${Math.min(startIndex + POSTS_PER_PAGE, filteredPosts.length)} of ${filteredPosts.length} posts`, `第 ${startIndex + 1}–${Math.min(startIndex + POSTS_PER_PAGE, filteredPosts.length)} 篇，共 ${filteredPosts.length} 篇`, `${filteredPosts.length} 件中 ${startIndex + 1}–${Math.min(startIndex + POSTS_PER_PAGE, filteredPosts.length)} 件`)}
+            {t(`${startIndex + 1}–${Math.min(startIndex + POSTS_PER_PAGE, totalCount)} of ${totalCount} posts`, `第 ${startIndex + 1}–${Math.min(startIndex + POSTS_PER_PAGE, totalCount)} 篇，共 ${totalCount} 篇`, `${totalCount} 件中 ${startIndex + 1}–${Math.min(startIndex + POSTS_PER_PAGE, totalCount)} 件`)}
           </p>
         </div>
       )}

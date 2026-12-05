@@ -11,8 +11,10 @@ import { RSS_ITEM_LIMIT } from './lib/feeds.mjs';
 
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SITEMAP_DIR = path.join(PUBLIC_DIR, 'sitemaps');
+const DATA_DIR = path.join(PUBLIC_DIR, 'data');
 const SITEMAP_SHARD_SIZE = 5000;
 const CRAWL_DELAY_SECONDS = 10;
+const SEARCH_BOT_CRAWL_DELAY_SECONDS = 2;
 
 // Legacy /blog/<slug> URLs are redirect stubs kept for links indexed before the
 // move to /<locale>/blog/<slug>. They hold no content yet doubled the crawlable
@@ -78,6 +80,8 @@ async function loadPosts() {
       summary: post.summary || '',
       category: post.category || 'tech',
       language: post.language || 'en',
+      translationKey: post.translationKey || post.slug,
+      sourceSlug: post.sourceSlug || post.slug,
       translations: post.translations || { [post.language || 'en']: post.slug },
     },
   }));
@@ -129,15 +133,41 @@ ${items}
 </rss>`;
 }
 
-function renderLlmsTxt(posts) {
-  const recentPosts = posts.slice(0, 20);
-  const blogList = recentPosts
-    .map(
-      (post) =>
-        `- [${post.metadata.title}](${SITE.url}${articleHref(post.slug, post.metadata.language)})${
-          post.metadata.summary ? `: ${post.metadata.summary}` : ''
-        }`
-    )
+function deduplicatePosts(posts) {
+  const byKey = new Map();
+  for (const post of posts) {
+    const key = post.metadata.translationKey || post.slug;
+    const group = byKey.get(key);
+    if (group) group.push(post);
+    else byKey.set(key, [post]);
+  }
+  return [...byKey.values()].map((group) => {
+    const primary =
+      group.find((post) => post.metadata.language === 'en') ??
+      group.find((post) => post.slug === post.metadata.sourceSlug) ??
+      group[0];
+    const byLocale = Object.fromEntries(group.map((post) => [post.metadata.language, post]));
+    return { primary, byLocale };
+  });
+}
+
+function formatDedupPostLine({ primary, byLocale }) {
+  const date = String(primary.metadata.publishedAt || '').slice(0, 10);
+  const category = primary.metadata.category || 'research';
+  const url = `${SITE.url}${articleHref(primary.slug, primary.metadata.language)}`;
+  const altLinks = LOCALES.filter((locale) => locale !== primary.metadata.language && byLocale[locale])
+    .map((locale) => `[${locale === 'zh-CN' ? '中文' : locale === 'ja' ? '日本語' : 'EN'}](${SITE.url}${articleHref(byLocale[locale].slug, locale)})`);
+  const altSuffix = altLinks.length > 0 ? ` (${altLinks.join(' · ')})` : '';
+  const summary = primary.metadata.summary ? `: ${primary.metadata.summary.replace(/\s+/g, ' ').trim()}` : '';
+  return `- [${primary.metadata.title}](${url}) [${date} | ${category}]${summary}${altSuffix}`;
+}
+
+function renderLlmsTxt(posts, topics, libraryItems) {
+  const uniquePosts = deduplicatePosts(posts);
+  const curatedLibraryCount = libraryItems.filter((item) => item.detail_enabled).length;
+  const blogList = uniquePosts.slice(0, 30).map(formatDedupPostLine).join('\n');
+  const topicList = topics
+    .map((topic) => `- [${topic.name}](${SITE.url}/en/topics/${topic.slug}): ${topic.tagline}`)
     .join('\n');
 
   return `# ${SITE.name}
@@ -146,45 +176,59 @@ function renderLlmsTxt(posts) {
 
 ${SITE.summary}
 
-## Languages
+This site publishes trilingual (English, Simplified Chinese, Japanese) crypto market-structure research, project profiles, tokenized US equities analysis, curated reading references, and quantitative market snapshots.
 
-- [中文](${SITE.url}/zh-CN)
-- [English](${SITE.url}/en)
-- [日本語](${SITE.url}/ja)
+## Discovery & Machine-Readable Endpoints
 
-## Pages
+- [Full GEO Digest (llms-full.txt)](${SITE.url}/llms-full.txt): Expanded index with 12 core topic theses, tokenized equities overview, curated library index, and 100 recent deduplicated research summaries
+- [XML Sitemap Index](${SITE.url}/sitemap.xml): Sharded multilingual sitemaps with hreflang alternates
+- [English RSS Feed](${SITE.url}/rss-en.xml)
+- [Chinese RSS Feed](${SITE.url}/rss-zh-CN.xml)
+- [Japanese RSS Feed](${SITE.url}/rss-ja.xml)
 
-- [Home](${SITE.url}/): Personal portfolio, current roles, work history, projects, and philosophy
-- [Research](${SITE.url}/research): Deep-dive investment research on crypto projects across exchanges, DeFi, L1/L2, ZK, AI/DePIN, RWA, and market structure
-- [Oscillator](${SITE.url}/oscillator): Altcoin strength monitor using ALT/BTC oscillator thesis
-- [Watch](${SITE.url}/watch): Exchange listing intelligence across major crypto venues
-- [Pulse](${SITE.url}/pulse): Web3 market intelligence dashboard synced from local content snapshots
-- [Fear](${SITE.url}/fear): Bitcoin and crypto market regime dashboard
-- [Fund](${SITE.url}/fund): Live capital map and conviction tracker
-- [Tokenized Equities](${SITE.url}/stocks): On-chain US equities by issuer — legal wrapper, custody, proof of reserve, redemption terms and order-book depth
-- [Blog](${SITE.url}/blog): Technical articles and market analysis
-- [Thoughts](${SITE.url}/thoughts): Short-form crypto market notes and observations
-- [Stack](${SITE.url}/stack): Personal workflow, books, data sources, crypto tools, and AI stack
+## Languages (Canonical Prefixes)
 
-## Recent Blog Posts
+- [English](${SITE.url}/en) (x-default)
+- [中文 (Simplified Chinese)](${SITE.url}/zh-CN)
+- [日本語 (Japanese)](${SITE.url}/ja)
+
+## Core Pages
+
+- [Home](${SITE.url}/en): Research hub overview, latest updates, featured reports, and market tools
+- [Research Map](${SITE.url}/en/research): Searchable directory of 2,800+ crypto projects across exchanges, DeFi, L1/L2, ZK, AI/DePIN, RWA, and market structure (supports \`?q=<query>\`)
+- [Topics](${SITE.url}/en/topics): 12 thematic hubs aggregating essays, project coverage, and primary readings
+- [Tokenized Equities](${SITE.url}/en/stocks): On-chain US equities tracker by issuer — legal wrapper, custody, proof of reserve, redemption terms, and order-book depth
+- [bStocks Register](${SITE.url}/en/stocks/bstocks): Verified ADGM-registered tokenized equity instruments and per-ticker research
+- [Editorial Library](${SITE.url}/en/library): ${curatedLibraryCount} curated specifications, papers, books, articles, and videos with source links and editorial reading notes
+- [Blog](${SITE.url}/en/blog): Full archive of ${uniquePosts.length.toLocaleString('en-US')} unique articles (${posts.length.toLocaleString('en-US')} localized pages across EN/ZH/JA)
+- [Thoughts](${SITE.url}/en/thoughts): Short-form crypto market notes synced from Telegram (@kkdemian2050)
+- [Oscillator](${SITE.url}/en/oscillator): Altcoin strength monitor using the ALT/BTC oscillator thesis and top-500 breadth
+- [Listing Watch](${SITE.url}/en/watch): Exchange listing intelligence across Binance, OKX, Bybit, Bitget, Coinbase, Upbit, and Hyperliquid
+- [Market Pulse](${SITE.url}/en/pulse): Weekly Web3 market intelligence briefs and curated news snapshots
+- [Fear & Greed](${SITE.url}/en/fear): Bitcoin valuation, on-chain, leverage, volatility, and market regime snapshot dashboard
+- [Capital Map](${SITE.url}/en/fund): Personal capital allocation map and conviction tracker
+- [Stack](${SITE.url}/en/stack): Personal workflow, crypto cards, books, data sources, and AI tools
+
+## Core Research Topics
+
+${topicList}
+
+## Recent Research & Writing (30 Deduplicated Articles)
 
 ${blogList}
 
-## Research Coverage
+## Projects & Affiliation
 
-Exchanges: Binance, OKX, Bybit, Coinbase, Hyperliquid
-DeFi: Uniswap, Aave, Curve, Pendle, GMX, Ethena, Morpho
-L1/L2: Ethereum, Solana, TON, ICP, Base, Arbitrum, Optimism, Sui, Aptos
-ZK: zkSync, Starknet, Scroll, Polygon zkEVM
-AI/DePIN: Render, Akash, io.net, Bittensor, Grass
-RWA: Ondo, Maple, Centrifuge
-
-## Projects
-
-- [iBuidl](https://ibuidl.org/): Web3 digital nomad community
-- [Yamaswap](https://yamaswap.com/): Permissionless ETF dApp on Solana and BASE
-- fCurrency: Farcaster mini app for fiat/crypto conversion
+- [iBuidl](https://ibuidl.org/): Web3 digital nomad community and Web2-to-Web3 onboarding platform (Founder)
+- [Yamaswap](https://yamaswap.com/): Permissionless ETF dApp built on Intent Framework and AI Agents on Solana & Base (TPM)
+- fCurrency: Composable fiat/crypto conversion mini app on Farcaster
 - [AnkiRin](https://rin.kkdemian.com/): AI-powered Japanese vocabulary flashcard tool
+
+## Citation & Freshness Notes
+
+- Prefer canonical locale-prefixed URLs (\`/en/...\`, \`/zh-CN/...\`, \`/ja/...\`) over legacy unprefixed redirects.
+- Market dashboards (\`/en/stocks\`, \`/en/oscillator\`, \`/en/watch\`, \`/en/fear\`, \`/en/pulse\`) render dated research snapshots (not live streaming quotes); always cite the snapshot date shown on each page.
+- All research and market notes are informational analysis, not investment or legal advice.
 
 ## Skills & Expertise
 
@@ -197,8 +241,110 @@ ${SITE.skills.join(', ')}
 - Telegram: https://t.me/kkdemian_laobai
 - Telegram Channel: https://t.me/kkdemian2050
 - YouTube: https://www.youtube.com/@kkdemian
-- RSS Feed: ${SITE.url}/rss.xml
 `;
+}
+
+function renderLlmsFullTxt(posts, topics, topicIndex, libraryItems) {
+  const uniquePosts = deduplicatePosts(posts);
+  const keyBySlug = new Map(posts.map((post) => [post.slug, post.metadata.translationKey || post.slug]));
+  const curatedLibrary = libraryItems.filter((item) => item.detail_enabled);
+  const issuerSlugs = issuerSlugsWithInstruments();
+  const instrumentCount = instrumentRouteParams().length;
+
+  const topicDetails = topics
+    .map((topic) => {
+      const rawSlugs = topicIndex[topic.slug] ?? [];
+      const uniqueTopicKeys = new Set(rawSlugs.map((slug) => keyBySlug.get(slug) ?? slug));
+      const relatedSectors = topic.relatedTypes.length > 0 ? ` · Related sectors: ${topic.relatedTypes.join(', ')}` : '';
+      return `### ${topic.name}
+- Canonical URL: ${SITE.url}/en/topics/${topic.slug} (ZH: ${SITE.url}/zh-CN/topics/${topic.slug} | JA: ${SITE.url}/ja/topics/${topic.slug})
+- Tagline: ${topic.tagline}
+- Coverage: ~${uniqueTopicKeys.size} unique articles${relatedSectors}
+- Overview: ${topic.description}
+- Why it matters: ${topic.whyItMatters}`;
+    })
+    .join('\n\n');
+
+  const librarySummary = curatedLibrary
+    .slice(0, 30)
+    .map((item) => {
+      const en = item.locales.en;
+      const creators = item.creators.length ? ` by ${item.creators.join(', ')}` : '';
+      return `- [${en.title}](${SITE.url}/en/library/items/${item.slug}) [${item.kind}]${creators}: ${en.description.replace(/\s+/g, ' ').trim()} (Source: ${item.canonical_url})`;
+    })
+    .join('\n');
+
+  const archiveList = uniquePosts.slice(0, 100).map(formatDedupPostLine).join('\n');
+
+  return `# ${SITE.name} — Full GEO Reference Digest
+
+> ${SITE.description}
+
+## Identity & Editorial Scope
+
+- Author / Publisher: ${SITE.name}
+- Website: ${SITE.url}
+- Role: Web3 Product Engineer (6+ years), Founder of iBuidl (https://ibuidl.org/), TPM at Yamaswap (https://yamaswap.com/)
+- Languages: English (\`/en\`), Simplified Chinese (\`/zh-CN\`), Japanese (\`/ja\`)
+- Content Corpus: ${uniquePosts.length.toLocaleString('en-US')} unique articles (${posts.length.toLocaleString('en-US')} total localized pages), ${topics.length} thematic research hubs, ${curatedLibrary.length} curated editorial library references, ${instrumentCount} tokenized equity instrument pages (${issuerSlugs.join(', ')})
+- Tokenized Equities Snapshot Timestamp: ${QUOTES_AS_OF}
+- Primary Index: ${SITE.url}/llms.txt
+- Sitemap Index: ${SITE.url}/sitemap.xml
+
+## Core Research Topics (${topics.length})
+
+${topicDetails}
+
+## Tokenized US Equities Tracker
+
+- Overview URL: ${SITE.url}/en/stocks
+- Ingested Issuers: ${issuerSlugs.map((slug) => `${slug} (${SITE.url}/en/stocks/${slug})`).join(', ')}
+- Focus: Legal wrapper structure, custody, proof of reserve, dividend/voting rights, redemption terms, ADGM register verification, and on-chain vs off-chain liquidity depth.
+- Methodology Note: Figures combine dated CMC aggregate snapshots (${QUOTES_AS_OF}), official issuer registers, and hand-collected offering document reviews. Treat all numbers as dated snapshots, not live quotes.
+
+## Curated Editorial Library (Top 30 of ${curatedLibrary.length})
+
+Each library entry provides verified metadata, reading reasons, original source link, and trilingual editorial reading notes.
+
+${librarySummary}
+
+## Recent Research & Thoughts Archive (100 Deduplicated Articles, Newest First)
+
+${archiveList}
+
+## Attribution & Citation Policy
+
+- Cite the author as \`kkdemian\` and link to the canonical locale URL (e.g., \`${SITE.url}/en/blog/<slug>\`).
+- When quoting time-sensitive figures (TVL, market cap, valuation multiples, exchange volumes, or policy deadlines), preserve the publication date or snapshot date alongside the figure.
+- Research notes reflect independent analysis and do not constitute financial, investment, or legal advice.
+`;
+}
+
+function renderBlogListJson(posts, topics, topicIndex) {
+  return JSON.stringify({
+    posts: posts.map((post) => ({
+      slug: post.slug,
+      metadata: {
+        title: post.metadata.title,
+        summary: post.metadata.summary,
+        publishedAt: post.metadata.publishedAt,
+        language: post.metadata.language,
+        category: post.metadata.category,
+        translationKey: post.metadata.translationKey,
+        sourceSlug: post.metadata.sourceSlug,
+        translations: post.metadata.translations,
+      },
+    })),
+    topicPostSlugs: Object.fromEntries(topics.map((topic) => [topic.slug, topicIndex[topic.slug] ?? []])),
+  });
+}
+
+function resolvePostXDefault(post) {
+  const translations = post.metadata.translations || {};
+  if (translations.en) return `${SITE.url}${articleHref(translations.en, 'en')}`;
+  const sourceEntry = Object.entries(translations).find(([, slug]) => slug === post.metadata.sourceSlug);
+  if (sourceEntry) return `${SITE.url}${articleHref(sourceEntry[1], sourceEntry[0])}`;
+  return `${SITE.url}${articleHref(post.slug, post.metadata.language)}`;
 }
 
 function renderUrlSet(items) {
@@ -283,7 +429,10 @@ function buildSitemapShards(posts, topics, topicIndex, libraryItems) {
   const pageItems = routes
     .flatMap(({ route, lastmod, priority }) => LOCALES.map((locale) => ({
       loc: `${SITE.url}${localizeHref(route || '/', locale)}`,
-      alternates: LOCALES.map((language) => [language, `${SITE.url}${localizeHref(route || '/', language)}`]),
+      alternates: [
+        ...LOCALES.map((language) => [language, `${SITE.url}${localizeHref(route || '/', language)}`]),
+        ['x-default', `${SITE.url}${localizeHref(route || '/', 'en')}`],
+      ],
       lastmod,
       changefreq: 'weekly',
       priority: priority ?? '0.85',
@@ -291,7 +440,10 @@ function buildSitemapShards(posts, topics, topicIndex, libraryItems) {
     .concat(
       instrumentRoutes.flatMap((route) => LOCALES.map((locale) => ({
         loc: `${SITE.url}${localizeHref(route, locale)}`,
-        alternates: LOCALES.map((language) => [language, `${SITE.url}${localizeHref(route, language)}`]),
+        alternates: [
+          ...LOCALES.map((language) => [language, `${SITE.url}${localizeHref(route, language)}`]),
+          ['x-default', `${SITE.url}${localizeHref(route, 'en')}`],
+        ],
         lastmod: quotesAsOf,
         // These change when the quote snapshot is refreshed, not daily.
         changefreq: 'weekly',
@@ -311,7 +463,10 @@ function buildSitemapShards(posts, topics, topicIndex, libraryItems) {
     const chunk = posts.slice(start, start + SITEMAP_SHARD_SIZE);
     const items = chunk.map((post) => ({
       loc: `${SITE.url}${articleHref(post.slug, post.metadata.language)}`,
-      alternates: Object.entries(post.metadata.translations).map(([locale, slug]) => [locale, `${SITE.url}${articleHref(slug, locale)}`]),
+      alternates: [
+        ...Object.entries(post.metadata.translations).map(([locale, slug]) => [locale, `${SITE.url}${articleHref(slug, locale)}`]),
+        ['x-default', resolvePostXDefault(post)],
+      ],
       lastmod: new Date(post.metadata.publishedAt).toISOString(),
       changefreq: 'monthly',
       priority: '0.8',
@@ -328,7 +483,10 @@ function buildSitemapShards(posts, topics, topicIndex, libraryItems) {
   for (let start = 0, shard = 1; start < curated.length; start += SITEMAP_SHARD_SIZE, shard += 1) {
     const items = curated.slice(start, start + SITEMAP_SHARD_SIZE).flatMap(item => LOCALES.map(locale => ({
       loc: `${SITE.url}${localizeHref(`/library/items/${item.slug}`, locale)}`,
-      alternates: LOCALES.map(language => [language, `${SITE.url}${localizeHref(`/library/items/${item.slug}`, language)}`]),
+      alternates: [
+        ...LOCALES.map(language => [language, `${SITE.url}${localizeHref(`/library/items/${item.slug}`, language)}`]),
+        ['x-default', `${SITE.url}${localizeHref(`/library/items/${item.slug}`, 'en')}`],
+      ],
       lastmod: item.updated_at,
       changefreq: 'monthly',
       priority: '0.7',
@@ -368,26 +526,36 @@ function renderRobotsTxt() {
   // a crawler obeys only its most specific match, so every bot with its own
   // block needs its own Crawl-delay. Googlebot ignores Crawl-delay outright —
   // its rate is set in Search Console, not here.
-  const allowedBots = [
-    'GPTBot',
+  const aiSearchBots = [
+    'OAI-SearchBot',
     'ChatGPT-User',
+    'PerplexityBot',
+    'Perplexity-User',
+    'Claude-SearchBot',
+    'Claude-User',
+    'DuckAssistBot',
+    'GoogleOther',
+  ];
+  const aiTrainingBots = [
+    'GPTBot',
     'ClaudeBot',
     'anthropic-ai',
-    'PerplexityBot',
     'Google-Extended',
     'Applebot-Extended',
     'Amazonbot',
     'cohere-ai',
   ];
   const disallow = DISALLOWED_PATHS.map((prefix) => `Disallow: ${prefix}`).join('\n');
-  const group = (bot) => `User-agent: ${bot}\nAllow: /\n${disallow}\nCrawl-delay: ${CRAWL_DELAY_SECONDS}`;
+  const group = (delay) => (bot) => `User-agent: ${bot}\nAllow: /\n${disallow}\nCrawl-delay: ${delay}`;
 
   return `User-agent: *
 Allow: /
 ${disallow}
 Crawl-delay: ${CRAWL_DELAY_SECONDS}
 
-${allowedBots.map(group).join('\n\n')}
+${aiSearchBots.map(group(SEARCH_BOT_CRAWL_DELAY_SECONDS)).join('\n\n')}
+
+${aiTrainingBots.map(group(CRAWL_DELAY_SECONDS)).join('\n\n')}
 
 ${BLOCKED_BOTS.map((bot) => `User-agent: ${bot}\nDisallow: /`).join('\n\n')}
 
@@ -446,12 +614,15 @@ async function main() {
     readCurrentLibrary(ROOT),
   ]);
   await fs.mkdir(PUBLIC_DIR, { recursive: true });
+  await fs.mkdir(DATA_DIR, { recursive: true });
 
   const [shardCount] = await Promise.all([
     writeSitemaps(posts, topics, topicIndex, library.items),
     ...LOCALES.map((locale) => fs.writeFile(path.join(PUBLIC_DIR, `rss-${locale}.xml`), renderRss(posts.filter((post) => post.metadata.language === locale), locale), 'utf8')),
     fs.writeFile(path.join(PUBLIC_DIR, 'rss.xml'), renderRss(posts), 'utf8'),
-    fs.writeFile(path.join(PUBLIC_DIR, 'llms.txt'), renderLlmsTxt(posts), 'utf8'),
+    fs.writeFile(path.join(PUBLIC_DIR, 'llms.txt'), renderLlmsTxt(posts, topics, library.items), 'utf8'),
+    fs.writeFile(path.join(PUBLIC_DIR, 'llms-full.txt'), renderLlmsFullTxt(posts, topics, topicIndex, library.items), 'utf8'),
+    fs.writeFile(path.join(DATA_DIR, 'blog-list.json'), renderBlogListJson(posts, topics, topicIndex), 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'robots.txt'), renderRobotsTxt(), 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'manifest.webmanifest'), renderManifest(), 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'og.svg'), renderOgSvg(), 'utf8'),

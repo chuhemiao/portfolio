@@ -5,19 +5,27 @@ import { getTranslator, LOCALES, localizeHref, OG_LOCALES, type Locale } from '@
 const PAGE_COPY: Record<string, { title: [string, string, string]; description: [string, string, string] }> = {
   '/': {
     title: ['Crypto Research Hub', '加密研究中心', '暗号資産リサーチハブ'],
-    description: ['Crypto research, market structure, and thesis discovery across DeFi, exchanges, stablecoins, and AI.', '研究加密资产、DeFi、交易所、稳定币与 AI，跟踪市场结构和投资逻辑。', '暗号資産、DeFi、取引所、ステーブルコイン、AI のリサーチと市場構造・投資仮説の分析。'],
+    description: [
+      'Crypto research, market structure, and thesis discovery across DeFi, exchanges, stablecoins, tokenized equities, and AI.',
+      '覆盖 DeFi、交易所、稳定币、链上美股、公链与 AI 的加密资产深度研究、市场结构分析与投资逻辑数据库。',
+      'DeFi、取引所、ステーブルコイン、トークン化米国株、L1/L2、AI を横断する暗号資産リサーチと市場構造分析ハブ。',
+    ],
   },
   '/blog': {
     title: ['Blog', '博客', 'ブログ'],
-    description: ['Research, insights, and observations on crypto, DeFi, AI, and market structure.', '关于加密资产、DeFi、AI 与市场结构的研究、观点和观察。', '暗号資産、DeFi、AI、市場構造に関するリサーチ、考察、観察。'],
+    description: [
+      'Deep-dive research, essays, and market observations on crypto, DeFi, tokenized equities, AI, and macro market structure.',
+      '关于加密资产、DeFi、链上美股、AI 与宏观市场结构的深度研究、长文分析与市场观察。',
+      '暗号資産、DeFi、トークン化米国株、AI、マクロ市場構造に関するリサーチ記事・考察・市場観察のアーカイブ。',
+    ],
   },
   '/research': {
     title: ['Research Map', '研究地图', 'リサーチマップ'],
-    description: ['Explore crypto project research by sector, type, and investment thesis.', '按赛道、类型和投资逻辑浏览加密项目研究。', '分野、種類、投資仮説から暗号資産プロジェクトのリサーチを探す。'],
+    description: ['Explore crypto project research by sector, type, and investment thesis.', '按赛道、类型和投资逻辑浏览 2,800+ 加密项目研究报告。', '分野、種類、投資仮説から 2,800 以上の暗号資産プロジェクトリサーチを検索。'],
   },
   '/topics': {
     title: ['Topics', '研究主题', 'トピック'],
-    description: ['Explore research themes across DeFi, blockchains, AI, and market structure.', '探索 DeFi、公链、AI 与市场结构等研究主题。', 'DeFi、ブロックチェーン、AI、市場構造のリサーチテーマを探す。'],
+    description: ['Explore research themes across DeFi, blockchains, AI, and market structure.', '按叙事与赛道探索稳定币、永续合约、交易所、公链、AI 与市场结构等核心研究主题。', 'ステーブルコイン、無期限 DEX、取引所、L1/L2、AI、市場構造など 12 の主要リサーチテーマを閲覧。'],
   },
   '/library': {
     title: ['Library', '资料库', 'ライブラリ'],
@@ -33,31 +41,49 @@ const PAGE_COPY: Record<string, { title: [string, string, string]; description: 
   },
   '/watch': {
     title: ['Listing Watch', '上币监测', '上場ウォッチ'],
-    description: ['Track exchange listings and crypto market opportunities.', '跟踪交易所上币动态与加密市场机会。', '取引所の上場情報と暗号資産市場の機会を追跡。'],
+    description: ['Track exchange listings and crypto market opportunities across Binance, OKX, Bybit, Bitget, Coinbase, Upbit, and Hyperliquid.', '跟踪 Binance、OKX、Bybit、Bitget、Coinbase、Upbit 与 Hyperliquid 的交易所上币动态与市场信号。', 'Binance、OKX、Bybit、Bitget、Coinbase、Upbit、Hyperliquid の上場動向と市場シグナルを追跡。'],
   },
   '/pulse': {
     title: ['Market Pulse', '市场脉搏', 'マーケットパルス'],
-    description: ['Web3 market intelligence, trends, signals, and research snapshots.', 'Web3 市场情报、趋势、信号与研究快照。', 'Web3 の市場情報、トレンド、シグナル、リサーチのスナップショット。'],
+    description: ['Web3 market intelligence, trends, signals, and weekly research snapshots.', 'Web3 市场情报、叙事热度、趋势信号与每周研究快照。', 'Web3 の市場情報、トレンド、シグナル、週次リサーチのスナップショット。'],
   },
   '/fear': {
     title: ['Fear & Greed', '恐惧与贪婪', '恐怖と強欲'],
-    description: ['Monitor Bitcoin and crypto market sentiment and market regimes.', '监测比特币与加密市场情绪及市场状态。', 'ビットコインと暗号資産の市場心理・相場局面を監視。'],
+    description: ['Monitor Bitcoin and crypto market sentiment, valuation metrics, and market regimes.', '监测比特币与加密市场情绪、估值指标、链上活动及市场周期状态。', 'ビットコインと暗号資産の市場心理、バリュエーション、オンチェーン指標、相場局面を監視。'],
   },
   '/oscillator': {
     title: ['Altcoin Oscillator', '山寨币振荡指标', 'アルトコイン・オシレーター'],
-    description: ['Monitor altcoin strength, market breadth, and ALT/BTC cycle signals.', '监测山寨币强弱、市场广度与 ALT/BTC 周期信号。', 'アルトコインの強さ、市場の広がり、ALT/BTC のサイクルシグナルを監視。'],
+    description: ['Monitor altcoin strength, market breadth, and ALT/BTC cycle signals.', '基于 ALT/BTC 震荡指标监测山寨币强弱、Top 500 市场广度与周期信号。', 'ALT/BTC 指標に基づくアルトコインの強さ、市場の広がり、サイクルシグナルを監視。'],
   },
   '/fund': {
     title: ['Capital Map', '资金地图', '資金マップ'],
-    description: ['Explore capital allocation and conviction across portfolio assets.', '查看资产配置、资金流向与投资判断。', 'ポートフォリオの資産配分、資金動向、投資判断を確認。'],
+    description: ['Explore capital allocation and conviction across crypto assets, DeFi, infrastructure, and equities.', '查看跨加密资产、公链、稳定币卡、DeFi 基础设施与美股的资本配置与投资判断。', '暗号資産、L1、ステーブルコインカード、DeFi インフラ、米国株の資本配分と判断を確認。'],
   },
   '/stack': {
     title: ['Stack', '工具栈', 'ツールスタック'],
-    description: ['Tools, books, data sources, and workflows for building and research.', '用于开发和研究的工具、书籍、数据源与工作流。', '開発とリサーチに使うツール、書籍、データソース、ワークフロー。'],
+    description: ['Tools, books, data sources, crypto cards, and AI workflows for building and research.', '用于 Web3 开发与加密研究的工具、推荐书籍、数据源、加密卡与 AI 工作流。', 'Web3 開発とリサーチに使うツール、書籍、データソース、暗号資産カード、AI ワークフロー。'],
   },
 };
 
 type PageCopy = { title: [string, string, string]; description: [string, string, string] };
+
+const DEFAULT_OG_IMAGE = `${DATA.url}/og.png`;
+
+function withBrandTitle(title: string) {
+  return title.includes(DATA.name) ? title : `${title} | ${DATA.name}`;
+}
+
+export function localizedLayoutMetadata(locale: Locale, base: Metadata = {}): Metadata {
+  const page = build('/', locale, PAGE_COPY['/'], base);
+  const homeTitle = getTranslator(locale)(...PAGE_COPY['/'].title);
+  return {
+    ...page,
+    title: {
+      default: withBrandTitle(homeTitle),
+      template: `%s | ${DATA.name}`,
+    },
+  };
+}
 
 export function localizedPageMetadata(route: string, locale: Locale, base: Metadata = {}): Metadata {
   return build(route, locale, PAGE_COPY[route] ?? PAGE_COPY['/topics'], base);
@@ -75,18 +101,37 @@ export function localizedDynamicMetadata(route: string, locale: Locale, copy: Pa
 function build(route: string, locale: Locale, copy: PageCopy, base: Metadata): Metadata {
   const t = getTranslator(locale);
   const title = t(...copy.title);
+  const socialTitle = route === '/' ? `${DATA.name} — ${title}` : withBrandTitle(title);
   const description = t(...copy.description);
   const url = `${DATA.url}${localizeHref(route, locale)}`;
   return {
     ...base,
-    title,
+    title: route === '/' ? { absolute: socialTitle } : title,
     description,
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(LOCALES.map((language) => [language, `${DATA.url}${localizeHref(route, language)}`])),
+      languages: {
+        ...Object.fromEntries(LOCALES.map((language) => [language, `${DATA.url}${localizeHref(route, language)}`])),
+        'x-default': `${DATA.url}${localizeHref(route, 'en')}`,
+      },
       types: { 'application/rss+xml': `${DATA.url}/rss-${locale}.xml` },
     },
-    openGraph: { type: 'website', title, description, url, siteName: DATA.name, locale: OG_LOCALES[locale], alternateLocale: LOCALES.filter((language) => language !== locale).map((language) => OG_LOCALES[language]), images: [{ url: `${DATA.url}/og.svg`, width: 1200, height: 630, alt: title }] },
-    twitter: { card: 'summary_large_image', title, description, creator: '@0xkkdemian', images: [`${DATA.url}/og.svg`] },
+    openGraph: {
+      type: 'website',
+      title: socialTitle,
+      description,
+      url,
+      siteName: DATA.name,
+      locale: OG_LOCALES[locale],
+      alternateLocale: LOCALES.filter((language) => language !== locale).map((language) => OG_LOCALES[language]),
+      images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, type: 'image/png', alt: socialTitle }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: socialTitle,
+      description,
+      creator: '@0xkkdemian',
+      images: [DEFAULT_OG_IMAGE],
+    },
   };
 }

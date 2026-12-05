@@ -1,5 +1,5 @@
 import { localizedPageMetadata } from '@/lib/localized-metadata';
-import { getTranslator, type Locale } from '@/lib/i18n';
+import { getTranslator, localizeHref, type Locale } from '@/lib/i18n';
 import BlurFade from '@/components/magicui/blur-fade';
 import ThoughtsList from '@/components/thoughts-list';
 import { DATA } from '@/data/resume';
@@ -8,39 +8,7 @@ import type { Metadata } from 'next';
 import path from 'path';
 import { localizeThought, type Thought, type ThoughtTranslations } from '@/lib/thought-localization';
 
-export const metadata: Metadata = localizedPageMetadata('/thoughts', 'en', {
-  title: 'Thoughts',
-  description:
-    'Short-form crypto market notes, observations, and fragments from kkdemian — synced from Telegram channel @kkdemian2050.',
-  alternates: {
-    canonical: `${DATA.url}/thoughts`
-  },
-  openGraph: {
-    title: `Thoughts | ${DATA.name}`,
-    description:
-      'Short-form crypto market notes and observations from kkdemian.',
-    url: `${DATA.url}/thoughts`,
-    siteName: DATA.name,
-    locale: 'en_US',
-    type: 'website',
-    images: [
-      {
-        url: `${DATA.url}/og.svg`,
-        width: 1200,
-        height: 630,
-        alt: `${DATA.name} thoughts`
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Thoughts | ${DATA.name}`,
-    description:
-      'Short-form crypto market notes and observations from kkdemian.',
-    creator: '@0xkkdemian',
-    images: [`${DATA.url}/og.svg`]
-  }
-});
+export const metadata: Metadata = localizedPageMetadata('/thoughts', 'en');
 
 async function getThoughts() {
   try {
@@ -63,9 +31,32 @@ export async function renderPage(locale: Locale) {
   } catch { /* New source messages remain readable before translation. */ }
   const thoughts = originals.map((thought: Thought) => localizeThought(thought, locale, translations));
 
+  const pageUrl = `${DATA.url}${localizeHref('/thoughts', locale)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${localizeHref('/', locale)}` },
+          { '@type': 'ListItem', position: 2, name: t('Thoughts', '随想', '考察'), item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        name: `${DATA.name} ${t('Thoughts', '随想', '考察')}`,
+        description: t('Market notes and observations from kkdemian’s Telegram channel.', '来自 kkdemian Telegram 频道的市场随记与观察。', 'kkdemian の Telegram チャンネルからの市場メモと観察。'),
+        url: pageUrl,
+        inLanguage: locale,
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+      },
+    ],
+  };
+
   return (
     <div className='relative left-1/2 min-h-[100dvh] w-screen -translate-x-1/2 overflow-x-clip'>
       <main className='relative mx-auto flex min-h-[100dvh] w-full max-w-4xl flex-col gap-8 px-4 pb-dock-safe pt-6 sm:px-6 sm:pb-dock-safe-lg sm:pt-10 lg:px-8'>
+        <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <section id='thoughts'>
           <div className='mx-auto w-full max-w-2xl space-y-8'>
             <BlurFade delay={0.04}>

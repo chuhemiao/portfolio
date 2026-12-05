@@ -80,10 +80,11 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${DATA.url}/og.svg`,
+        url: `${DATA.url}/og.png`,
         width: 1200,
         height: 630,
-        alt: `${DATA.name} - Web3 Product Engineer & Crypto Expert`,
+        type: "image/png",
+        alt: `${DATA.name} — Crypto Research Hub`,
       },
     ],
   },
@@ -103,7 +104,7 @@ export const metadata: Metadata = {
     title: `${DATA.name} | Web3 Product Engineer`,
     description: DATA.description,
     creator: "@0xkkdemian",
-    images: [`${DATA.url}/og.svg`],
+    images: [`${DATA.url}/og.png`],
   },
   alternates: {
     canonical: DATA.url,

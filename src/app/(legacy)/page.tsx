@@ -11,29 +11,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import NewsletterForm from '@/components/newsletter-form';
 
-export const metadata: Metadata = localizedPageMetadata('/', 'en', {
-  title: 'Home',
-  description:
-    'Professional Crypto Research, Market Structure, and Thesis Discovery. Track emerging protocols, understand DeFi, exchanges, stablecoins, AI×Crypto, and capital allocation.',
-  alternates: { canonical: DATA.url },
-  openGraph: {
-    title: 'kkdemian — Crypto Research Hub',
-    description:
-      'Professional Crypto Research, Market Structure, and Thesis Discovery.',
-    url: DATA.url,
-    siteName: 'kkdemian',
-    locale: 'en_US',
-    type: 'website',
-    images: [{ url: `${DATA.url}/og.svg`, width: 1200, height: 630, alt: 'kkdemian Crypto Research Hub' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'kkdemian — Crypto Research Hub',
-    description: 'Professional Crypto Research, Market Structure, and Thesis Discovery.',
-    creator: '@0xkkdemian',
-    images: [`${DATA.url}/og.svg`],
-  },
-});
+export const metadata: Metadata = localizedPageMetadata('/', 'en');
 
 const FEATURED_RESEARCH = [
   {
@@ -125,16 +103,57 @@ export async function renderPage(locale: Locale) {
 
   const websiteJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'kkdemian',
-    url: `${DATA.url}${href('/')}`,
-    inLanguage: locale,
-    description: t('Professional Crypto Research, Market Structure, and Thesis Discovery.', '专业加密研究、市场结构与投资观点发现。', '暗号資産リサーチ、市場構造、投資テーマの発見。'),
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${DATA.url}${href('/research')}?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${DATA.url}/#person`,
+        name: DATA.name,
+        url: DATA.url,
+        image: `${DATA.url}${DATA.avatarUrl}`,
+        jobTitle: 'Web3 Product Engineer & Crypto Researcher',
+        description: DATA.description,
+        knowsAbout: [
+          'Cryptocurrency Research',
+          'DeFi',
+          'Bitcoin',
+          'Ethereum',
+          'Solana',
+          'Stablecoins',
+          'Tokenized Equities',
+          'Market Structure',
+          'Post-Quantum Cryptography',
+          'AI Agents',
+        ],
+        affiliation: [
+          { '@type': 'Organization', name: 'iBuidl', url: 'https://ibuidl.org/' },
+          { '@type': 'Organization', name: 'Yamaswap', url: 'https://yamaswap.com/' },
+        ],
+        sameAs: [
+          DATA.contact.social.GitHub.url,
+          DATA.contact.social.X.url,
+          DATA.contact.social.TelegramChannel.url,
+          DATA.contact.social.Youtube.url,
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${DATA.url}/#website`,
+        name: DATA.name,
+        url: `${DATA.url}${href('/')}`,
+        inLanguage: locale,
+        description: t(
+          'Crypto research, market structure, and thesis discovery across DeFi, exchanges, stablecoins, tokenized equities, and AI.',
+          '覆盖 DeFi、交易所、稳定币、链上美股、公链与 AI 的加密资产深度研究、市场结构分析与投资逻辑数据库。',
+          'DeFi、取引所、ステーブルコイン、トークン化米国株、L1/L2、AI を横断する暗号資産リサーチと市場構造分析ハブ。'
+        ),
+        publisher: { '@id': `${DATA.url}/#person` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${DATA.url}${href('/research')}?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
   };
 
   return (

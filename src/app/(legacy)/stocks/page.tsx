@@ -26,11 +26,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRightIcon } from 'lucide-react';
 
-export const metadata: Metadata = localizedPageMetadata('/stocks', 'en', {
-  title: 'Tokenized Equities',
-  description:
-    'A tracker for tokenized US equities: legal wrapper, custody, proof of reserve, redemption, trading hours and real order-book depth — per issuer, per instrument.',
-});
+export const metadata: Metadata = localizedPageMetadata('/stocks', 'en');
 
 
 // The case study lives as a research article now; its slug differs per locale.
@@ -71,20 +67,35 @@ export async function renderPage(locale: Locale) {
   // states both rather than letting one stand for everything on it.
   const quotesAsOfLabel = `${QUOTES_AS_OF.slice(0, 10)} ${QUOTES_AS_OF.slice(11, 16)} UTC`;
 
+  const stocksUrl = `${DATA.url}${href('/stocks')}`;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Dataset',
-    name: 'Tokenized US equities tracker',
-    description:
-      'Tokenized US equities: a priced table of every instrument we hold a quote for, plus each issuer legal wrapper, custody, proof of reserve, redemption terms and order-book depth.',
-    url: `${DATA.url}${href('/stocks')}`,
-    creator: { '@type': 'Person', name: DATA.name, url: DATA.url },
-    inLanguage: locale,
-    temporalCoverage: `${CONCENTRATION_AS_OF}/${QUOTES_AS_OF.slice(0, 10)}`,
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${href('/')}` },
+          { '@type': 'ListItem', position: 2, name: t('Tokenized Equities', '链上美股', 'オンチェーン米国株'), item: stocksUrl },
+        ],
+      },
+      {
+        '@type': 'Dataset',
+        name: t('Tokenized US Equities Tracker', '链上美股追踪数据库', 'トークン化米国株トラッカー'),
+        description: t(
+          'Tokenized US equities: a priced table of every instrument we hold a quote for, plus each issuer legal wrapper, custody, proof of reserve, redemption terms and order-book depth.',
+          '按发行方拆解链上美股：标的行情快照、法律包装、托管、储备证明、赎回条款与真实订单簿深度。',
+          '発行体別のトークン化米国株：銘柄スナップショット、法的ラッパー、保管、準備金証明、償還条件、板の厚み。'
+        ),
+        url: stocksUrl,
+        creator: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+        inLanguage: locale,
+        temporalCoverage: `${CONCENTRATION_AS_OF}/${QUOTES_AS_OF.slice(0, 10)}`,
+      },
+    ],
   };
 
   return (
-    <div>
+    <main>
       <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
@@ -311,6 +322,6 @@ export async function renderPage(locale: Locale) {
           </p>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

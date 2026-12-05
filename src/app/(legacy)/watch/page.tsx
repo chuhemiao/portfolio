@@ -1,5 +1,5 @@
 import { localizedPageMetadata } from '@/lib/localized-metadata';
-import type { Locale } from '@/lib/i18n';
+import { getTranslator, localizeHref, type Locale } from '@/lib/i18n';
 import WatchClient from './watch-client';
 import { ListingEvents } from './listing-events';
 import { MarketNews } from '@/components/market-news';
@@ -12,48 +12,40 @@ import type { Metadata } from 'next';
 
 const verifiedEvents = readWatchListingEvents(listingEvents, news.panels.watch);
 
-export const metadata: Metadata = localizedPageMetadata('/watch', 'en', {
-  title: 'Watch',
-  description:
-    'Crypto exchange listing intelligence. Monitor new spot listings, futures, pre-market, Alpha, Launchpool events across Binance, OKX, Bybit, Bitget, Coinbase, Upbit, Hyperliquid.',
-  alternates: {
-    canonical: `${DATA.url}/watch`
-  },
-  openGraph: {
-    title: `Watch | ${DATA.name}`,
-    description:
-      'Crypto exchange listing intelligence — track new listings, signal ratings, and cross-exchange patterns across 7 major venues.',
-    url: `${DATA.url}/watch`,
-    siteName: DATA.name,
-    locale: 'en_US',
-    type: 'website',
-    images: [
-      {
-        url: `${DATA.url}/og.svg`,
-        width: 1200,
-        height: 630,
-        alt: `${DATA.name} watch page`
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Watch | ${DATA.name}`,
-    description:
-      'Crypto exchange listing intelligence — track new listings, signal ratings, and cross-exchange patterns.',
-    creator: '@0xkkdemian',
-    images: [`${DATA.url}/og.svg`]
-  }
-});
+export const metadata: Metadata = localizedPageMetadata('/watch', 'en');
 
 export default async function WatchPage() {
   return renderPage('en');
 }
 
 export async function renderPage(locale: Locale) {
+  const t = getTranslator(locale);
   const data = await getWatchData();
+  const pageUrl = `${DATA.url}${localizeHref('/watch', locale)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('Home', '首页', 'ホーム'), item: `${DATA.url}${localizeHref('/', locale)}` },
+          { '@type': 'ListItem', position: 2, name: t('Listing Watch', '上币监测', '上場ウォッチ'), item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'WebApplication',
+        name: t('kkdemian Listing Watch — Crypto Exchange Listing Intelligence', 'kkdemian 上币监测 — 交易所上币情报', 'kkdemian 上場ウォッチ — 取引所上場インテリジェンス'),
+        description: t('Track exchange listings and crypto market opportunities across Binance, OKX, Bybit, Bitget, Coinbase, Upbit, and Hyperliquid.', '跟踪 Binance、OKX、Bybit、Bitget、Coinbase、Upbit 与 Hyperliquid 的交易所上币动态与市场信号。', 'Binance、OKX、Bybit、Bitget、Coinbase、Upbit、Hyperliquid の上場動向と市場シグナルを追跡。'),
+        url: pageUrl,
+        inLanguage: locale,
+        applicationCategory: 'FinanceApplication',
+        author: { '@type': 'Person', '@id': `${DATA.url}/#person`, name: DATA.name, url: DATA.url },
+      },
+    ],
+  };
   return (
     <div lang={locale}>
+      <script type='application/ld+json' suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <WatchClient data={data}>
         {verifiedEvents ? <ListingEvents {...verifiedEvents} locale={locale} /> : null}
         <MarketNews page='watch' locale={locale} />

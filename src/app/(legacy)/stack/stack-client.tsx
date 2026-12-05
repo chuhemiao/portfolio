@@ -75,7 +75,7 @@ function CryptoCardsSection() {
           <div className='border rounded-lg p-6 space-y-4 transition-shadow'>
             <div className='flex items-start justify-between'>
               <div>
-                <h3 className='font-semibold text-lg'>{d(card.name)}</h3>
+                <h2 className='font-semibold text-lg'>{d(card.name)}</h2>
                 <p className='text-sm text-muted-foreground mt-1'>
                   {d(card.description)}
                 </p>
@@ -167,7 +167,7 @@ function BooksSection() {
             <div className='flex items-start justify-between gap-4'>
               <div className='flex-1'>
                 <div className='flex items-center gap-2 mb-1 flex-wrap'>
-                  <h3 className='font-semibold'>{d(book.title)}</h3>
+                  <h2 className='font-semibold'>{d(book.title)}</h2>
                   <span className='text-xs px-2 py-0.5 rounded bg-secondary text-secondary-foreground'>
                     {book.year}
                   </span>
@@ -260,7 +260,7 @@ function DataSourcesSection() {
               rel='noopener noreferrer'
               className='border rounded-lg p-4 transition-shadow block'>
               <div className='flex items-start justify-between mb-2'>
-                <h3 className='font-semibold'>{d(source.name)}</h3>
+                <h2 className='font-semibold'>{d(source.name)}</h2>
                 {source.isPaid && (
                   <span className='text-xs px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-600 dark:text-yellow-400'> {d("Paid")} </span>
                 )}
@@ -333,7 +333,7 @@ function AIToolsSection() {
               rel='noopener noreferrer'
               className='border rounded-lg p-4 transition-shadow block'>
               <div className='flex items-start justify-between mb-2'>
-                <h3 className='font-semibold'>{d(tool.name)}</h3>
+                <h2 className='font-semibold'>{d(tool.name)}</h2>
                 <span
                   className={`text-xs px-2 py-0.5 rounded capitalize ${
                     tool.pricing === 'free'
