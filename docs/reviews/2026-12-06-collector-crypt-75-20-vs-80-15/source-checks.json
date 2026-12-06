@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "slug": "collector-crypt-75-20-vs-80-15-player-payout",
+  "category": "thoughts",
+  "baseline_sha256": "2ab740d82f20a98ccbe0d5d9803079db37902ff3f36e0af9c7c23b776172fe8b",
+  "calibrations": [],
+  "live_api_and_arithmetic_checks": {
+    "odds_75_20_with_ev_bb": "227 machines; buybacks: 100% (91), 90% (81), 93% (35), 85% (12), 94% (8); sum = 227 exact",
+    "odds_80_15_with_ev_bb": "11 machines; buybacks: 85% (8), 90% (3); sum = 11 exact; prices: $50 (7), $100 (1), $80 (1), $75 (1), $25 (1)",
+    "medians_and_means_live": "75/20 median EV/p = 1.0000x (1.00x), median cash = 0.9199x (0.920x), mean cash = 0.9188x (0.919x); 80/15 median EV/p = 1.0966x (1.10x), median cash = 0.9350x (0.935x), mean cash = 0.9235x (0.923x); unrounded mean spread = 0.9235 - 0.9188 = 0.0047 (~0.5 percentage points)",
+    "named_machines_live": {
+      "pokemon_50": "EV $55.085 ($55.09), common $30–$60, uncommon $60–$110, 85% buyback",
+      "basketball_50": "EV $55.021 ($55.03), common $30–$60, uncommon $60–$110, 85% buyback",
+      "eospoke50": "EV $45.723 (0.9145x), common $25–$50, uncommon $50–$100, 100% buyback",
+      "comic_50": "EV/p 1.0318x (1.032x)",
+      "pokewatch_50_jup1": "EV/p 0.9963x (draft snapshot 0.995x)",
+      "lorcana_50": "1.0419 * 93% = 0.9690x (0.969x)",
+      "dragonball_50": "1.0514 * 93% = 0.9778x (0.978x)"
+    },
+    "controlled_swap_math": {
+      "pokemon_50": "0.05 * ($67.75 - $40.21) = $1.377 ($1.38; +2.75% / ~+2.8%); $55.09 + $1.377 = $56.467 ($56.46); 85% cash delta = $1.170 (+2.34 pp ≈ +2.3 pp)",
+      "basketball_50": "0.05 * ($71.95 - $40.03) = $1.596 ($1.60; +3.19% / ~+3.2%); $55.03 + $1.596 = $56.626 ($56.63); 85% cash delta = $1.357 ($1.36; +2.71 pp ≈ +2.7 pp)",
+      "example_75_20": "1.05 * 93% = 0.9765x (0.977x)"
+    }
+  },
+  "sources": [
+    {"name": "Collector Crypt 机器数据", "url": "https://gacha.collectorcrypt.com/api/machines", "status": "HTTP 200 (all 238 EV+buyback machines verified live)"},
+    {"name": "pokemon_50 卡池", "url": "https://gacha.collectorcrypt.com/api/getNfts?code=pokemon_50&rarity=common&limit=100", "status": "HTTP 200"},
+    {"name": "basketball_50 卡池", "url": "https://gacha.collectorcrypt.com/api/getNfts?code=basketball_50&rarity=common&limit=100", "status": "HTTP 200"},
+    {"name": "OpenSea $50 包", "url": "https://opensea.io/trading-cards/packs/eospoke50", "status": "HTTP 200"}
+  ]
+}

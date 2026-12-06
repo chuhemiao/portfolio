@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-06",
+  "slug": "opensea-pack-rips-quasi-house-boundary",
+  "category": "thoughts",
+  "baseline_sha256": "9e347ea34355c58e0f6b53eb5af4a5b54eb45460f5f752df7d59aabb04202bd1",
+  "calibrations": [
+    {
+      "id": "courtyard-3.3x-denominator",
+      "draft_text": "Collector Crypt 的 Q3 pack 销售是 $433.5M，Courtyard 只有 $7.6M（同比 -57%），前者约为后者的 3.3 倍",
+      "verified_fact": "Pine Analytics (via Solana Compass, 2026-10-14) reports Collector Crypt Q3 2026 gross pack sales of $433.5M and gross profit of $25.4M (+12% QoQ), while Courtyard Q3 revenue fell 57% to $7.6M, making Collector Crypt about 3.3x Courtyard ($25.4M / $7.6M = 3.34x). The source says 'fell 57%' in a quarterly Q3-vs-Q2 report without stating YoY.",
+      "action": "Clarified in all three languages that the 3.3x multiple compares Collector Crypt's Q3 gross profit ($25.4M, out of $433.5M gross pack sales) against Courtyard's Q3 revenue ($7.6M, down 57%), and removed the unverified 'YoY' qualifier."
+    },
+    {
+      "id": "opensea-series-c-date",
+      "draft_text": "较 2021 年 $13.3B 大幅回落",
+      "verified_fact": "OpenSea announced its $300M Series C at a $13.3B post-money valuation in January 2022 (following its July 2021 $1.5B Series B; cumulative funding $425M+).",
+      "action": "Corrected the $13.3B peak date from 2021 to January 2022 across all three languages while preserving $13.3B and $425M."
+    },
+    {
+      "id": "drawdown-quarterly-vs-annual",
+      "draft_text": "TL;DR: 按 CC 自己的库存/销售比更严重; 资产负债表: 40% 卡价回撤 ≈ $22M，约等于 Q3 毛利的 87%; 结论: $20-40M 库存、40% 跌价按 CC 库存周转约抹掉两成毛利、BofA 模型看到 55%",
+      "verified_fact": "On CC's Sept 30 inventory ($55.1M = 12.7% of Q3 sales $433.5M), a 40% drop ($22.04M) equals 86.8% (~87%) of single-quarter Q3 gross profit ($25.4M), or 21.7% (~22%, roughly two-tenths) of annualized gross profit ($101.6M). Under OpenSea's 5% share scenario ($650M/yr GMV, $38.35M/yr GP, $20.64M inventory), a 40% drop ($8.25M) equals 21.5% of annualized GP (86% of quarterly GP). Under 10% share, inventory is $41.28M (~$41M). BofA cross-operator sensitivity estimates ~55% gross-profit reduction on a 40% inventory fair-value drop.",
+      "action": "Aligned all three sections to state both single-quarter (~87%) and annualized (~22% / roughly one-fifth) frames explicitly alongside BofA's ~55% estimate, and aligned the conclusion's inventory range to $20M–$41M matching the scenario table."
+    }
+  ],
+  "arithmetic_checks": {
+    "cc_q3_gross_profit": "433.5 - 408.1 = 25.4 ($M); 25.4 / 433.5 = 5.859% (~5.9%)",
+    "cc_q3_buyback_share": "408.1 / 433.5 = 94.14% (94.1%)",
+    "cc_vs_courtyard_multiple": "25.4 / 7.6 = 3.342x (~3.3x)",
+    "cc_sep_vs_jun_drop": "(134.5 - 212.2) / 212.2 = -36.62% (~-37%)",
+    "cc_inventory_to_q3_sales": "55.1 / 433.5 = 12.71% (12.7%)",
+    "cc_secondary_to_q3_sales": "8.6 / 433.5 = 1.984% (~2%)",
+    "cc_40pct_drop": "55.1 * 0.40 = 22.04 ($M); 22.04 / 25.4 = 86.77% (~87% quarterly GP); 22.04 / 101.6 = 21.69% (~22% annualized GP)",
+    "pack_ev_table": [
+      {"pack": 25, "ev": 27.55, "buyback": 0.85, "expected_sellback": 23.4175, "margin_pct": 6.33},
+      {"pack": 100, "ev": 105.02, "buyback": 0.90, "expected_sellback": 94.518, "margin_pct": 5.48},
+      {"pack": 500, "ev": 525.25, "buyback": 0.90, "expected_sellback": 472.725, "margin_pct": 5.46},
+      {"pack": 1000, "ev": 1018.40, "buyback": 0.93, "expected_sellback": 947.112, "margin_pct": 5.29},
+      {"pack": 5000, "ev": 5186.38, "buyback": 0.93, "expected_sellback": 4823.3334, "margin_pct": 3.53}
+    ],
+    "opensea_scenarios_13b_gmv": {
+      "dist_5pct_1_2pct": "13000 * 0.05 * (0.01..0.02) = 6.5..13.0 ($M)",
+      "gp_share_5pct_20_30pct": "650 * 0.059 * (0.20..0.30) = 7.67..11.505 ($M -> $7.7M–$11.5M)",
+      "principal_5pct": "GP = 650 * 0.059 = 38.35 (~$38M); Inv = (650/4) * 0.127 = 20.64 (~$20M); 40% drop = 8.25 (~$8M, 21.5% annual GP)",
+      "principal_10pct": "GP = 1300 * 0.059 = 76.7 (~$77M); Inv = (1300/4) * 0.127 = 41.28 (~$41M); 40% drop = 16.51 (~$16M, 21.5% annual GP)",
+      "principal_2pct": "GP = 260 * 0.059 = 15.34 (~$15M); Inv = (260/4) * 0.127 = 8.26 (~$8M)",
+      "inv_vs_annual_fees": "0.41 * 12 = 4.92 (~$5M); 20..41 / 5 = 4x..8.2x (~4–8x)"
+    }
+  },
+  "sources": [
+    {"name": "FF News", "url": "https://ffnews.com/news/opensea-launches-trading-card-pack-ripping-2b2d0691", "status": "HTTP 200 + search corroborated (Dec 4, 2026 launch with Collector Crypt)"},
+    {"name": "OpenSea pack page", "url": "https://opensea.io/trading-cards/packs/eospoke25", "status": "HTTP 200 (Powered by Collector Crypt, pack details)"},
+    {"name": "OpenSea Trading Cards", "url": "https://opensea.io/trading-cards", "status": "HTTP 200 (FAQ: does not store/ship physical cards)"},
+    {"name": "Collector Crypt TOS", "url": "https://collectorcrypt.com/terms-of-service", "status": "HTTP 200 (3P liquidity providers, disclaimers)"},
+    {"name": "OpenSea on X", "url": "https://x.com/opensea", "status": "HTTP 200"},
+    {"name": "CryptoBriefing (Mobile App)", "url": "https://cryptobriefing.com/opensea-mobile-app-launch-referral-fees/", "status": "HTTP 403 WAF; search corroborated (Oct 21, 2026, 56,000+ beta sign-ups, 76% active)"},
+    {"name": "Solana Compass / Pine Analytics", "url": "https://solanacompass.com/news/collector-crypt-posts-record-4335m-q3-pack-sales-as-548-wallets-supply-83-pine-analytics-finds", "status": "HTTP 200 + full text verified (Oct 14, 2026)"},
+    {"name": "TechFlow (Ripmart)", "url": "https://www.techflowpost.com/en-US/article/34169", "status": "HTTP 403 WAF; search corroborated (Collector Crypt Ripmart Web2 live-stream)"},
+    {"name": "BofA via iGaming Business", "url": "https://igamingbusiness.com/gaming/ripping-yarns-why-sportsbooks-are-chasing-digital-trading-card-rips/", "status": "HTTP 200 + full text verified (Nov 13, 2026: $13B GMV, $2B rev, 1.7M WAU, Triumph 55%/$2.5B, 40% drop -> 55% GP drop, Whatnot/Fanatics Live)"},
+    {"name": "AltcoinBuzz", "url": "https://www.altcoinbuzz.io/collector-crypt-q3-revenue-hits-433-5m-but-94-goes-back-out", "status": "HTTP 200"},
+    {"name": "CARDS market page", "url": "https://opensea.io/token/solana/CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp", "status": "HTTP 200"},
+    {"name": "Token Terminal", "url": "https://tokenterminal.com/explorer/projects/opensea", "status": "HTTP 200"},
+    {"name": "DefiLlama Pre-IPO", "url": "https://defillama.com/pre-ipo/opensea", "status": "HTTP 403 WAF; search corroborated (~$4.57B–$4.6B estimated valuation)"},
+    {"name": "Womble Bond Dickinson", "url": "https://www.womblebonddickinson.com/us/insights/insights/102nhpr/the-chase-is-on-trading-card-repacks-face-growing-legal-scrutiny", "status": "HTTP 403 WAF; search corroborated (CA Penal Code 319.3 grab bag, Whatnot/Fanatics Live qui tam & arbitration)"},
+    {"name": "CryptoBriefing (SEA FDV)", "url": "https://cryptobriefing.com/opensea-sea-token-fdv-exceeds-3b-launch/", "status": "HTTP 403 WAF; search corroborated (SEA token prediction market FDV > $3B)"}
+  ]
+}

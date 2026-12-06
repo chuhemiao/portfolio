@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "slug": "collector-crypt-75-20-4-1-odds-structure",
+  "category": "thoughts",
+  "baseline_sha256": "58ff2b0d5437802e4118750d010e7b1a30c7830c5ea80c4c5c71cb14006e55e7",
+  "calibrations": [
+    {
+      "id": "rare-4-pct-is-1-in-25-not-1-in-20",
+      "draft_text": "4% rare 提供“1/20 的大命中”",
+      "verified_fact": "4% equals 1-in-25 (1/25), whereas rare+ (4% rare + 1% epic = 5%) equals 1-in-20 (1/20), as stated in the preceding sentence ('每 20 包 1 包 rare+（5%）').",
+      "action": "Narrowly calibrated '4% rare 提供“1/20 的大命中”' to '4% rare 提供“1/25 的大命中”（计入 epic 后 rare+ 为 1/20）' across all three languages."
+    }
+  ],
+  "live_api_and_arithmetic_checks": {
+    "total_machines": 242,
+    "odds_75_20_4_1_count": 231,
+    "odds_80_15_4_1_count": 11,
+    "fixed_ev_count": "47 (live median EV/price = 1.0000x)",
+    "dynamic_ev_count": "195 (live median EV/price = 0.9963x; matches draft ~0.995x)",
+    "median_ev_75_20": "1.0000x (matches ~1.0x)",
+    "median_ev_80_15": "1.0966x (matches ~1.10x)",
+    "pokemon_25_live": "price $25, live EV $27.72 (1.1087x; draft snapshot $27.68 / ~1.10x), common $13–$30, epic $125–$500",
+    "pokemon_25_ev_table_math": "0.75*21.76=16.32 (58.95%), 0.20*33.78=6.756 (24.41%), 0.04*69.45=2.778 (10.04%), 0.01*182.84=1.8284 (6.60%); sum=$27.6824 ($27.68); common+uncommon=83.3%",
+    "pokemon_1000_live": "price $1,000, live EV $1,018.31 (draft snapshot $1,018.49); 54.0% + 21.4% + 10.5% + 14.1% = 100.0%",
+    "eospoke_tier_ranges_live": "$25: $12.5–$25 / $25–$50 / $50–$125 / $125–$2,501; $100: $50–$100 / $100–$200 / $200–$500 / $500–$10,001; $1,000: $500–$1,000 / $1,000–$2,000 / $2,000–$5,000 / $5,000–$100,001; lowThreshold=50",
+    "eospoke25_capacity_math": "5,271 / 0.75 = 7,028; 183 / 0.01 = 18,300; 4,250 / 0.20 = 21,250; 1,652 / 0.04 = 41,300 (live stock 5,259 / 4,244 / 1,648 / 181 closely matches draft snapshot)"
+  },
+  "sources": [
+    {"name": "Collector Crypt 机器数据", "url": "https://gacha.collectorcrypt.com/api/machines", "status": "HTTP 200 (242 machines live verified)"},
+    {"name": "OpenSea Pack 页面", "url": "https://opensea.io/trading-cards/packs/eospoke25", "status": "HTTP 200"},
+    {"name": "Collector Crypt 卡池数据", "url": "https://gacha.collectorcrypt.com/api/getNfts?code=pokemon_25&rarity=common&limit=100", "status": "HTTP 200"},
+    {"name": "Collector Crypt API 文档", "url": "https://docs.collectorcrypt.com/gacha/api", "status": "HTTP 200"},
+    {"name": "Collector Crypt Partner API", "url": "https://docs.collectorcrypt.com/gacha/api#adopting-a-machine", "status": "HTTP 200"}
+  ]
+}

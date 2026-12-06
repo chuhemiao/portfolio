@@ -1,0 +1,317 @@
+{
+ "meta": {
+  "n_candidates": 31,
+  "n_rename": 13,
+  "n_cohesion": 15,
+  "n_colon": 3,
+  "n_iso3": 0,
+  "truncated": false
+ },
+ "rename": [
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 5,
+   "para": "75/20/4/1 是 Collector Crypt 的默认概率曲线，并非唯一一套。 在 242 台公开机器中，231 台使用 75/20/4/1，11 台使用 80/15/4/1。它的设计顺序是：先确定命中节奏（每 4 包至少 1 包 uncommon+、每 20 包 1 包 rare+、每 100 包 1 包 epic），再确定价值阶梯（common 为 0.5-1x 包价、uncommon 为 1-2x、rare 为 2-5x、epic 为 5x+），然后用 EV 公式和库存平均卡值反推中间档概率或决定激活哪些卡，最后用库存阈值保证赔率可兑现。",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 7,
+   "para": "真正的 edge 不在赔率，而在 tier ranges 和 target EV。 同样采用 75/20/4/1 时，CC 自营机器的中位 EV/price 约为 1.0x，OpenSea 的 46 个 partner 包则被压到 0.915-0.927x。在 $25 包里，1% epic 只贡献 6.6% 的 EV；common+uncommon 的 95% 概率质量贡献 83.3%。jackpot 是体验锚点，不是价值主体。",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 13,
+   "para": "这套赔率首先是一套“命中节奏”设计，其次才是概率表。 75/20/4/1 可以读成三层节奏：每 4 包至少 1 包 uncommon+（25%）、每 20 包 1 包 rare+（5%）、每 100 包 1 包 epic（1%）。75% common 提供稳定、可预期的基础盘；20% uncommon 提供“1/5 的小命中”；4% rare 提供“1/20 的大命中”；1% epic 提供“1/100 的 jackpot”。这是一条典型的 gacha 留存曲线：大多数包是基础结果，少数包制造兴奋，极少数包制造梦想。Collector Crypt 机器数据",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 15,
+   "para": "242 台机器里，231 台用 75/20/4/1，11 台用 80/15/4/1。 80/15/4/1 主要是 $50/$100 档，把 5 个百分点从 uncommon 移到 common：命中率从 25% 降到 20%，但基础盘更厚、方差更低。这批机器的中位 EV/price 约为 1.10x，高于 75/20/4/1 的约 1.0x；这说明 80/15/4/1 是另一种 EV/库存组合，并非“更差”的曲线。Collector Crypt 机器数据",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 21,
+   "para": "75/20/4/1 只决定“抽到哪一档”，tier ranges 决定“这一档值多少钱”。 以 OpenSea 的 46 个包为例，四个档位的价值范围是随包价缩放的倍数阶梯：",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 29,
+   "para": "这套阶梯的核心是“形状不变、赌注缩放”。 无论 $25 还是 $1,000，common 都从 0.5x 包价起步，uncommon 是 1-2x，rare 是 2-5x，epic 是 5x 以上。赔率不变，倍数不变，变的只是绝对值。这让 CC 可以用同一套产品模板覆盖不同价格带：低价包卖的是高频参与，高价包卖的是更大的 jackpot。",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 31,
+   "para": "但“上限”不等于“期望值”。 OpenSea 的 $25 包 epic 上限到 $2,501（100x），CC 自营的 $25 包 epic 上限只有 $500（20x）；OpenSea 的 headline jackpot 更大，EV 反而更低（0.92x vs 1.10x）。原因在 common 档：OpenSea 的 $25 common 上限被压到 $25，而 CC 自营是 $30；75% 的概率质量集中在 common，common 的平均卡值才是 EV 的最大杠杆。Collector Crypt 机器数据 OpenSea Pack 页面",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 49,
+   "para": "这张表揭示了 75/20/4/1 的真正结构：1% 的 epic 只贡献 6.6% 的 EV。 83.3% 的 EV 来自 common+uncommon 的 95% 概率质量。也就是说，jackpot 负责制造梦想，common/uncommon 负责支撑期望值。$1,000 包（pokemon1000）也是同样的结构：common 仍贡献 54.0%，uncommon 21.4%，rare 10.5%，epic 14.1%；总 EV $1,018.49。高价档的 epic 份额上升，但 common 仍是最大单项。Collector Crypt 卡池数据",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 56,
+   "para": "OpenSea 的 46 个包全部是 Dynamic EV：赔率固定 75/20/4/1，EV 被库存管理压在 0.915-0.927x。 这就是为什么赔率完全一样，玩家返还却比 CC 自营低：CC 自营的 EV 目标约 1.0x，OpenSea 的 partner 机器被设到约 0.92x。差额与 8% 的 per-pack partner fee 一致；partner fee 上限是包价的 10%，从 EV 里扣，所以玩家看到的是“1.0x - fee”。具体 OpenSea 费率未披露，但结构清楚：edge 在 EV 目标，不在赔率。 Collector Crypt Partner API",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 60,
+   "para": "75/20/4/1 不只是数学，它还是库存承诺。 机器必须保证 75% 的抽取来自 common 档、20% 来自 uncommon、4% 来自 rare、1% 来自 epic；如果库存撑不住，机器会停售，而不是破坏赔率。CC 的规则是：common 库存低于阈值（默认 50）时，非 turbo 包拒卖；uncommon/rare/epic 任一低于 5 时，所有包拒卖；turbo 包在 common 为 0 时拒卖。Collector Crypt API 文档",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 73,
+   "para": "75/20/4/1 是一套“体验优先、EV 控制、库存兜底”的模板，不是一张拍脑袋的概率表。 它先用 1/4、1/20、1/100 的节奏确定玩家体验，再用 0.5-1x、1-2x、2-5x、5x+ 的倍数阶梯确定价值感，最后用 EV 公式和库存平均值把期望值压到目标区间。75% common 是基础盘和产能瓶颈，20%/4% 是中间调节档，1% epic 是固定的 jackpot 锚点。",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 75,
+   "para": "同一套赔率可以做出完全不同的返还。 CC 自营机器用 75/20/4/1 做到约 1.0x EV；OpenSea 的 partner 机器用同一套赔率，把 EV 压到 0.92x，差额就是 partner fee 的空间。所以看 CC 的包，不能只看“1% epic”或“75% common”；要看 common 档的平均卡值、tier ranges 的倍数、target EV 设在哪，以及库存能不能撑住 75% 的 common 抽取。",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  },
+  {
+   "type": "rename",
+   "file": "baseline.zh-CN.md",
+   "line": 77,
+   "para": "Bottom line：75/20/4/1 是 CC 的“体验默认值”，不是“赔率全部”。真正决定玩家返还的，是 tier ranges 和 target EV；赔率只决定你抽到哪一档，不决定这一档值多少钱。",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "具体概率结构、EV 测算或卡池实测说明，并非换皮重命名。"
+  }
+ ],
+ "cohesion": [
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 7,
+   "prev_tail": "它的设计顺序是：先确定命中节奏（每 4 包至少 1 包 uncommon+、每 20 包 1 包 rare+、每 100 包 1 包 epic），再确定价值阶梯（common 为 0.5-1x 包价、uncommon 为 1-2x、rare 为 2-5x、epic 为 5x+），然后用 EV 公式和库存平均卡值反推中间档概率或决定激活哪些卡，最后用库存阈值保证赔率可兑现",
+   "next_head": "真正的 edge 不在赔率，而在 tier ranges 和 target EV",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 13,
+   "prev_tail": "jackpot 是体验锚点，不是价值主体",
+   "next_head": "这套赔率首先是一套“命中节奏”设计，其次才是概率表",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 15,
+   "prev_tail": "Collector Crypt 机器数据",
+   "next_head": "242 台机器里，231 台用 75/20/4/1，11 台用 80/15/4/1",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 21,
+   "prev_tail": "Collector Crypt 机器数据",
+   "next_head": "75/20/4/1 只决定“抽到哪一档”，tier ranges 决定“这一档值多少钱”",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 29,
+   "prev_tail": "以 OpenSea 的 46 个包为例，四个档位的价值范围是随包价缩放的倍数阶梯：",
+   "next_head": "这套阶梯的核心是“形状不变、赌注缩放”",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 31,
+   "prev_tail": "这让 CC 可以用同一套产品模板覆盖不同价格带：低价包卖的是高频参与，高价包卖的是更大的 jackpot",
+   "next_head": "但“上限”不等于“期望值”",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 39,
+   "prev_tail": "Collector Crypt 机器数据 OpenSea Pack 页面",
+   "next_head": "以 CC 自营的 $25 包（pokemon25）为例，卡池可完整读取，四档的平均卡值和 EV 贡献如下：",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 49,
+   "prev_tail": "以 CC 自营的 $25 包（pokemon25）为例，卡池可完整读取，四档的平均卡值和 EV 贡献如下：",
+   "next_head": "这张表揭示了 75/20/4/1 的真正结构：1% 的 epic 只贡献 6.6% 的 EV",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 51,
+   "prev_tail": "Collector Crypt 卡池数据",
+   "next_head": "EV 的控制方式有两种，这决定了 75/20/4/1 是“固定赔率”还是“固定 EV”",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 56,
+   "prev_tail": "EV 的控制方式有两种，这决定了 75/20/4/1 是“固定赔率”还是“固定 EV”",
+   "next_head": "OpenSea 的 46 个包全部是 Dynamic EV：赔率固定 75/20/4/1，EV 被库存管理压在 0.915-0.927x",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 60,
+   "prev_tail": "Collector Crypt Partner API",
+   "next_head": "75/20/4/1 不只是数学，它还是库存承诺",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 62,
+   "prev_tail": "Collector Crypt API 文档",
+   "next_head": "common 是产能瓶颈",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 73,
+   "prev_tail": "按赔率折算可支撑的包数：",
+   "next_head": "75/20/4/1 是一套“体验优先、EV 控制、库存兜底”的模板，不是一张拍脑袋的概率表",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 75,
+   "prev_tail": "75% common 是基础盘和产能瓶颈，20%/4% 是中间调节档，1% epic 是固定的 jackpot 锚点",
+   "next_head": "同一套赔率可以做出完全不同的返还",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  },
+  {
+   "type": "cohesion",
+   "file": "baseline.zh-CN.md",
+   "line": 77,
+   "prev_tail": "要看 common 档的平均卡值、tier ranges 的倍数、target EV 设在哪，以及库存能不能撑住 75% 的 common 抽取",
+   "next_head": "Bottom line：75/20/4/1 是 CC 的“体验默认值”，不是“赔率全部”",
+   "label": "fp",
+   "confidence": 0.9,
+   "reason": "围绕同一赔率与 EV 机制展开的自然段间推进。"
+  }
+ ],
+ "colon": [
+  {
+   "type": "colon",
+   "file": "baseline.zh-CN.md",
+   "line": 5,
+   "colon_before": "它的设计顺序是",
+   "colon_after": "先确定命中节奏（每 4 包至少 1 包 uncommon+、每 20 包 1 包 rare+、每 100 包 1 包 e",
+   "sentence": "**75/20/4/1 是 Collector Crypt 的默认概率曲线，并非唯一一套。** 在 242 台公开机器中，**231 台**使用 75/20/4/1，**11 台**使用 80/15/4/1。它的设计顺序是：先确定命中节奏（",
+   "label": "fp",
+   "confidence": 0.85,
+   "reason": "对比说明或结构展开冒号，保留原意清晰度。"
+  },
+  {
+   "type": "colon",
+   "file": "baseline.zh-CN.md",
+   "line": 29,
+   "colon_before": "这让 CC 可以用同一套产品模板覆盖不同价格带",
+   "colon_after": "低价包卖的是高频参与，高价包卖的是更大的 jackpot。",
+   "sentence": "**这套阶梯的核心是“形状不变、赌注缩放”。** 无论 $25 还是 $1,000，common 都从 0.5x 包价起步，uncommon 是 1-2x，rare 是 2-5x，epic 是 5x 以上。赔率不变，倍数不变，变的只是绝对值",
+   "label": "fp",
+   "confidence": 0.85,
+   "reason": "对比说明或结构展开冒号，保留原意清晰度。"
+  },
+  {
+   "type": "colon",
+   "file": "baseline.zh-CN.md",
+   "line": 77,
+   "colon_before": "**Bottom line",
+   "colon_after": "75/20/4/1 是 CC 的“体验默认值”，不是“赔率全部”。真正决定玩家返还的，是 tier ranges 和 t",
+   "sentence": "**Bottom line：75/20/4/1 是 CC 的“体验默认值”，不是“赔率全部”。真正决定玩家返还的，是 tier ranges 和 target EV；赔率只决定你抽到哪一档，不决定这一档值多少钱。**",
+   "label": "hit",
+   "confidence": 0.85,
+   "reason": "提示语或机械结论冒号，优化稿已改写。"
+  }
+ ],
+ "iso3": []
+}

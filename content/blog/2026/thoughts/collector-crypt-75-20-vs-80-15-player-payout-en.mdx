@@ -1,0 +1,69 @@
+---
+title: "75/20/4/1 vs. 80/15/4/1: Which Curve Pays Players More?"
+publishedAt: "2026-12-06"
+summary: "Comparing 227 live 75/20/4/1 machines against 11 80/15/4/1 machines on Collector Crypt across gross EV, buyback cash-out, and controlled card-pool swaps to explain why shelf medians and pure odds math point in opposite directions."
+slug: "collector-crypt-75-20-vs-80-15-player-payout-en"
+category: "thoughts"
+language: "en"
+translationKey: "collector-crypt-75-20-vs-80-15-player-payout"
+sourceSlug: "collector-crypt-75-20-vs-80-15-player-payout"
+---
+
+## TL;DR
+
+**On today's live shelf, 80/15/4/1 edges ahead; on the odds structure itself, 75/20/4/1 pays more.** Live 80/15 machines post a median gross EV/price of **1.10x** versus **1.00x** for 75/20. Converted into cash-out via buyback rates, 80/15 sits at **0.935x** and 75/20 at **0.920x**, cutting a roughly 10-percentage-point gross gap down to 1.5 percentage points.
+
+The gap is driven by sample mix. Only 11 machines run 80/15, clustered in $50 and $100 self-operated packs with wider tier ranges and richer stock, whereas the 75/20 bucket mixes in large batches of OpenSea and iGame partner machines (EV 0.90–0.92x) that drag the median down. Holding everything else constant—same machine, same inventory, same tier ranges, swapping only the odds from 80/15 to 75/20—lifts EV instead: `pokemon_50` rises from roughly $55.1 to $56.5 ($1.4/pack higher, or 2.8% of pack price), and `basketball_50` rises from roughly $55.0 to $56.6 ($1.6/pack higher, or 3.2%).
+
+**The answer splits into two layers: 80/15 leads slightly on the current shelf, while 75/20 is structurally more generous.** Players should compare `EV/price × buyback`, not the odds badge.
+
+---
+
+## Live Shelf: 80/15 Leads Slightly, but Buybacks Narrow the Gap
+
+The table below reflects the 2026-12-06 public machines snapshot across every machine publishing both EV and a buyback rate.
+
+| Metric | 75/20/4/1 | 80/15/4/1 |
+|---|---|---|
+| Machine Count | 227 | 11 |
+| Median EV / Pack Price | **1.00x** | **1.10x** |
+| Median Cash-Out (EV × Buyback) | **0.920x** | **0.935x** |
+| Mean Cash-Out | 0.919x | 0.923x |
+| Buyback Distribution | 100%: 91, 90%: 81, 93%: 35, 85%: 12, 94%: 8 | 85%: 8, 90%: 3 |
+
+**A roughly 10-percentage-point gross EV lead narrows to 1.5 percentage points in cash-out.** Most 80/15 machines offer only **85% buyback**, while the 75/20 bucket holds large blocks of **90%–100% buyback** machines. Buyback discounts absorb most of the gross EV edge; on a mean basis, the two buckets sit roughly **0.5 percentage points** apart with heavy overlap. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines)
+
+**The 80/15 sample is too small to treat as a general law.** Seven of its 11 machines sit at $50 and one at $100, so individual machines easily nudge the median—`comic_50` at 1.032x and `pokewatch_50_jup1` at 0.995x already weigh on the group. Conversely, the 75/20 bucket includes `lorcana_50` (1.042 × 93% = **0.969x**) and `dragonball_50` (1.051 × 93% = **0.978x**), both clearing the 80/15 cash-out median comfortably. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines)
+
+## Holding Inventory Constant: 75/20 Wins Structurally
+
+**On pure odds math, 75/20 is clearly more generous than 80/15.** Shifting 5 percentage points from common into uncommon reallocates probability weight into a strictly pricier tier (tier ranges place uncommon's floor at common's ceiling). The EV lift follows one equation.
+
+`ΔEV = 0.05 × (uncommon average card value − common average card value)`
+
+Taking two $50 machines whose full pools can be read directly—keeping inventory and tier ranges fixed while swapping only the odds—makes the difference unmistakable.
+
+| Machine ($50, Identical Pool) | 80/15 EV | 75/20 EV | Difference | % of Pack Price |
+|---|---|---|---|---|
+| `pokemon_50` | $55.09 | $56.46 | **+$1.38** | **+2.75%** |
+| `basketball_50` | $55.03 | $56.63 | **+$1.60** | **+3.19%** |
+
+On `pokemon_50`, common averages $40.21 and uncommon averages $67.75—a $27.54 spread where 5% × $27.54 equals **$1.38**. On `basketball_50`, common averages $40.03 and uncommon averages $71.95—a $31.92 spread where 5% × $31.92 equals **$1.60**. At 85% buyback, cash-out rises by roughly **$1.17/pack (2.3 percentage points)** and **$1.36/pack (2.7 percentage points)** respectively. [`pokemon_50` Pool](https://gacha.collectorcrypt.com/api/getNfts?code=pokemon_50&rarity=common&limit=100) [`basketball_50` Pool](https://gacha.collectorcrypt.com/api/getNfts?code=basketball_50&rarity=common&limit=100)
+
+**Whenever two machines are identical apart from odds, choose 75/20.** Moving 5 percentage points from uncommon back down to common lowers EV mathematically every time. Its sole upside is tighter variance: a heavier common tier clusters pulls more narrowly, paid for out of expected value.
+
+## Why 80/15 Looks Better on the Shelf
+
+**80/15's live advantage stems from tier ranges and inventory, not from its odds.** Comparing two $50 machines illustrates the gap: `pokemon_50` (80/15) sets common at $30–$60 and uncommon at $60–$110, whereas `eospoke50` (75/20) sets common at $25–$50 and uncommon at $50–$100. Every tier on the 80/15 machine holds pricier cards, and that higher pool value more than offsets the 5-point probability transfer, pushing final EV higher. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines) [OpenSea $50 Pack](https://opensea.io/trading-cards/packs/eospoke50)
+
+**Partner machines pull down the 75/20 group as well.** The 75/20 bucket includes 46 OpenSea packs (EV 0.915–0.927x) and iGame's 0.90x packs, which are configured below CC's 1.0x self-operated targets by design. Taking group medians pits lower-EV partner packs against higher-EV self-operated packs, making 80/15 look stronger through sample composition alone. [OpenSea Pack Page](https://opensea.io/trading-cards/packs/eospoke50) [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines)
+
+**Buyback rates act as the second filter.** 80/15 machines post higher gross EV (1.10x) yet mostly offer 85% buyback, netting 0.935x cash-out; 75/20 machines post lower gross EV (1.00x) yet include 90%–100% buyback tiers, netting 0.920x—just 1.5 percentage points behind. A 75/20 machine carrying 1.05x EV and 93% buyback returns **0.977x** in cash, comfortably beating the 80/15 median. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines)
+
+## Conclusion
+
+**Asked which curve pays more on today's live shelf, 80/15/4/1 leads slightly.** Median gross EV stands at 1.10x vs. 1.00x and cash-out at 0.935x vs. 0.920x, yet a 1.5-percentage-point edge across 11 machines is too small to treat as a structural rule.
+
+**Asked which odds structure itself is more generous, 75/20/4/1 wins.** Given identical inventory and tier ranges, 75/20 shifts more weight into the higher-value uncommon tier and adds roughly 2.8%–3.2% of pack price to EV. Moving 5 percentage points into common under 80/15 mathematically reduces EV; it only reads higher live because it sits on machines with wider tier ranges and richer stock.
+
+**The practical rule for players is straightforward: ignore the 75/20 or 80/15 badge and pick by `EV/price × buyback`.** A self-operated 75/20 pack at 1.05x EV and 93% buyback pays 0.977x in cash, easily beating the 80/15 median of 0.935x. Odds only tell you which tier you hit; tier ranges and buyback rates decide what that pull is worth.

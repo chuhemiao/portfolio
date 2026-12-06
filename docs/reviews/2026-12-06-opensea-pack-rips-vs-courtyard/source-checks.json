@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "slug": "opensea-pack-rips-vs-courtyard-pack-models",
+  "category": "thoughts",
+  "baseline_sha256": "c54d3991a109c29eb4b00386111da8aa1d92c4fd84583f1df529febe696afa64",
+  "calibrations": [
+    {
+      "id": "defillama-protocol-revenue-vs-fees",
+      "draft_text": "Section 1: DeFiLlama 对 Courtyard 的协议收入定义也是“扣除 NFT 买回支出后的净收入” vs Section 4: Courtyard $1.95M（未扣买回）",
+      "verified_fact": "Live DeFiLlama API (2026-12-06) confirms BOTH statements refer to distinct fields: Courtyard `methodology.ProtocolRevenue` = 'Net revenue after accounting for nfts buyback expenses.' while Courtyard `methodology.Fees` = 'Total fees from nfts (card pack sales) and marketplace transactions.' (`total30d` = $1,951,181 ≈ $1.95M, before buybacks). Collector Crypt `methodology.Fees` = 'Gacha card pack sales ... and marketplace royalties, net of gacha pack buybacks, plus the LP fees...' (`total30d` = $6,337,494 ≈ $6.34M, net of buybacks).",
+      "action": "Explicitly named `ProtocolRevenue` in Section 1 and `30d Fees` in Section 4 across all three languages so the two statements read consistently with zero ambiguity."
+    },
+    {
+      "id": "opensea-native-vs-principal-slip",
+      "draft_text": "Section 4: Pack Rips 只是它用 CC 做的第一个自营开包产品。OpenSea 的真正位置是聚合器，不是自营庄家。",
+      "verified_fact": "Throughout the article (and verified via OpenSea Trading Cards FAQ and CC TOS), OpenSea Pack Rips is white-label distribution powered by CC rather than principal/self-operated inventory.",
+      "action": "Narrowly clarified '第一个自营开包产品' to '第一个由 CC 供货的站内开包产品' (EN: 'its first native on-site pack-ripping product powered by CC'; JA: 'CC供給による初のサイト内パック開封プロダクト') so Section 4 aligns with the rest of the thesis."
+    }
+  ],
+  "live_api_and_arithmetic_checks": {
+    "cc_machines_opensea_count": 46,
+    "cc_machines_prices_usd": "25 to 1000",
+    "cc_machines_contains": 1,
+    "cc_machines_instant_buyback_pct": 100,
+    "cc_machines_odds": "75% common / 20% uncommon / 4% rare / 1% epic",
+    "cc_machines_ev_ratio_live": "0.9141–0.9274x (median 0.9200x; matches draft 2026-12-06 snapshot 0.915–0.927x / median 0.920x)",
+    "cc_machines_eospoke100_ev": "$92.1986 (~$92.20; player edge -7.8%)",
+    "embedded_edge": "1 - 0.927 = 7.3%; 1 - 0.915 = 8.5%; 1 - 0.920 = 8.0%",
+    "pullvalue_buyback_rule": "84.6% of FMV flat rule (96.5% of Sept 2026 offers)",
+    "pullvalue_diamond_spicy": "$999 pack; calibrated EV $1,279.31 (1.281x sticker FMV); observed 85% buyback cash-out $1,083.83 (1.085x); 481 pulls; CAUTION",
+    "pullvalue_platinum_pack": "$500 pack; calibrated EV $571.47 (1.143x sticker FMV); observed 87% buyback cash-out $497.06 (0.994x); 623 pulls",
+    "courtyard_marketplace_net": "100% - 6% flat seller fee = 94% net at FMV (verified on courtyard.io/about)",
+    "opensea_fees": "1% secondary NFT selling fee; 10% primary drop minting fee (verified on support.opensea.io)",
+    "defillama_30d_fees_2026_12_06": {
+      "collector_crypt": "$6,337,494 ($6.34M, net of buybacks)",
+      "courtyard": "$1,951,181 ($1.95M, gross before buybacks)"
+    }
+  },
+  "sources": [
+    {"name": "OpenSea Pack 页面", "url": "https://opensea.io/trading-cards/packs/eospoke25", "status": "HTTP 200"},
+    {"name": "OpenSea Collectibles", "url": "https://opensea.io/trading-cards", "status": "HTTP 200"},
+    {"name": "Collector Crypt TOS", "url": "https://collectorcrypt.com/terms-of-service", "status": "HTTP 200"},
+    {"name": "Courtyard About", "url": "https://courtyard.io/about", "status": "HTTP 200 (flat 6% seller fee verified)"},
+    {"name": "Courtyard Vending Machine", "url": "https://courtyard.io/vending-machine", "status": "HTTP 200"},
+    {"name": "DeFiLlama Courtyard", "url": "https://api.llama.fi/summary/fees/courtyard", "status": "HTTP 200 ($1.95M 30d Fees; ProtocolRevenue net of buybacks verified)"},
+    {"name": "Collector Crypt 机器数据", "url": "https://gacha.collectorcrypt.com/api/machines", "status": "HTTP 200 (46 OpenSea machines, 75/20/4/1, 100% buyback, eospoke100 EV $92.20 verified)"},
+    {"name": "PullValue 榜单", "url": "https://pullvalue.io/", "status": "HTTP 200"},
+    {"name": "Courtyard Unwrapped 2026", "url": "https://courtyard.io/blog/post/courtyard-unwrapped-2026", "status": "HTTP 200 (12M packs, $60k Shining Mewtwo, $87k Rolex Daytona corroborated)"},
+    {"name": "PullValue Diamond", "url": "https://pullvalue.io/packs/pokemon-diamond-spicy", "status": "HTTP 200 (1.085x cash-out, $1,279 EV, 481 pulls, CAUTION verified)"},
+    {"name": "Courtyard Buyback Help", "url": "https://help.courtyard.io/en/articles/11955231-understanding-buyback-offers", "status": "HTTP 200"},
+    {"name": "PullValue Buyback", "url": "https://pullvalue.io/learn/courtyard-buyback-explained", "status": "HTTP 200 (84.6% FMV flat rule verified)"},
+    {"name": "PullValue Platinum", "url": "https://pullvalue.io/packs/pokemon-platinum-pack", "status": "HTTP 200 ($571/$500 = 1.14x sticker FMV verified)"},
+    {"name": "OpenSea Fee", "url": "https://support.opensea.io/en/articles/8867091-what-fees-do-i-pay-on-opensea", "status": "HTTP 200 (1% secondary, 10% primary drop verified)"},
+    {"name": "FF News", "url": "https://ffnews.com/news/opensea-launches-trading-card-pack-ripping-2b2d0691", "status": "HTTP 200"},
+    {"name": "DeFiLlama Collector Crypt", "url": "https://api.llama.fi/summary/fees/collector-crypt", "status": "HTTP 200 ($6.34M 30d Fees net of buybacks verified)"},
+    {"name": "Collector Crypt Partner API", "url": "https://docs.collectorcrypt.com/gacha/api#adopting-a-machine", "status": "HTTP 200"}
+  ]
+}

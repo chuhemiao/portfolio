@@ -1,0 +1,86 @@
+---
+title: "Collector Crypt's 75/20/4/1: Breaking Down the Odds Structure"
+publishedAt: "2026-12-06"
+summary: "Using data across 242 public Collector Crypt machines and live card pools to unpack the hit cadence, four-tier value ladder, Fixed vs. Dynamic EV controls, and common-tier inventory bottleneck behind 75/20/4/1."
+slug: "collector-crypt-75-20-4-1-odds-structure-en"
+category: "thoughts"
+language: "en"
+translationKey: "collector-crypt-75-20-4-1-odds-structure"
+sourceSlug: "collector-crypt-75-20-4-1-odds-structure"
+---
+
+## TL;DR
+
+**75/20/4/1 is Collector Crypt's default probability curve, not its only one.** Across 242 public machines, **231** use 75/20/4/1 and **11** use 80/15/4/1. The design order is deliberate: lock in hit cadence (at least 1 uncommon+ every 4 packs, 1 rare+ every 20 packs, 1 epic every 100 packs), set a four-tier value ladder (common at 0.5–1x pack price, uncommon at 1–2x, rare at 2–5x, epic at 5x+), use the EV formula and average card values to back-solve middle-tier weights or control which cards stay active, and enforce stock thresholds so published odds remain deliverable.
+
+**The real edge sits in tier ranges and target EV, not the odds table.** On the exact same 75/20/4/1 curve, CC's self-operated machines carry a median EV/price near **1.0x**, whereas OpenSea's 46 partner packs sit compressed at **0.915–0.927x**. Inside a $25 pack, the 1% epic contributes just **6.6%** of EV, while the 95% probability mass in common and uncommon supplies **83.3%**. The jackpot is an experience anchor, not the core of expected value.
+
+---
+
+## 75/20/4/1 Is the Default Curve, Not the Only Curve
+
+**This curve is a hit-cadence design first and a probability table second.** 75/20/4/1 breaks into three tiers of cadence: **at least 1 uncommon+ every 4 packs (25%)**, **1 rare+ every 20 packs (5%)**, and **1 epic every 100 packs (1%)**. 75% common establishes a predictable floor; 20% uncommon delivers a "1-in-5 small hit"; 4% rare delivers a "1-in-25 big hit" (1-in-20 for rare+ once epic is counted); 1% epic supplies the "1-in-100 jackpot." It is a classic gacha retention curve where most pulls return baseline value, a minority spark excitement, and a tiny sliver sustains the dream. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines)
+
+**Across 242 machines, 231 run 75/20/4/1 and 11 run 80/15/4/1.** 80/15/4/1 sits mostly in the $50 and $100 tiers, moving 5 percentage points from uncommon to common: the hit rate drops from 25% to 20%, thickening the floor and lowering variance. Those machines post a median EV/price around **1.10x**, above 75/20/4/1's roughly **1.0x**—making clear that 80/15/4/1 is a different EV-and-inventory configuration rather than a worse curve. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines)
+
+**All 46 OpenSea packs use 75/20/4/1 because it is CC's default partner template, not because no alternative exists.** Uniform odds keep the product easy to explain and audit while preserving the 1% epic marketing hook, shifting real differentiation into tier ranges and EV targets. That is how 46 packs with identical odds stay tightly pinned near 0.92x EV. [OpenSea Pack Page](https://opensea.io/trading-cards/packs/eospoke25)
+
+## Four-Tier Value Ladder
+
+**75/20/4/1 decides which tier you pull; tier ranges decide what that tier is worth.** Across OpenSea's 46 packs, the four tiers form a multiple ladder that scales proportionally with pack price.
+
+| Pack Price | Common | Uncommon | Rare | Epic |
+|---|---|---|---|---|
+| $25 | $12.5–$25 (0.5–1x) | $25–$50 (1–2x) | $50–$125 (2–5x) | $125–$2,501 (5–100x) |
+| $100 | $50–$100 (0.5–1x) | $100–$200 (1–2x) | $200–$500 (2–5x) | $500–$10,001 (5–100x) |
+| $1,000 | $500–$1,000 (0.5–1x) | $1,000–$2,000 (1–2x) | $2,000–$5,000 (2–5x) | $5,000–$100,001 (5–100x) |
+
+**The core idea is "same shape, scaled stakes."** Whether at $25 or $1,000, common starts at 0.5x pack price, uncommon runs 1–2x, rare runs 2–5x, and epic starts at 5x+. Odds and multiples never move; only absolute dollar figures scale. That lets CC span multiple price bands with one template: low-priced packs sell high-frequency play, while high-priced packs sell bigger jackpots.
+
+**Yet a higher ceiling does not mean higher expected value.** OpenSea's $25 pack caps epic at $2,501 (100x), while CC's self-operated $25 pack caps epic at $500 (20x). OpenSea advertises the larger headline jackpot yet posts lower EV (0.92x vs. 1.10x), and the culprit sits in common: OpenSea caps $25 common at $25 compared with $30 on CC's own machine. Because 75% of probability weight concentrates in common, average common card value is the largest lever on EV. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines) [OpenSea Pack Page](https://opensea.io/trading-cards/packs/eospoke25)
+
+## EV Is the Real Control Lever
+
+**Odds are weights; EV is the weighted average.** Machine EV follows one formula.
+
+`EV = Σ(tier probability × tier average insured value)`
+
+Looking at CC's self-operated $25 pack (`pokemon_25`), where the entire card pool can be inspected directly, average values and EV contributions split sharply across tiers.
+
+| Tier | Probability | $25 Pack Avg Card Value | EV Contribution | Share of EV |
+|---|---|---|---|---|
+| Common | 75% | $21.76 | $16.32 | **58.9%** |
+| Uncommon | 20% | $33.78 | $6.76 | **24.4%** |
+| Rare | 4% | $69.45 | $2.78 | **10.0%** |
+| Epic | 1% | $182.84 | $1.83 | **6.6%** |
+| Total | 100% | — | **$27.68** | 100% |
+
+**That breakdown exposes the true geometry of 75/20/4/1: the 1% epic generates only 6.6% of EV.** Fully 83.3% of EV comes from the 95% probability mass in common and uncommon—the jackpot sells the dream, while common and uncommon hold up expected value. The $1,000 pack (`pokemon_1000`) follows the same pattern: out of $1,018.49 in total EV, common still supplies **54.0%**, uncommon 21.4%, rare 10.5%, and epic 14.1%. Epic's share expands at higher stakes, yet common stays the single largest driver. [Collector Crypt Pool Data](https://gacha.collectorcrypt.com/api/getNfts?code=pokemon_25&rarity=common&limit=100)
+
+**Two EV control modes separate "fixed odds" from "fixed EV."**
+
+- **Fixed EV**: Re-solves uncommon and rare probabilities on every pull to pin EV tightly to `targetEv`, while **keeping advertised 75% common and 1% epic odds fixed**. If live inventory cannot meet target EV, the machine refuses to sell instead of mispricing a pack. Used mostly across 47 Builder Fee and partner base machines, keeping EV essentially at pack price (1.0x). [Collector Crypt API Docs](https://docs.collectorcrypt.com/gacha/api)
+- **Dynamic EV**: Holds advertised odds fixed while backend activation and deactivation of cards keeps EV inside a target band; the floor rests mainly on common because 75% of probability weight sits there. 195 machines use this mode, with a median EV/price around **0.995x**. [Collector Crypt API Docs](https://docs.collectorcrypt.com/gacha/api)
+
+**All 46 OpenSea packs use Dynamic EV, locking odds at 75/20/4/1 while inventory management holds EV to 0.915–0.927x.** Identical odds deliver lower player returns than CC's self-operated packs because CC targets roughly 1.0x EV while OpenSea's partner machines target roughly 0.92x. The gap matches an 8% per-pack partner fee: partner fees cap at 10% of pack price and come straight out of EV, leaving players with `1.0x - fee`. OpenSea's exact rate is undisclosed, yet the structure is clear: **the edge sits in the EV target, not the odds.** [Collector Crypt Partner API](https://docs.collectorcrypt.com/gacha/api#adopting-a-machine)
+
+## Inventory and Capacity Constraints
+
+**75/20/4/1 is an inventory commitment, not merely arithmetic.** A machine must draw 75% of pulls from common, 20% from uncommon, 4% from rare, and 1% from epic—stopping sales rather than skewing odds when inventory runs thin. Under CC's rules, non-turbo packs halt when common drops below its threshold (default **50**), all packs halt if any of uncommon, rare, or epic drops below **5**, and turbo packs halt when common hits 0. [Collector Crypt API Docs](https://docs.collectorcrypt.com/gacha/api)
+
+**Common is the throughput bottleneck.** Taking OpenSea's $25 pack snapshot—common **5,271**, uncommon **4,250**, rare **1,652**, and epic **183**—implied pack capacity varies dramatically by tier.
+
+- Common: 5,271 ÷ 75% ≈ **7,028 packs**
+- Epic: 183 ÷ 1% = **18,300 packs**
+- Uncommon: 4,250 ÷ 20% = **21,250 packs**
+- Rare: 1,652 ÷ 4% = **41,300 packs**
+
+**Common runs out first, with epic second.** That is why common carries the deepest stock and holds `lowThreshold`: sustaining 75% pull volume demands deep common inventory. The more weight a curve places on common, the tighter its dependence on common stock—and conversely, average common card value becomes the easiest dial for tuning EV. [Collector Crypt Machines API](https://gacha.collectorcrypt.com/api/machines)
+
+## Conclusion
+
+**75/20/4/1 is an "experience-first, EV-governed, inventory-backed" template rather than an arbitrary odds table.** It anchors player rhythm at 1/4, 1/20, and 1/100, builds perceived upside through a 0.5–1x, 1–2x, 2–5x, and 5x+ multiple ladder, and holds expected value inside a target band via the EV formula and pool averages. 75% common serves as both baseline and capacity bottleneck, 20% and 4% act as middle tuning bands, and 1% epic anchors the jackpot fantasy.
+
+**The exact same odds curve can generate very different returns.** CC self-operated machines deliver roughly 1.0x EV on 75/20/4/1, whereas OpenSea partner machines compress EV to 0.92x on the same curve to make room for partner fees. Judging a CC pack therefore requires looking past "1% epic" or "75% common" to inspect average common value, tier-range multiples, `targetEv`, and whether common inventory can sustain 75% draw share.
+
+**Bottom line:** 75/20/4/1 is CC's experience default, not the complete odds story. Tier ranges and target EV drive player returns; odds only tell you which tier you hit, not what that tier is worth.
