@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-07",
+  "slug": "onchain-gacha-cards-product-unit-economics-distribution",
+  "category": "thoughts",
+  "baseline_sha256": "f7f2b90a6c8a9d538ddfab5b16e13a985c3e00cfe86eb1324585876a3f054300",
+  "calibrations": [
+    {
+      "id": "chart-placeholders-replaced",
+      "draft_text": "<chart item_id=\"gacha_monthly_revenue\"></chart> and <chart item_id=\"gacha_30d_revenue\"></chart>",
+      "verified_fact": "Custom <chart> JSX placeholders are not rendered by the static Markdown/MDX pipeline. Live DefiLlama API (2026-12-07) confirms the exact May–Nov 2026 monthly net-revenue series for Collector Crypt ($9.42M → $16.12M → $11.47M → $10.75M → $12.53M → $18.84M → $6.86M) and Courtyard ($6.73M → $4.36M → $2.50M → $2.96M → $2.17M → $2.35M → $1.90M). Meanwhile <chart item_id=\"gacha_30d_revenue\"></chart> duplicates the 6-row 30d net revenue table immediately above it.",
+      "action": "Replaced <chart item_id=\"gacha_monthly_revenue\"></chart> with a live-DefiLlama-verified 7-month (2026-05 to 2026-11) comparison table across all three languages, and removed the redundant <chart item_id=\"gacha_30d_revenue\"></chart> tag."
+    },
+    {
+      "id": "unattached-scatter-map-phrasing",
+      "draft_text": "先看这张图本身。它的口径是过去 7 天 X 提及量 × 浏览量（@marki_exo）",
+      "verified_fact": "No scatter-plot image was attached; the draft already summarizes all four quadrants in Table 1.",
+      "action": "Smoothly reframed dangling '先看这张图本身' references to reference the @marki_exo 7-day X mentions × views quadrant breakdown table directly, preserving every project name and reading."
+    },
+    {
+      "id": "four-pillars-33-machines-time-scope",
+      "draft_text": "所有 33 个机器配置都默认开启 turboMode",
+      "verified_fact": "The 33-machine count comes directly from Four Pillars' June 2026 report ('Collector Crypt Has No Collectors'), whereas CC had expanded to 242 machines by December 2026.",
+      "action": "Added the brief source-date scope '（2026 年 6 月 4 Pillars 统计）' / '(per 4 Pillars' June 2026 report)' / '（2026年6月の4 Pillars調査）' so the figure stays temporally consistent with the repo's December 2026 API articles."
+    },
+    {
+      "id": "ascii-tilde-removal",
+      "draft_text": "Quarterly table net retention column uses '~8.2%', '~8.7%', '~8.2%', '~8.0%', '~9.9%'.",
+      "verified_fact": "Repo convention avoids ASCII '~' in Markdown tables/prose to prevent GFM strikethrough hazards.",
+      "action": "Replaced all ASCII '~' with '约 ' (zh-CN), 'approx. ' (en), and '約' (ja)."
+    }
+  ],
+  "live_api_and_arithmetic_checks": {
+    "defillama_30d_2026_12_07": {
+      "collector_crypt": "$6,476,940 ($6.48M; 2026-10 $18.84M -> 2026-11 $6.86M, -63.59% ≈ -64%)",
+      "courtyard": "$1,924,413 ($1.92M; 2026-05 $6.73M -> 2026-11 $1.90M, -71.77% ≈ -72%; 2026 YTD $43.29M ≈ $43M)",
+      "gemint": "$0.41M",
+      "gacha_tcg": "$373,811 ($0.37M)",
+      "beezie": "$0.25M",
+      "phygitals": "-$66,981 (-$6.7万 / -$0.07M)"
+    },
+    "top2_share": "($6.48M + $1.92M) / ($6.48M + $1.92M + $0.41M + $0.37M + $0.25M) = 89.1% (~90% / 九成)",
+    "whatnot_ratio": "$8B / 12 = $666.7M/mo; $230M / $666.7M = 34.5% (~1/3)",
+    "grail_pack_turbo": "$1,015 * 93% = $943.95 ($944; -5.60% vs $1,000)",
+    "secondary_turnover": "$823K + $3.4M = $4.223M (< $5M vs $635M cumulative volume)",
+    "courtyard_per_pack": "$43M / 12M packs = $3.58 (~$3.6/pack)",
+    "cards_drawdown": "($0.139 - $0.3825) / $0.3825 = -63.66% (-63.7%)",
+    "cards_unlock_vs_buyback": "$16.7M / $106K = 157.5x (> 150x; verified against local kkdemian 2026-10-19 post)",
+    "quarterly_table_verified": "Matches local content/blog/2026/thoughts/physical-tcg-collector-crypt-courtyard-revenue-token-value-capture.mdx verbatim (Q3 2025 through Q4 2026 to 10/18)"
+  },
+  "sources": [
+    {"name": "Solana Compass 引 Decrypt", "url": "https://solanacompass.com/news/tokenized-trading-card-market-hits-230m-in-may-as-solana-claims-64-of-gacha-volume", "status": "HTTP 200"},
+    {"name": "Whatnot 2026 报告", "url": "https://www.valueaddedresource.net/whatnot-2026-live-selling-report/", "status": "HTTP 200"},
+    {"name": "DefiLlama", "url": "https://defillama.com/protocol/collector-crypt", "status": "HTTP 200 (also verified live via api.llama.fi)"},
+    {"name": "Solana", "url": "https://solana.com/news/tokenized-cards-and-physical-collectibles", "status": "HTTP 429 (rate-limited bot header; preserved user link)"},
+    {"name": "Courtyard", "url": "https://courtyard.io/blog/post/courtyard-unwrapped-2026", "status": "HTTP 200"},
+    {"name": "4 Pillars", "url": "https://research.4pillars.io/en/research/collector-crypt-has-no-collectors", "status": "HTTP 429 (rate-limited bot header; corroborated via search_web)"},
+    {"name": "kkdemian", "url": "https://www.kkdemian.com/en/blog/physical-tcg-collector-crypt-courtyard-revenue-token-value-capture-en", "status": "HTTP 200 (verified directly against local repo MDX)"},
+    {"name": "FinanceFeeds", "url": "https://financefeeds.com/how-phygitals-is-bringing-real-world-collectibles/", "status": "HTTP 200"},
+    {"name": "KuCoin", "url": "https://www.kucoin.com/news/flash/collector-crypt-achieves-1-4-million-in-daily-revenue-driven-by-pump-fun-integration", "status": "HTTP 200"},
+    {"name": "ChainCatcher", "url": "https://www.chaincatcher.com/en/article/2307870", "status": "HTTP 410 (preserved user link; Binance Wallet / Renaiss corroborated via search_web)"},
+    {"name": "Genfinity", "url": "https://genfinity.io/2026/12/04/rarible-tokenized-collectibles-impossible-solana-gacha-varible/", "status": "HTTP 403 (WAF; preserved user link)"},
+    {"name": "Underdog", "url": "https://help.underdogsports.com/en/articles/16597428-what-is-underdog-rips", "status": "HTTP 403 (WAF; Underdog Rips / Rips Games corroborated via search_web)"},
+    {"name": "OG.com", "url": "https://og.com/learn/og-rips-how-to-get-started", "status": "HTTP 200"},
+    {"name": "ODaily", "url": "https://www.odaily.news/en/post/5214168", "status": "HTTP 200"}
+  ]
+}

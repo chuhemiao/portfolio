@@ -1,0 +1,161 @@
+---
+title: "链上 Gacha 卡牌赛道：产品、单位经济与分发深度研究"
+publishedAt: "2026-12-07"
+summary: "结合 DefiLlama 实时协议净收入、4 Pillars 卡池拆解与分发战时间线，深度剖析 Collector Crypt、Courtyard 与主流博彩/钱包入口在单位经济、92% 回购循环、take rate 压缩与监管风险上的真实边界。"
+slug: "onchain-gacha-cards-product-unit-economics-distribution"
+category: "thoughts"
+language: "zh-CN"
+translationKey: "onchain-gacha-cards-product-unit-economics-distribution"
+sourceSlug: "onchain-gacha-cards-product-unit-economics-distribution"
+---
+
+## TL;DR
+
+这门生意的本质，是把实物卡牌改造成可即时结算的流动性产品，远不止“卖卡”。2026 年 5 月，头部七家平台的 gacha 月流水冲到 **$230M**，同比增长约 **7 倍**，Solana 占 **64%**。Collector Crypt 单月净收入在 10 月见顶至 **$18.8M**，11 月随加密市场跌至 **$6.9M**，截至 12 月 7 日的过去 30 天回落到 **$6.5M**。收入高度集中，CC 与 Courtyard 两家合计拿走了已披露头部收入的约 **九成**。
+
+真正的问题卡在收入质量。CC 约 **92%** 的销售额通过即时回购流回用户手里，真实二级市场累计换手不到 **$500 万**（对照 $635M 累计流水），底色是 **6–10% 留存率（hold rate）** 的手续费生意。规模越大、单包越贵，hold 反而越低（10 月 8.7% → 11 月 5.9%）。竞争焦点已经从“谁有好卡”转向“谁握有分发”：Pump.fun、Jupiter、Solflare、Trust Wallet、OpenSea 和 Rarible 都在接入 CC 的 packs；Underdog、OG.com 这类主流或博彩 App 则把 rips 直接做成自有功能。
+
+**判断：** 纯 gacha 站点会被挤压成供应与白标层，真正能留下的是托管与评级供应链、定价与风控，以及分发入口和合规运营这四层。未来 6–12 个月属于整合期，不再是品类扩张期。
+
+---
+
+## 市场地图：四种模式，边界正在消失
+
+先看 @marki_exo 统计的**过去 7 天 X 提及量 × 浏览量**四象限分布。它把四类完全不同的玩家放进了同一张坐标：实物托管型抽卡、纯数字抽卡、钱包和市场上的分发层，以及主流博彩或 DFS 的卡牌 rips。这恰恰点出了赛道最重要的结构变化——**gacha 正在从独立品类变成别人的功能**。
+
+| 象限位置 | 特征 | 代表项目 | 产品解读 |
+|---|---|---|---|
+| 左上：高浏览、低提及 | 品牌曝光强，讨论少 | Trust Wallet、Binance Wallet、MNSTR、Rarible、MoonShot | 渠道和品牌驱动，用户“看到”而非“讨论” |
+| 右上：双高 | 浏览与提及都高 | Underdog Rips、Courtyard、Renaiss、OG.com Rips、Rip Cars | 真实叙事与传播，主流品牌进场 |
+| 右下：高提及、低浏览 | 讨论多，触达低 | Collector Crypt、Deadstock、BlockRips、Tilt Rips、Slabz | 社区与任务、积分驱动，单次提及传播效率低 |
+| 左下：双低 | 长尾 | Packly、Rip Station、GEMINT、YourGrails、Rafux | 供给过剩，获客困难 |
+
+按这份数据读下来，最值得留意的有三处：**浏览量最高的是 Underdog Rips（接近 100 万），并不属于任何一家加密原生 gacha**；**提及量最高的是 Courtyard（约 1.3K）**；收入最高的 Collector Crypt，浏览却只有约 6 万、提及约 950 次。注意力、收入和留存彼此错位，这是后面所有判断的起点。
+
+规模层面，2026 年 5 月是明确的流水峰值：Top 7 平台月流水 **$230M**，同比约 **7x**，Solana 占 **64%**，Collector Crypt 在 5 月底累计成交突破 **$10 亿**。[Solana Compass 引 Decrypt](https://solanacompass.com/news/tokenized-trading-card-market-hits-230m-in-may-as-solana-claims-64-of-gacha-volume) 作为参照，Whatnot 2025 年直播 GMV 超过 **$80 亿**，月均约 **$6.7 亿**，链上 gacha 峰值月流水大约做到其三分之一。[Whatnot 2026 报告](https://www.valueaddedresource.net/whatnot-2026-live-selling-report/)
+
+峰值之后便是快速去杠杆。按 DefiLlama 协议净收入口径（已扣回购），Collector Crypt 月度净收入从 10 月的 **$18.84M** 掉到 11 月的 **$6.86M**（-64%），Courtyard 从 5 月的 **$6.73M** 一路滑落到 11 月的 **$1.90M**（-72%）。同期 BTC、ETH 与 SOL 90 天分别回撤 **38.8%、39.4% 和 39.3%**，BTC 现价 **$48,101**（2026-12-07）。[DefiLlama](https://defillama.com/protocol/collector-crypt)
+
+| 月份 | Collector Crypt 月净收入 | Courtyard 月净收入 |
+|---|---:|---:|
+| 2026-05 | $9.42M | **$6.73M**（峰值） |
+| 2026-06 | $16.12M | $4.36M |
+| 2026-07 | $11.47M | $2.50M |
+| 2026-08 | $10.75M | $2.96M |
+| 2026-09 | $12.53M | $2.17M |
+| 2026-10 | **$18.84M**（峰值） | $2.35M |
+| 2026-11 | $6.86M（较峰值 -64%） | $1.90M（较峰值 -72%） |
+
+数据：DefiLlama 月度 `dailyRevenue` 汇总（已扣回购），2026-12-07 快照。
+
+这组月度数据真正的关键不在“两家都在跌”，在于**两家回落的节奏截然不同**。Courtyard 早在 5 月见顶，随后逐月下台阶；CC 直到 10 月才冲顶，紧接着一次性崩塌。前者更像收藏品市场的均值回归，后者则像加密风险偏好的高 Beta 资产。
+
+再看一个反直觉的对照：**链上 gacha 在跌，实物卡牌市场却在涨**。Pokémon 公司截至 2026 年 3 月底累计生产超过 **850 亿张**卡牌，过去一个财年就印了约 **100 亿张**；PSA 2025 年评级超过 **1,900 万张**（2020 年只有 200 万张）；一张 PSA 10 Pikachu Illustrator 在 2026 年 2 月拍出 **$1,649 万**，全年更有近 **70 张**卡牌成交价跨过 **$100 万**。[Solana](https://solana.com/news/tokenized-cards-and-physical-collectibles) [Courtyard](https://courtyard.io/blog/post/courtyard-unwrapped-2026)
+
+可见这个赛道承接的并非单纯的“卡牌需求”，底子是“借卡牌承载的加密流动性需求”。卡牌只是标的，crypto 才是真正的 beta。
+
+## 产品循环：Turbo 模式与 92% 回购
+
+把任何一个 gacha 产品拆到底，跑的都是同一个五步循环：**选包 → 开包 → 揭示 → 处置（持有/回购/赎回）→ 再开**。真正的产品分水岭落在第三步与第四步之间。
+
+Collector Crypt 的设计最有代表性：在 4 Pillars 2026 年 6 月统计的全部 33 个机器配置中，`turboMode` 全部默认开启，用户抽到卡后系统按“保险估值”的 **85–93%** 自动回购，USDC 几秒内到账。拿 $1,000 的 Grail 包来说，页面标示的卡片期望价值为 **$1,015**（+1.5%），但 turbo 按 93% 结算，用户实际拿回 **$944**（-5.6%）。卡片 EV 高于包价，包价又高于现金回报；用户盯住的是第一个比较，平台赚走的是第二个。[4 Pillars](https://research.4pillars.io/en/research/collector-crypt-has-no-collectors)
+
+这套机制直接让“流水”和“真实需求”脱了钩。
+
+| 季度 | 开包销售额 | 回购支出 | 回购/销售 | 协议净收入 | 净留存 |
+|---|---:|---:|---:|---:|---:|
+| 2025 Q3 | $73.1M | $64.8M | 88.6% | $11.46M | — |
+| 2025 Q4 | $115.6M | $106.7M | 92.3% | $9.44M | 约 8.2% |
+| 2026 Q1 | $146.2M | $133.8M | 91.5% | $12.68M | 约 8.7% |
+| 2026 Q2 | $400.8M | $368.4M | 91.9% | $32.75M | 约 8.2% |
+| 2026 Q3 | $433.2M | $398.8M | 92.0% | $34.75M | 约 8.0% |
+| 2026 Q4（至 10/18） | $105.1M | $94.7M | 90.1% | $10.43M | 约 9.9% |
+
+数据：DefiLlama 季度损益，转引自 [kkdemian](https://www.kkdemian.com/en/blog/physical-tcg-collector-crypt-courtyard-revenue-token-value-capture-en)。
+
+**92% 的销售额会在几秒内退回用户钱包，随即被拿去开下一包。** 这是同一笔资金在池内反复周转，不能当作 92% 的“复购率”。看真实二级市场就更清楚：截至 2026 年 6 月，CC 累计 $635M 流水里，站内 P2P 成交只有 **$82.3 万**，eBay 上 CC 托管卡累计成交 **$340 万**；eBay 占 gacha 流水的比重从 2025 Q1 的 **1.23%** 掉到 2026 Q2 的 **0.10%**；按价值计，真正赎回到线下的卡值只占 **2.9%**。[4 Pillars](https://research.4pillars.io/en/research/collector-crypt-has-no-collectors)
+
+这种结构直接引发三个产品后果。
+
+1. **默认选项决定了用户构成。** Turbo 默认打开，用户就不会停下来浏览比价或凑套，平台优化的是“单位时间开包次数”，而非“收藏深度”。
+2. **GMV 不是需求指标。** 同一批卡和同一笔钱反复打转，GMV 可以做得很壮观，净留存却只有 6–10%。真正该盯的是单包净收入、赎回率与真实二级换手。
+3. **库存风险被藏进了“收入”数字里。** DefiLlama 的 revenue 虽然扣掉了回购，但**未扣卡片采购成本，也未扣评级与仓储成本**。5.8–10% 的 hold 只是“净留存”，并不等于净利；用户留走的卡，平台得掏真金白银补货。Phygitals 过去 30 日费用录得 **-$6.7 万**，就是回购支出高过开包收入的现成案例（DefiLlama，2026-12-07）。
+
+Courtyard 走的是另一条路线：不把 turbo 设成默认，主打**托管 + marketplace + 多品类**。2026 年 1 月 1 日至 11 月 23 日，Courtyard 共开出 **1,200 万包**，先后上线手表（3 月）、硬币（6 月）和球鞋（9 月）三个品类，还推出平台级 “bounty chase”（提前公示藏在高价包里的稀有卡）与年度 Unwrapped 回顾，意在补齐“收藏者循环”。[Courtyard](https://courtyard.io/blog/post/courtyard-unwrapped-2026)
+
+但数字同样冷酷：Courtyard 净收入从 5 月的 **$6.73M** 降到 11 月的 **$1.90M**，同期 30 日成交量仍有 **$40.2M**。**收藏者循环更健康，变现能力却明显更弱**，这是赛道里最典型的产品市场契合（PMF）与钱包体量错配。单包结构也印证了这一点：Courtyard 用 1,200 万包跑出约 **$43M** 的 2026 年净收入，单包净留存约 **$3.6**；CC 的 $250 和 $1,000 高价包占约 **80%** 交易量，单次开包净留存高出一个数量级。前者像“大众化彩票”，后者像“高客单赌场”。
+
+## 竞争格局：规模在 CC，注意力在分发层
+
+按当前 30 日净收入排序，赛道呈现典型的“一超一强、长尾极薄”格局。
+
+| 平台 | 链 | 模式 | 30d 净收入 | 融资/代币 | 分发 |
+|---|---|---|---:|---|---|
+| Collector Crypt | Solana/Base/Robinhood/Arbitrum | gacha + 即时回购 + marketplace | **$6.48M** | $1.9M 预售；$CARDS | Pump.fun、Jupiter、Solflare、Trust、OpenSea、Rarible |
+| Courtyard | Polygon | 托管 + marketplace + 多品类 packs | **$1.92M** | $37M（$7M 种子 + $30M A 轮） | 自有 App/Web、marketplace |
+| Gemint | — | gacha | $0.41M | — | — |
+| Gacha TCG | — | gacha（约 23% 留存） | $0.37M | — | — |
+| Beezie | Flow/Solana | 托管 + Claw 抽卡 | $0.25M | — | Brink's 托管 |
+| Phygitals | Solana | 托管 + gacha + Fanatics 店 | **-$0.07M** | 无 VC，自筹 | Fanatics Collect、创作者包 |
+
+数据：DefiLlama，2026-12-07；净收入已扣回购，未扣卡牌采购成本。
+
+CC 与 Courtyard 合计占据已披露头部收入约 **90%**，从第三名 Gemint 往下，单月收入全都不满 **$50 万**。这里没有“百花齐放”，现实是**供给严重过剩、需求高度集中**。
+
+CC 的护城河在于**规模 + 分发**：130,000 张已代币化卡牌，累计 **$16 亿**成交，4.5M 次开包与 2.2 万累计用户。但 2026 年 5 月日活只有约 **420**，前 5 个钱包包揽了 **50.4%** 的开包量。[Solana](https://solana.com/news/tokenized-cards-and-physical-collectibles) [4 Pillars](https://research.4pillars.io/en/research/collector-crypt-has-no-collectors) 这套盘子靠少数高频玩家加大量一次性用户撑起，算不上收藏者社区。
+
+Courtyard 的护城河在于**收藏者资产 + 多品类 + 无币**：12M 包、手表/硬币/球鞋，加上 $37M 融资和 Polygon 上的 marketplace。它的短板不在产品，而在于**需求端收缩**：5 月后月收入连续下台阶，暴露出纯 marketplace 模式在 crypto 熊市里缺少“再来一包”的成瘾回路。
+
+Phygitals 是另一个值得解剖的样本。它累计跑出 **$2.5 亿**成交、**10 万+** 张卡与 **52 万**件售出，借 Fanatics Collect 的店中店触达传统收藏者且不靠 VC；但 DefiLlama 30 日费用转负，证明**库存与回购风控**才是这门生意的生死线。[FinanceFeeds](https://financefeeds.com/how-phygitals-is-bringing-real-world-collectibles/)
+
+分布里其余项目（包括 Packly、Rip Station、GEMINT、YourGrails、Rafux、Cardz、Godpack 与 Clutch Packs 等）30 日收入均低于 **$50 万**，且多局限在单一品类或单一社区，暂不构成竞争变量。右下角那一簇高提及、低浏览的项目（Deadstock、BlockRips、Tilt Rips 和 Slabz），大概率由任务、积分或空投驱动，讨论热度并不等同于真实需求。
+
+## 分发战：钱包、市场与博彩 App 正在吞掉品类
+
+2026 年下半年赛道最大的变量，在于**分发方开始直接接入 gacha**，远比多开几家抽卡站关键。
+
+- **6 月**：Solflare Packs 上线，由 CC 供包，Solflare 宣称坐拥 400 万月活。
+- **10 月**：Pump.fun 接入 CC，单日即为 CC 带来约 **$140 万**收入。[KuCoin](https://www.kucoin.com/news/flash/collector-crypt-achieves-1-4-million-in-daily-revenue-driven-by-pump-fun-integration)
+- **11 月 25 日**：Trust Wallet 上线 CC 收藏包。同一天，Binance Wallet 通过 Renaiss 上线 Gacha 盲盒，支持实物卡链上确权，只是初期不支持赎回，且按地区和账户灰度放量。[ChainCatcher](https://www.chaincatcher.com/en/article/2307870)
+- **12 月 4 日**：OpenSea 上线由 CC 供包的 Pack Rips；同日 Rarible 在 Solana 重启，直接用 CC 的 Pokémon Gacha 打头阵。[Genfinity](https://genfinity.io/2026/12/04/rarible-tokenized-collectibles-impossible-solana-gacha-varible/)
+
+这条时间线指向很清楚：**CC 正在演变成“packs-as-a-service”**。钱包和市场掌控用户、支付与信任，CC 负责库存、定价与履约。走这条路，CC 能以最短路径做大规模，但整个赛道的 take rate 会被持续压薄：10 月还有 8.7% 的 hold，11 月已经跌到 **5.9%**。
+
+另一侧，主流与博彩 App 正从外部直接切入。
+
+- **Underdog Rips**：DFS 品牌 Underdog 的卡牌 rips，仅限美国 App 内使用，除 Nevada 外全州可用、加拿大不可用。平台实时披露赔率，开包后 24 小时不操作就按 FMV 自动卖回。11 月 24 日推出 2.0 “Rips Games”（Pack Pinball、Putt-Putt），把揭示环节进一步游戏化。[Underdog](https://help.underdogsports.com/en/articles/16597428-what-is-underdog-rips)
+- **OG.com Rips**：在线博彩平台 OG 推出的 rips，面向 18+ 美国合规用户。开包免 KYC，但提现和发货必须完成 KYC，赔率展示与回购窗口、社交分享一应俱全。[OG.com](https://og.com/learn/og-rips-how-to-get-started)
+- **Tilt Rips**：主打 iOS/Android App，直接按 “TCG Pack Opening” 品类获客。
+
+这就解释了为何 **Underdog Rips 的浏览量逼近 100 万**：它背靠一台自带支付与合规、直通运动受众的分发机器，本身并非单纯的 crypto 产品。**真正的竞争对手是钱包、市场和博彩 App，并非另一家 gacha 网站。**
+
+对 PM 的启示非常直接：如果正在做 gacha 创业，继续靠买 X 流量、做积分来堆长尾是最差的走法。出路只有三条：要么做别人的 supply（API/白标/库存），要么卡住一个分发入口（钱包、市场或垂类 App），要么深耕分发方做不了的重活（托管、评级、保险和定价指数）。
+
+## 风险与情景
+
+**监管风险排在第一位，绝非第四位。** 付费随机包 + 实物价值 + 即时现金回购，在大多数司法辖区都紧贴赌博或抽奖的法律红线。OG.com 与 Underdog 已经跑在“18+、州级可用性、赔率披露与 KYC 提现”的合规框架下；反观部分 crypto 原生站点，在首页公开宣传“无 KYC 提现”（如 BlockRips），在主流市场无异于现成靶子。一次州检察长执法或一次 App Store 下架，就足以让平台流量归零。
+
+**代币风险排在第二位。** $CARDS 现价 **$0.139**，市值 **$1.247 亿**、FDV **$2.741 亿**，较 10 月下旬 ATH **$0.3825** 回撤 **63.7%**，30 日跌 **39.1%**。11 月底刚经历一次约占流通盘 **6.7%** 的解锁；截至 6 月，仍有约 **72%** 供应处于归属期，解锁会一直持续到 2027 年 11 月。[ODaily](https://www.odaily.news/en/post/5214168) 更致命的是价值捕获：10 月快照里，过去 30 天用于回购 $CARDS 的资金约 **$10.6 万**，同期解锁市值却高达约 **$1,670 万**，相差超过 **150 倍**。[kkdemian](https://www.kkdemian.com/en/blog/physical-tcg-collector-crypt-courtyard-revenue-token-value-capture-en) 也就是说，代币价格交易的是“收入增速预期”，并不代表“现金流所有权”；收入一旦掉头，估值就会遭遇业绩与倍数双重压缩（即“戴维斯双杀”）。
+
+**需求质量风险排在第三位。** 420 日活与前 5 钱包包揽一半开包，配上 92% 回购、2.9% 价值赎回和 0.10% 的 eBay 占比，已经足以说明：这是一个由少数高频玩家撑起的循环，并不是真正的收藏者市场。牛市里能跑出惊人的 GMV，熊市里消失得只会更快。
+
+**库存与托管风险排在第四位。** 28,000 平方英尺的 Montana 金库、Brink's 以及 PSA/Alt/Fanatics 托管，构成了重资产、重运营的壁垒。但任何一次失窃、评级争议或保险拒赔，都是生存级打击。CC 的 CEO 自己都说过，跟风的 30 家平台里“可能有一半把库存放在衣柜里”——这既是竞争壁垒，也是整个行业的暗雷。
+
+| 情景 | 触发条件 | 赛道表现 | 赢家 |
+|---|---|---|---|
+| 牛市回归 | BTC 重回 $70K+，分发方放量 | 头部月流水回到 $250M+，但 take rate 压到 4–6% | 分发方 + 供应链 |
+| 基准（概率最高） | crypto 震荡，主流 App 缓慢放量 | 全赛道 30 日净收入 $7–10M，继续整合 | CC、Courtyard、3–5 家垂类 |
+| 监管/托管冲击 | 州级执法、App 下架、金库事故 | 收入腰斩，长尾出清，估值下杀 50%+ | 合规运营商、持牌平台 |
+
+## 结论
+
+链上 gacha 赛道在 2024–2026 年完成了“从 0 到 1”，证明实物卡牌既能 24/7 交易与即时回购，也能嵌进钱包和 marketplaces。但它距离“从 1 到 10”还差得很远：**需求偏赌性，供给属重资产，收入高度周期化，代币价值捕获偏弱**。
+
+下一阶段的胜负取决于以下四件事，而不是“谁的开包动画更炫”。
+
+1. **净留存，而非 GMV。** 必须按包 tier 拆解净收入、回购率与赎回率；92% 回购循环出来的流水没有估值意义。
+2. **真实二级市场。** 如果 P2P 换手和赎回率起不来，平台就永远只是“费率抽成器”，成不了“收藏品交易所”。
+3. **分发结构。** 钱包、市场与博彩 App 的入口价值高于自有站流量；CC 的 packs-as-a-service 方向没错，代价是 take rate 被长期压缩。
+4. **合规与库存风控。** 赔率披露、限额、KYC、地域限制、保险与托管，既是主流渠道的入场券，也是长尾平台最欠缺的底盘能力。
+
+**底线判断：** 未来 6–12 个月盯紧三个信号——CC 的 30 日净收入能否守住 **$5M** 并重回 **$8M** 以上；OpenSea、Trust Wallet 与 Binance 的 gacha 入口会不会披露可验证的交易量；Underdog 与 OG 能否把 rips 铺到更多州和品类。如果三件事同时落地，赛道会从“赌场”进化成“分发基础设施 + 收藏者层”；若只有第一件成立，行业就会收敛成一个小而集中的利基市场。
