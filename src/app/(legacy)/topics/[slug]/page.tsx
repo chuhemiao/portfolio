@@ -165,7 +165,7 @@ export async function renderPage(locale: Locale, slug: string) {
             <div className='grid gap-3 sm:grid-cols-2'>
               {relatedPosts.map((post, id) => (
                 <BlurFade key={post.slug} delay={BLUR_FADE_DELAY * 4 + id * 0.04}>
-                  <Link
+                  <a
                     href={getPostHref(post, locale)}
                     className='group block rounded border border-border bg-surface p-5 transition-all duration-300 hover:border-border-strong'>
                     <div className='flex items-start justify-between gap-3'>
@@ -187,7 +187,7 @@ export async function renderPage(locale: Locale, slug: string) {
                         year: 'numeric',
                       })}
                     </div>
-                  </Link>
+                  </a>
                 </BlurFade>
               ))}
             </div>

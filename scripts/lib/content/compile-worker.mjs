@@ -1,7 +1,5 @@
-import fs from 'node:fs/promises';
 import { parentPort } from 'node:worker_threads';
 
-import { artifactHtmlPath, artifactJsonPath } from './paths.mjs';
 import { compilePostFile } from './markdown.mjs';
 
 if (!parentPort) {
@@ -15,18 +13,12 @@ parentPort.on('message', async (job) => {
   }
 
   try {
-    const { html, toc } = await compilePostFile(job.filePath);
-
-    await Promise.all([
-      fs.writeFile(artifactHtmlPath(job.artifact), html, 'utf8'),
-      fs.writeFile(
-        artifactJsonPath(job.artifact),
-        JSON.stringify({ slug: job.slug, toc }),
-        'utf8'
-      )
-    ]);
-
-    parentPort.postMessage({ ok: true, id: job.id });
+    const { html, toc, wordCount, hasMermaid } = await compilePostFile(job.filePath);
+    parentPort.postMessage({
+      ok: true,
+      id: job.id,
+      data: { html, toc, wordCount, hasMermaid }
+    });
   } catch (error) {
     parentPort.postMessage({ ok: false, id: job.id, error: String(error?.stack || error) });
   }

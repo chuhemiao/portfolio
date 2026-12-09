@@ -1,19 +1,53 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Static export. Removing this turned all 14,615 prerendered pages into
-  // function candidates, and Vercel OOM'd while "Analyzing 14632 functions".
-  // Header rules live in vercel.json instead, because next.config headers()
-  // has no effect under `output: 'export'`.
-  output: 'export',
   distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {
     unoptimized: true,
   },
+  outputFileTracingExcludes: {
+    '*': [
+      './content/**',
+      './data/**',
+      './src/**',
+      './out/**',
+      './docs/**',
+      './scripts/**',
+      './public/assets/**',
+      './public/article/**',
+      './public/images/**',
+      './public/thoughts/**',
+      './public/research-logos/**',
+      './public/sitemaps/**',
+      './public/fonts/**',
+      './public/data/**',
+      './public/*.png',
+      './public/*.jpg',
+      './public/*.xml',
+      './public/*.txt',
+      './.generated/posts/**',
+      './.generated/cache-manifest.json',
+      './.generated/bstocks-study.json',
+      './.generated/dark-mode-preview/**',
+      './.git/**',
+    ],
+  },
+  outputFileTracingIncludes: {
+    '/[locale]/blog/[slug]': [
+      './.generated/content-pack.zst',
+      './.generated/content-pack.idx.json',
+      './.generated/blog-index.json',
+      './.generated/relations.json',
+      './.generated/topic-index.json',
+      './.generated/category-index.json',
+      './.generated/article-shells.json',
+      './.generated/article-library-reading.json',
+    ],
+    '/blog/[slug]': [
+      './.generated/legacy-redirects.json.gz',
+    ],
+  },
   experimental: {
-    // Content is precompiled into .generated, so each exported page is a cheap
-    // template render. Keep per-worker concurrency modest so CI runners with
-    // little memory stay well clear of OOM.
     staticGenerationMaxConcurrency: 4,
     staticGenerationMinPagesPerWorker: 50,
   },

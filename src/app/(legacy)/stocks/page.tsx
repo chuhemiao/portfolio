@@ -183,7 +183,7 @@ export async function renderPage(locale: Locale) {
         <StocksIssuers />
 
         <div className='border-b border-border py-8'>
-          <Link
+          <a
             href={articleHref(WRAPPER_SLUG[locale], locale)}
             className='flex items-center justify-between gap-4 rounded border border-border bg-surface px-5 py-4 transition-colors hover:border-border-strong'
           >
@@ -198,7 +198,7 @@ export async function renderPage(locale: Locale) {
               </span>
             </span>
             <ArrowUpRightIcon aria-hidden='true' className='size-4 shrink-0 text-subtle' />
-          </Link>
+          </a>
         </div>
 
         {/* ── 市场规模 ─────────────────────────────────────────── */}
@@ -280,7 +280,7 @@ export async function renderPage(locale: Locale) {
 
           {/* The AAPL case study is a single-instrument deep dive rather than an
               overview, so it reads as research. One line out to it instead. */}
-          <Link
+          <a
             href={articleHref(CASE_STUDY_SLUG[locale], locale)}
             className='mt-6 flex items-center justify-between gap-4 rounded border border-border bg-surface px-5 py-4 transition-colors hover:border-border-strong'
           >
@@ -293,7 +293,7 @@ export async function renderPage(locale: Locale) {
               <span className='ml-2 font-mono text-[11px] text-subtle'>{AAPL_CASE_STUDY.asOf}</span>
             </span>
             <ArrowUpRightIcon aria-hidden='true' className='size-4 shrink-0 text-subtle' />
-          </Link>
+          </a>
         </section>
 
         {/* ── 监管 + 观察信号 ──────────────────────────────────── */}

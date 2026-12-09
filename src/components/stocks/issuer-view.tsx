@@ -255,9 +255,9 @@ export function renderIssuerPage(slug: string, locale: Locale) {
                   </div>
                   <div className='mt-1 text-[13px] font-medium'>
                     {group.articleSlugs ? (
-                      <Link href={articleHref(group.articleSlugs[locale], locale)} className='text-brand'>
+                      <a href={articleHref(group.articleSlugs[locale], locale)} className='text-brand'>
                         {L(group.title)}
-                      </Link>
+                      </a>
                     ) : (
                       L(group.title)
                     )}

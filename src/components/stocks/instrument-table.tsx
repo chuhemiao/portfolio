@@ -291,9 +291,9 @@ export default function InstrumentTable({ issuerSlug }: { issuerSlug?: string })
                     ) : articleSlug === undefined ? (
                       pick(group.label, locale)
                     ) : (
-                      <Link href={articleHref(articleSlug, locale)} className='text-brand'>
+                      <a href={articleHref(articleSlug, locale)} className='text-brand'>
                         {pick(group.label, locale)}
-                      </Link>
+                      </a>
                     )}
                   </td>
                   <td className='tnum px-3.5 py-2.5 text-right font-mono text-[11.5px]'>

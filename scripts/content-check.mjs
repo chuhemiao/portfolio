@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { buildTranslationGroups, hashSource, toIndexMetadata, validateTranslationProvenance } from './lib/content/discovery.mjs';
+import { CACHE_MANIFEST_FILE } from './lib/content/paths.mjs';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const BLOG_CONTENT_DIR = path.join(CONTENT_DIR, 'blog');
@@ -89,19 +90,55 @@ function isValidDate(value) {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+function loadCachedFiles(fullScan) {
+  if (fullScan) return {};
+  try {
+    const manifest = JSON.parse(fs.readFileSync(CACHE_MANIFEST_FILE, 'utf8'));
+    return manifest?.files ?? {};
+  } catch {
+    return {};
+  }
+}
+
 function main() {
+  const fullScan = process.argv.includes('--full');
+  const cachedFiles = loadCachedFiles(fullScan);
   const files = getBlogMDXFiles();
   const errors = [];
   const slugToFile = new Map();
   const posts = [];
 
   for (const filePath of files) {
-    const relativePath = path.relative(process.cwd(), filePath);
-    const source = fs.readFileSync(filePath, 'utf-8');
-    const { data } = matter(source);
-    const metadata = data;
+    const relativePath = path.relative(process.cwd(), filePath).split(path.sep).join('/');
+    const st = fs.statSync(filePath);
+    const cached = cachedFiles[relativePath];
 
-    const slug = resolveSlug(filePath, metadata);
+    let slug;
+    let metadata;
+    let draft;
+    let sourceHash;
+
+    if (
+      cached &&
+      cached.mtimeMs === st.mtimeMs &&
+      cached.size === st.size &&
+      cached.meta &&
+      typeof cached.slug === 'string' &&
+      typeof cached.hash === 'string'
+    ) {
+      slug = cached.slug;
+      metadata = cached.meta;
+      draft = Boolean(cached.draft);
+      sourceHash = cached.hash;
+    } else {
+      const source = fs.readFileSync(filePath, 'utf-8');
+      const { data } = matter(source);
+      metadata = data;
+      slug = resolveSlug(filePath, metadata);
+      draft = isDraft(metadata, filePath);
+      sourceHash = hashSource(source);
+    }
+
     if (!slug) {
       errors.push(`${relativePath}: slug is empty`);
     } else if (slug.includes('/')) {
@@ -118,12 +155,16 @@ function main() {
     }
 
     try {
-      posts.push({ ...toIndexMetadata(metadata), slug, sourceHash: hashSource(source), draft: isDraft(metadata, filePath) });
+      const indexedMeta =
+        cached && cached.mtimeMs === st.mtimeMs && cached.size === st.size
+          ? metadata
+          : toIndexMetadata(metadata);
+      posts.push({ ...indexedMeta, slug, sourceHash, draft });
     } catch (error) {
       errors.push(`${relativePath}: ${error.message}`);
     }
 
-    if (isDraft(metadata, filePath)) {
+    if (draft) {
       continue;
     }
 
@@ -137,7 +178,6 @@ function main() {
     if (!isValidDate(metadata.publishedAt)) {
       errors.push(`${relativePath}: publishedAt must be YYYY-MM-DD`);
     }
-
   }
 
   try {

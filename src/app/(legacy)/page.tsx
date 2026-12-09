@@ -250,7 +250,7 @@ export async function renderPage(locale: Locale) {
             </div>
 
             {latestPosts.map((post) => (
-              <Link
+              <a
                 key={post.slug}
                 href={getPostHref(post, locale)}
                 className='idx-row grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[92px_minmax(0,1fr)_130px]'
@@ -262,7 +262,7 @@ export async function renderPage(locale: Locale) {
                 <div className='hidden font-mono text-[11px] tracking-[0.06em] text-muted-foreground sm:block'>
                   {post.metadata.category ? categoryLabel(post.metadata.category, locale) : '—'}
                 </div>
-              </Link>
+              </a>
             ))}
           </section>
 
@@ -323,7 +323,7 @@ export async function renderPage(locale: Locale) {
           </h2>
           <div className='grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4'>
             {FEATURED_RESEARCH.map((project) => (
-              <Link
+              <a
                 key={project.slug}
                 href={postBySlug.has(project.slug) ? getPostHref(postBySlug.get(project.slug)!, locale) : href(`/blog/${project.slug}`)}
                 className='block bg-background p-5 transition-colors hover:bg-surface-2'
@@ -338,7 +338,7 @@ export async function renderPage(locale: Locale) {
                 <p className='text-[13px] leading-[1.65] text-muted-foreground'>
                   {featuredDescriptions[project.name] ?? project.description}
                 </p>
-              </Link>
+              </a>
             ))}
           </div>
         </section>

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useI18n } from '@/components/locale-provider';
 import { useEffect, useMemo, useState } from 'react';
 import { PROJECTS, type ResearchProject } from '@/data/research-projects';
@@ -265,7 +264,7 @@ export default function ResearchClient({ postLinks }: { postLinks: Record<string
             const articleHref = postLinks[project.slug] ?? `/blog/${project.slug}`;
             const originalArticle = !articleHref.startsWith(`/${locale}/`);
             return (
-            <Link
+            <a
               key={project.slug}
               id={`project-${project.slug}`}
               href={articleHref}
@@ -291,7 +290,7 @@ export default function ResearchClient({ postLinks }: { postLinks: Record<string
                   </p>
                 )}
               </div>
-            </Link>
+            </a>
             );
           })}
         </div>

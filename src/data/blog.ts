@@ -1,22 +1,14 @@
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { pathToFileURL } from 'url';
 import { articleHref, normalizeLocale, type Locale } from '../lib/i18n';
 import { selectLocalizedPosts } from '../lib/post-locale-selection';
 
-// Where compiled content artifacts live.
-// NOTE: scripts/lib/content/paths.mjs carries the same resolution and must stay
-// in sync. On Vercel, .next/cache is the only directory restored between
-// builds, so artifacts live there and survive as an incremental cache.
 function resolveGeneratedDir(): string {
-  if (process.env.CONTENT_CACHE_DIR) {
+  if (process.env.NODE_ENV !== 'production' && process.env.CONTENT_CACHE_DIR) {
     return path.resolve(process.cwd(), process.env.CONTENT_CACHE_DIR);
   }
-
-  if (process.env.VERCEL) {
-    return path.join(process.cwd(), process.env.NEXT_DIST_DIR || '.next', 'cache', 'content');
-  }
-
   return path.join(process.cwd(), '.generated');
 }
 
@@ -25,7 +17,8 @@ const BLOG_INDEX_FILE = path.join(GENERATED_DIR, 'blog-index.json');
 const RELATIONS_FILE = path.join(GENERATED_DIR, 'relations.json');
 const TOPIC_INDEX_FILE = path.join(GENERATED_DIR, 'topic-index.json');
 const CATEGORY_INDEX_FILE = path.join(GENERATED_DIR, 'category-index.json');
-const POSTS_DIR = path.join(GENERATED_DIR, 'posts');
+const CONTENT_PACK_FILE = path.join(GENERATED_DIR, 'content-pack.zst');
+const CONTENT_PACK_INDEX_FILE = path.join(GENERATED_DIR, 'content-pack.idx.json');
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 
@@ -45,6 +38,8 @@ export type Metadata = {
   translationKey: string;
   sourceSlug: string;
   translations: Partial<Record<Locale, string>>;
+  wordCount?: number;
+  hasMermaid?: boolean;
 };
 
 export type TocItem = {
@@ -81,6 +76,8 @@ type BlogIndexEntry = {
   artifact: string;
   contentHash: string;
   sourcePath: string;
+  wordCount?: number;
+  hasMermaid?: boolean;
 };
 
 type BlogIndexFile = {
@@ -88,6 +85,13 @@ type BlogIndexFile = {
   generatedAt: string;
   count: number;
   posts: BlogIndexEntry[];
+};
+
+type PackIndexFile = {
+  version: number;
+  blockSize: number;
+  blocks: Array<[number, number]>;
+  entries: Record<string, [number, number, number, number, number]>;
 };
 
 type Relation = { posts: string[]; topics: string[] };
@@ -123,6 +127,8 @@ function toMetadata(entry: BlogIndexEntry): Metadata {
   if (entry.category !== undefined) metadata.category = entry.category;
   if (entry.image !== undefined) metadata.image = entry.image;
   if (entry.translationSlug !== undefined) metadata.translationSlug = entry.translationSlug;
+  if (entry.wordCount !== undefined) metadata.wordCount = entry.wordCount;
+  if (entry.hasMermaid !== undefined) metadata.hasMermaid = entry.hasMermaid;
 
   return metadata;
 }
@@ -147,9 +153,6 @@ function loadContentIndex(): ContentIndex {
 let contentIndex: ContentIndex | null = null;
 let contentIndexStamp = '';
 
-// The index is read once per process in production. In development it is
-// re-read whenever the compiler rewrites it, so `pnpm content:build` in a
-// second terminal shows up without restarting the dev server.
 function getContentIndex(): ContentIndex {
   if (isDevelopment) {
     const stamp = String(fs.statSync(BLOG_INDEX_FILE).mtimeMs);
@@ -173,14 +176,63 @@ function loadLazyJson<T>(filePath: string, label: string, holder: { value: T | n
 const relationsHolder: { value: Record<string, Relation> | null } = { value: null };
 const topicIndexHolder: { value: Record<string, string[]> | null } = { value: null };
 const categoryIndexHolder: { value: Record<string, string[]> | null } = { value: null };
+const packIndexHolder: { value: PackIndexFile | null } = { value: null };
+
+const BLOCK_CACHE_LIMIT = 32;
+const blockCache = new Map<number, Buffer>();
+let packFd: number | null = null;
+
+function getPackFd(): number {
+  if (packFd === null) {
+    packFd = fs.openSync(CONTENT_PACK_FILE, 'r');
+  }
+  return packFd;
+}
+
+function readPackBlock(blockIdx: number, packIndex: PackIndexFile): Buffer {
+  const cached = blockCache.get(blockIdx);
+  if (cached) {
+    blockCache.delete(blockIdx);
+    blockCache.set(blockIdx, cached);
+    return cached;
+  }
+
+  const [offset, length] = packIndex.blocks[blockIdx];
+  const compressed = Buffer.allocUnsafe(length);
+  fs.readSync(getPackFd(), compressed, 0, length, offset);
+  const decompressed = zlib.zstdDecompressSync(compressed);
+
+  blockCache.set(blockIdx, decompressed);
+  if (blockCache.size > BLOCK_CACHE_LIMIT) {
+    const oldest = blockCache.keys().next().value;
+    if (oldest !== undefined) blockCache.delete(oldest);
+  }
+  return decompressed;
+}
+
+export async function readCompiledPost(artifact: string): Promise<{ html: string; toc: TocItem[]; wordCount: number; hasMermaid: boolean } | null> {
+  const packIndex = loadLazyJson<PackIndexFile>(CONTENT_PACK_INDEX_FILE, 'content pack index', packIndexHolder);
+  const meta = packIndex.entries[artifact];
+  if (!meta) return null;
+
+  const [blockIdx, itemOffset, itemLen, wordCount, hasMermaidFlag] = meta;
+  const blockBuf = readPackBlock(blockIdx, packIndex);
+  const parsed = JSON.parse(blockBuf.subarray(itemOffset, itemOffset + itemLen).toString('utf8')) as {
+    html: string;
+    toc: TocItem[];
+  };
+  return {
+    html: parsed.html,
+    toc: parsed.toc,
+    wordCount,
+    hasMermaid: Boolean(hasMermaidFlag)
+  };
+}
 
 function normalizeSlug(slug: string): string {
   return slug.trim().replace(/^\/+|\/+$/g, '');
 }
 
-// Next hands `params.slug` back percent-encoded for non-ASCII routes, so a
-// literal lookup misses posts with e.g. a Chinese slug. Try the raw value
-// first: existing ASCII slugs never take the decode path.
 function lookupKey<T>(slug: string, map: Map<string, T>): T | undefined {
   const normalized = normalizeSlug(slug);
   const direct = map.get(normalized);
@@ -201,9 +253,7 @@ export function getPostMeta(slug: string): PostListItem | null {
   return lookupKey(slug, getContentIndex().itemBySlug) ?? null;
 }
 
-// Small bounded cache so `generateMetadata` and the page body never read the
-// same artifact twice, without holding every compiled post in memory.
-const POST_CACHE_LIMIT = 16;
+const POST_CACHE_LIMIT = 32;
 const postCache = new Map<string, ParsedPost>();
 
 function rememberPost(post: ParsedPost): ParsedPost {
@@ -216,13 +266,15 @@ function rememberPost(post: ParsedPost): ParsedPost {
 }
 
 async function compileFromSource(entry: BlogIndexEntry): Promise<ParsedPost> {
-  const compilerUrl = pathToFileURL(
-    path.join(process.cwd(), 'scripts/lib/content/markdown.mjs')
-  ).href;
-  const compiler = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ compilerUrl);
-  const { html, toc } = await compiler.compilePostFile(path.join(process.cwd(), entry.sourcePath));
-
-  return { source: html, metadata: toMetadata(entry), slug: entry.slug, toc };
+  const root = process.env.PWD || process.cwd();
+  const compilerPath = [root, 'scripts', 'lib', 'content', 'markdown.mjs'].join(path.sep);
+  const sourceFile = [root, ...entry.sourcePath.split('/')].join(path.sep);
+  const compiler = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ pathToFileURL(compilerPath).href);
+  const { html, toc, wordCount, hasMermaid } = await compiler.compilePostFile(sourceFile);
+  const metadata = toMetadata(entry);
+  metadata.wordCount = wordCount;
+  metadata.hasMermaid = hasMermaid;
+  return { source: html, metadata, slug: entry.slug, toc };
 }
 
 export async function getPost(slug: string): Promise<ParsedPost | null> {
@@ -234,8 +286,6 @@ export async function getPost(slug: string): Promise<ParsedPost | null> {
 
   const normalizedSlug = entry.slug;
 
-  // In development the MDX file is the source of truth so edits show up on
-  // reload; production builds always read the precompiled artifact.
   if (isDevelopment) {
     return compileFromSource(entry);
   }
@@ -243,18 +293,20 @@ export async function getPost(slug: string): Promise<ParsedPost | null> {
   const cached = postCache.get(normalizedSlug);
   if (cached) return cached;
 
-  const [html, artifactJson] = await Promise.all([
-    fs.promises.readFile(path.join(POSTS_DIR, `${entry.artifact}.html`), 'utf-8'),
-    fs.promises.readFile(path.join(POSTS_DIR, `${entry.artifact}.json`), 'utf-8')
-  ]);
+  const compiled = await readCompiledPost(entry.artifact);
+  if (!compiled) {
+    return null;
+  }
 
-  const { toc } = JSON.parse(artifactJson) as { slug: string; toc: TocItem[] };
+  const metadata = toMetadata(entry);
+  metadata.wordCount ??= compiled.wordCount;
+  metadata.hasMermaid ??= compiled.hasMermaid;
 
   return rememberPost({
-    source: html,
-    metadata: toMetadata(entry),
+    source: compiled.html,
+    metadata,
     slug: entry.slug,
-    toc
+    toc: compiled.toc
   });
 }
 
@@ -312,9 +364,6 @@ export function getLocalizedPosts(posts: PostListItem[], locale: Locale): PostLi
   return selectLocalizedPosts(posts, locale, getPostMeta);
 }
 
-// What the topic pages display. The topic index stores every language version,
-// so its raw length counts each article up to three times; this is the number a
-// reader in `locale` can actually open.
 export function getTopicPostCount(topicSlug: string, locale: Locale): number {
   return getLocalizedPosts(getPostsForTopic(topicSlug), locale).length;
 }

@@ -278,7 +278,7 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
               </div>
               {article ? (
                 <h3 className='mt-2.5 text-[19px] font-medium'>
-                  <Link href={articleHref(article[locale], locale)}>{L(group.title)}</Link>
+                  <a href={articleHref(article[locale], locale)}>{L(group.title)}</a>
                 </h3>
               ) : (
                 <div className='mt-2.5 font-mono text-[11.5px] text-subtle'>

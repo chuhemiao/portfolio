@@ -52,7 +52,7 @@
   pnpm sync:market-news # 刷新三个市场页的方程式新闻快照
   pnpm sync:pulse-cards --help # 查看已审核周报数据的重算用法
   pnpm typecheck     # TypeScript 检查
-  pnpm build         # 构建并校验静态导出 out/
+  pnpm build         # 构建并校验混合部署产物（882 静态页 + 7,605 篇按需 CDN 缓存文章）
   ```
 - bStocks 的候选行情导入和 Twelve Data 复权采集命令见[市场页实施记录](docs/plans/2026-11-20-market-dashboard-rollout.md#当前数据缺口与更新入口)。Twelve Data 采集使用环境变量 `TWELVE_DATA_API_KEY`，候选文件可先用 `pnpm sync:bstocks --underlying ./capture.json --dry-run` 校验。
 - **当前 Research 进度（2026-07-07）**：registry `2811` projects；candidate total `3815`，pending new candidates `381`；depth upgrade queue `0`；本轮最新 1000 篇 depth audit 全部 full-depth pass。注意 raw pending 中仍可能有已被 registry 覆盖的旧候选，新增前以 `generate-cmc-cgo-research-batch --list-only` / registry 过滤结果为准。
@@ -133,6 +133,8 @@
 
 > 记录每次重要对话的结论，保持最近 10 条，旧的删除。
 
+- **2026-12-09**：落地纯 Vercel 方案 A'（零 ISR 免费区域 CDN 缓存动态路由 + Node 24 原生 Zstd 单文件块打包 + 编译器快路径），构建与部署效率大幅提升且严格控制在 Vercel Pro `$20/月` 硬顶内。Phase 0–1 实现单次 AST 解析 + 条件 Shiki（97.9% 文章跳过语法高亮）、`(mtimeMs, size)` 统计快路径与 16 篇/块 Zstd 打包（`.generated/` 从 `432 MB / 15,216` 文件降至 `59 MB / 11` 文件，`content-pack.zst` 为 `36.2 MB`，暖编译 `0.31s`，`library:build` 幂等跳过）；Phase 2 移除 `output: 'export'`，将 `/[locale]/blog/[slug]` 与 `/blog/[slug]` 改为按需 Node.js Route Handler（`Vercel-CDN-Cache-Control: public, s-maxage=31536000, stale-while-revalidate=86400`，`$0` ISR 写入费），配合 `5.9 KB` `public/js/article-ui.js`、构建期提取的 `article-shells.json`（`50 KB`）与 `article-library-reading.json`（`5.9 KB`）以及静态页内文章链接改为 `<a href>` 消除 RSC 预取；`out/`（`2.21 GB / 26,169` 文件）清零，静态页从 `8,487` 降至 `882`（`next build` 零 Turbopack 警告、`~11s`），单篇 HTML 从 `~150 KB`（含 `.txt`）降至 `~49 KB`（冷渲染 `55ms` / 暖渲染 `~3ms`），函数包体积 `/[locale]/blog/[slug]` `49.50 MB`（62 文件）、`/blog/[slug]` `1.07 MB`（53 文件）。`7,605` 篇内容校验、`tsc --noEmit`、`eslint`、`next build`、`check-i18n`、HTTP 端到端烟测及 `407/407` 单元测试全部通过。
+
 - **2026-12-08**：新增「Hyperliquid 抗量子路线图：HYPE 持有者的时间风险，还是生态信任期权？」三语思考。核实全部 7 条去重外链（14 处引用，全部 HTTP 200，含 Hyperliquid 官方 X 公告、Hyperliquid Docs 27 名活跃验证者、Ethereum PQAI、Sui ML-DSA-65、Avalanche PoC 与 Bitcoin 2027-01 提案）及 `$HYPE`/`$BTC` 行情与估值算术（`$14.0B`/`$56.0B`/25.0% 流通/`4.0x`）；中文语气 12/13 项指标归零（破折号降至 `0.315/千字`、分号降至 `5.354/千字`，保留 3 处技术专名正当顿号枚举），独立三语复核修复英文 `pacing` 反转语义、日文 `2027年Q1以降 → より後` 严格晚于边界及三语 L42 还原「独有的量子风险」对比，落地 6 项细节润色后终审 `PASS`（三语 47/47/47 加粗、2 张表、14 条外链、0 日文密码学假友误译）。7,605 篇内容校验、`tsc --noEmit`、8,487 页构建与 `check-i18n`、403/403 单元测试及三语静态产物、RSS、`llms.txt` 校验全部通过。[三语复核](docs/reviews/2026-12-08-hyperliquid-post-quantum-roadmap/README.md)
 
 - **2026-12-07**：新增「链上 Gacha 卡牌赛道：产品、单位经济与分发深度研究」三语思考。直接调用 DefiLlama 实时协议净收入 API 核验全部 6 家平台 30 日数据与 CC/Courtyard 2026 年 5–11 月月度净收入，以 7 个月实测表替换不可渲染 `<chart>` 占位并移除重复图表占位，修复缺失散点图的悬空指向、补全 4 Pillars 2026 年 6 月 33 台机器时间口径并消除 ASCII `~` 删除线风险；中文语气 12/13 项指标归零（保留 17 处表格与专名/合规要件正当顿号枚举），独立三语复核修复日文 `買戻し窓口 → 買戻し期間` 假友误译、英文 `above $70K+/$250M+` 与 `above $8M` 边界不一致及中文表格逗号回退，落地 3 组润色后终审 `PASS`（三语 114/114/114 加粗、5 张表、19 条外链全对齐）。7,602 篇内容校验、`tsc --noEmit`、8,484 页构建与 `check-i18n`、403/403 单元测试及三语静态产物、RSS、`llms.txt` 校验全部通过。[三语复核](docs/reviews/2026-12-07-onchain-gacha-cards-deep-dive/README.md)
@@ -150,5 +152,3 @@
 - **2026-12-05**：新增 PQC 迁移 PANW 与 CRWD 对比三语思考。核实 8 条官方与财报来源（Quantum-Safe Security 2026-01-30 GA、PANW Q1 FY27 `$3.445B`/`$1.842B` FCF/CyberArk 并表、CRWD Q3 FY27 `$1.583B`/4:1 拆股/Falcon for IT、Ondo `PANWON`/`CRWDON`），全量复算拆股后估值（`31x` vs `47x` P/S、`90x` vs `160–170x` P/FCF）并统一 GA 与 11 月以来窗口；独立复核修复日文 4 处 `暗号資産` 假友误译、`通期フル連結四半期` 矛盾、漏译对比从句及英文 10 处 ASCII `~` 与亏损符号冗余。7,581 篇内容检查、8,463 页构建及三语分类、语言分组、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-05-pqc-panw-vs-crwd/README.md)
 
 - **2026-12-05**：新增密码学赛道（P=BQP 争议产业影响）三语思考。核实 7 条外链、Cloudflare 2027 提前计划、Coinbase Code Red/`$377B`、EO 14412 与英国 NCSC 期限及 MarketsandMarkets 市场规模；澄清 Anthropic `$83` IPO 价（+43.6%）与破发后六交易日 `+45.5%` 基准、对齐 LAES/ARQQ 30 日 `+103%/+56%` 表文口径，移除重复 `<chart>` 占位并以 `–`/`〜` 避免 GFM 删除线误解析；独立复核修复符号冗余、Shkreli 自称归属与 5 处日文直译。7,578 篇内容检查、8,460 页构建及三语分类、语言分组、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-05-cryptography-sector-pbqp/README.md)
-
-- **2026-12-05**：新增 P=BQP 深度研究三语思考（并记录“全部由模型直接翻译、不调用本地翻译服务”偏好）。核实 15 条外部来源与 12 月 5 日马斯克转发 Luke Hutchison 分析（校正快讯中量子采样经典模拟困难的表述），澄清 Chrome/Mozilla 12 月 3 日同日公告与小市值样本剔除 ZEC 口径，用两张原稿数据表替换不可渲染 `<chart>`/`<tokentable>` 占位；独立复核校正英文 `public key recovery` 误译与日文 `公開秘密鍵復元`/`誤価格`/`転載した` 等 9 项细节。7,575 篇内容检查、8,457 页构建及三语分类、语言分组、RSS 静态检查通过。[三语复核](docs/reviews/2026-12-05-p-equals-bqp/README.md)

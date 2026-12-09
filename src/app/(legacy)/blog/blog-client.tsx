@@ -2,7 +2,6 @@
 
 import type { Category, PostListItem } from '@/data/blog';
 import { TOPICS, localizedTopic } from '@/data/topics';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useCallback } from 'react';
 import { ArrowUpRightIcon, SearchIcon, XIcon } from 'lucide-react';
@@ -387,7 +386,7 @@ export default function BlogClient({ initialPosts, totalLocalizedCount }: { init
       {!waitingForFullIndex && paginatedPosts.length > 0 && (
         <div className='grid gap-px border border-border bg-border'>
           {paginatedPosts.map((post) => (
-            <Link
+            <a
               key={post.slug}
               href={articleHref(post.slug, post.metadata.language ?? "en")}
               className='block bg-background px-5 py-4 transition-colors hover:bg-surface-2'
@@ -419,7 +418,7 @@ export default function BlogClient({ initialPosts, totalLocalizedCount }: { init
                 </div>
                 <ArrowUpRightIcon aria-hidden='true' className='mt-0.5 size-3.5 shrink-0 text-subtle' />
               </div>
-            </Link>
+            </a>
           ))}
         </div>
       )}

@@ -37,8 +37,6 @@ function rehypeMermaid() {
   };
 }
 
-// Which images carry a light background, from scripts/classify-article-images.mjs.
-// Absent (or stale) the set is empty and images render untouched.
 function loadLightImages() {
   try {
     const file = path.resolve(import.meta.dirname, '../../../src/data/article-image-tone.json');
@@ -50,10 +48,6 @@ function loadLightImages() {
 
 const LIGHT_IMAGES = loadLightImages();
 
-// A white chart on a near-black page reads as an unframed slab, so mark the
-// light ones and let the stylesheet frame them. The pixels are never touched:
-// these are financial charts and inverting them would change what the colours
-// mean.
 function rehypeImageTone() {
   return (tree) => {
     function walk(node) {
@@ -97,23 +91,48 @@ function headingIds() {
 }
 
 function rehypeHeadingIds() {
-  return (tree) => {
+  return (tree, file) => {
     const nextId = headingIds();
+    const toc = [];
     function walk(node) {
-      if (node.type === 'element' && /^h[1-6]$/.test(node.tagName) && !node.properties?.id) {
-        node.properties = { ...node.properties, id: nextId(headingText(node)) };
+      if (node.type === 'element' && /^h[1-6]$/.test(node.tagName)) {
+        const text = headingText(node);
+        const id = node.properties?.id || nextId(text);
+        if (!node.properties?.id) {
+          node.properties = { ...node.properties, id };
+        }
+        toc.push({ id: String(id), text, level: Number(node.tagName[1]) });
       }
       for (const child of node.children ?? []) walk(child);
     }
     walk(tree);
+    file.data.toc = toc;
   };
 }
 
-let processor = null;
+const FENCED_CODE_RE = /(?:^|\n)[ \t]*(?:```|~~~)/;
 
-function getProcessor() {
-  if (!processor) {
-    processor = unified()
+let plainProcessor = null;
+let codeProcessor = null;
+
+function getPlainProcessor() {
+  if (!plainProcessor) {
+    plainProcessor = unified()
+      .use(remarkParse)
+      .use(remarkGfm)
+      .use(remarkRehype)
+      .use(rehypeHeadingIds)
+      .use(rehypeMermaid)
+      .use(rehypeImageTone)
+      .use(rehypeStringify)
+      .freeze();
+  }
+  return plainProcessor;
+}
+
+function getCodeProcessor() {
+  if (!codeProcessor) {
+    codeProcessor = unified()
       .use(remarkParse)
       .use(remarkGfm)
       .use(remarkRehype)
@@ -121,7 +140,6 @@ function getProcessor() {
       .use(rehypeMermaid)
       .use(rehypeImageTone)
       .use(rehypePrettyCode, {
-        // https://rehype-pretty.pages.dev/#usage
         theme: {
           light: 'min-light',
           dark: 'min-dark'
@@ -131,13 +149,33 @@ function getProcessor() {
       .use(rehypeStringify)
       .freeze();
   }
+  return codeProcessor;
+}
 
-  return processor;
+export function countHtmlWords(html) {
+  const text = html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z0-9#]+;/gi, ' ');
+  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) ?? []).length;
+  const latin = (text.replace(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, ' ').match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) ?? []).length;
+  return cjk + latin;
+}
+
+export async function compileMarkdown(markdown) {
+  const processor = FENCED_CODE_RE.test(markdown) ? getCodeProcessor() : getPlainProcessor();
+  const file = await processor.process(markdown);
+  const html = file.toString();
+  const toc = Array.isArray(file.data?.toc) ? file.data.toc : [];
+  const wordCount = countHtmlWords(html);
+  const hasMermaid = html.includes('class="mermaid"');
+  return { html, toc, wordCount, hasMermaid };
 }
 
 export async function markdownToHTML(markdown) {
-  const p = await getProcessor().process(markdown);
-  return p.toString();
+  const { html } = await compileMarkdown(markdown);
+  return html;
 }
 
 export function extractToc(markdown) {
@@ -158,6 +196,6 @@ export function extractToc(markdown) {
 export async function compilePostFile(filePath) {
   const source = await fs.readFile(filePath, 'utf8');
   const { content: rawContent, data } = matter(source);
-  const [html, toc] = [await markdownToHTML(rawContent), extractToc(rawContent)];
-  return { html, toc, data };
+  const { html, toc, wordCount, hasMermaid } = await compileMarkdown(rawContent);
+  return { html, toc, wordCount, hasMermaid, data };
 }

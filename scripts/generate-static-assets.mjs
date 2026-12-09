@@ -4,7 +4,12 @@ import path from 'node:path';
 import { LOCALES, articleHref, localizeHref } from '../src/lib/i18n.ts';
 import { instrumentRouteParams, issuerSlugsWithInstruments } from '../src/data/instruments.ts';
 import { loadTopics } from './lib/content/indexes.mjs';
-import { BLOG_INDEX_FILE, ROOT, TOPIC_INDEX_FILE } from './lib/content/paths.mjs';
+import {
+  ARTICLE_LIBRARY_READING_FILE,
+  BLOG_INDEX_FILE,
+  ROOT,
+  TOPIC_INDEX_FILE,
+} from './lib/content/paths.mjs';
 import { QUOTES_AS_OF } from '../src/data/instruments.ts';
 import { readCurrentLibrary } from './library/public-reader.mjs';
 import { RSS_ITEM_LIMIT } from './lib/feeds.mjs';
@@ -605,6 +610,43 @@ function renderOgSvg() {
 </svg>`;
 }
 
+function buildArticleLibraryReading(library) {
+  const keysByItemId = new Map();
+  for (const relation of library.relations) {
+    if (relation.entity_type !== 'article' || !relation.article_translation_key) continue;
+    const set = keysByItemId.get(relation.item_id) ?? new Set();
+    set.add(relation.article_translation_key);
+    keysByItemId.set(relation.item_id, set);
+  }
+  const byTranslationKey = {};
+  for (const item of library.items) {
+    if (!item.detail_enabled) continue;
+    const keys = keysByItemId.get(item.id);
+    if (!keys) continue;
+    const entry = {
+      slug: item.slug,
+      kind: item.kind,
+      locales: Object.fromEntries(
+        LOCALES.map((locale) => [
+          locale,
+          {
+            title: item.locales[locale]?.title ?? '',
+            reason: item.locales[locale]?.reasons?.[0]?.text ?? '',
+          },
+        ])
+      ),
+    };
+    for (const key of keys) {
+      const list = byTranslationKey[key] ?? [];
+      if (list.length < 6) {
+        list.push(entry);
+        byTranslationKey[key] = list;
+      }
+    }
+  }
+  return byTranslationKey;
+}
+
 async function main() {
   const started = Date.now();
   const [posts, topics, topicIndex, library] = await Promise.all([
@@ -626,6 +668,7 @@ async function main() {
     fs.writeFile(path.join(PUBLIC_DIR, 'robots.txt'), renderRobotsTxt(), 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'manifest.webmanifest'), renderManifest(), 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'og.svg'), renderOgSvg(), 'utf8'),
+    fs.writeFile(ARTICLE_LIBRARY_READING_FILE, JSON.stringify(buildArticleLibraryReading(library)), 'utf8'),
   ]);
 
   const elapsed = ((Date.now() - started) / 1000).toFixed(2);
