@@ -1,0 +1,305 @@
+{
+ "meta": {
+  "n_candidates": 44,
+  "n_rename": 21,
+  "n_cohesion": 22,
+  "n_colon": 1,
+  "n_iso3": 0,
+  "truncated": false
+ },
+ "rename": [
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 5,
+   "para": "WabiSabi 是 Wasabi Wallet 2.x 的协调式 CoinJoin 协议。它用 KVAC 匿名凭证和同态金额承诺，把 CoinJoin 从“固定面额”变成“任意金额”，在密码学层面切断了协调者对“哪个输入对应哪个输出”的直接映射。它目前是唯一仍有规模运行的 CoinJoin 实现，但 2026 年的运行结构极度畸形："
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 17,
+   "para": "WabiSabi 的核心创新在于去掉 Chaumian CoinJoin 的固定面额约束，同时改善隐私与区块空间效率，而非让链上分析失效。早期 Chaumian CoinJoin 要求所有参与者预先约定同一面额，这带来找零输出泄漏、区块空间膨胀，以及协调者能看出同一用户多输入关联这三个问题。WabiSabi 用“金额凭证”替代“等额票据”，让任意金额的输入和输出在同一轮中重组。WabiSabi 论文"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 25,
+   "para": "一轮完整流程按输入注册 → 连接确认 → 输出注册 → 签名 → blame round（可选）→ 广播推进。核心节点在 blame round，如果签名阶段有人掉线，成功的 Alice 会进入重试轮，捣乱者被排除。这让 DoS 变得昂贵，但也意味着一轮失败会留下多组输入集合和时间戳。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 38,
+   "para": "这套设计的边界很清楚，密码学切断的是“注册阶段的 Alice→Bob 映射”，并非链上交易的金额与时间关联。协调者仍然看到所有输入金额、所有输出金额和每个身份的出现时间，链上观察者同样能看到完整的输入输出集合。隐私来自“金额组合的歧义”，而不是“不可见的资金流”。这也是后面 8.6 匿名集的根源。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 53,
+   "para": "规模上，Wabisator 记录的历史累计成交量约 318,563.95 BTC，日均 870.39 BTC。11 月 1 日以来共跑出 4,223 轮、84,393 BTC 输入量，折合 2,143 BTC/日，是长期均值的 2.5 倍，并在 11 月 23 日单日创下 5,292.9 BTC 的纪录。12 月 5–9 日的日成交量在 12 月 8 日达到阶段高点，随后回落但仍高于 11 月前的水平："
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 80,
+   "para": "这张表里最值得盯住的还是三个比值，即 95% 的重试率、73% 的 remix 与 8.6 的匿名集，远比 84,393 BTC 的总量关键。它们共同说明，WabiSabi 的“成交量”主要来自同一批大额 UTXO 在少数几个协调者之间反复循环、用重复劳动换取边际隐私，而非 84,393 BTC 的新资金在寻找隐私。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 82,
+   "para": "这里需要区分清楚，blame round 是失败后的成功重试，不是失败轮本身。95% 说明首轮几乎总有人掉线，而不是 95% 的资金出了问题。输入越多，全员在线的概率越低，Kruw 把下限设到 100，等于把重试写进了流程。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 86,
+   "para": "Kruw 的 0% 费率是这个市场的均衡价格，谈不上促销。过去 5 天，Kruw 处理了 7,722.8 BTC 的轮次输入，协调者剩余只有 0.0627 BTC（约 $3,000，按 BTC $47,531 折算），抽成率约 0.08 个基点。同期矿工费是 0.1294 BTC（约 $6,150）。协调者的收入只有矿工费的一半，而且这还没有计算服务器与带宽，以及 Tor 出口和法律成本。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 90,
+   "para": "第一，协调者没有商业模式，只有运营者的风险偏好。 0% 费率 + 免费 remix 意味着越多人用、越亏钱。它能持续运行，靠的是意识形态、化名运营者的补贴或其它未公开的动机，和收入无关。GingerWallet 是唯一收 0.3% 的协调者，但 24 小时只有 2 轮 / 0.44 BTC。市场不愿意为“协调”付费，因为 Kruw 免费，而隐私又需要流动性集中。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 92,
+   "para": "第二，免费 remix 制造了自我循环的成交量。 用户可以把同一枚币反复送进轮次，直到 anonscore 达到目标，每次 remix 都计入成交量，但不代表新的资金进入。12 月样本的 73.4% remix 占比说明，真正的新增资金只有约 403 BTC/日（约 $19M/日），其余都是存量币的重复混合。用 84,393 BTC 去讲“采用度”会高估需求约 4 倍。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 98,
+   "para": "WabiSabi 最容易被误读的地方，是把“参与人数”当成“匿名集”。Kruw 的轮次平均有 205.5 个输入，但 Wabisator 口径的标准输出匿名集中位数只有 8.58，p10 只有 4.2。原因不复杂，链上金额是公开的，输出会被拆成 79 种标准面额（从 5,000 sats 到 1,374.38953472 BTC），每种面额的出现次数才是“看起来一样”的币数，大额轮次里真正同面额的输出可能只有个位数。Wasabi 文档"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 102,
+   "para": "Elliptic 声称已追踪 $389M / 6,330 BTC 的 Binance 失窃资金穿过 CoinJoin，并在 11 月 24 日看到单日 800 BTC 的峰值。Arkham 则把 Wasabi 的存款地址、取款地址和 labeled 实体并列展示，称 Wasabi 仍有 9,041.54 BTC 在混币状态、225,248 个 UTXO 未花费。Arkham 但 Arkham 的发布材料没有给出“存款→取款”匹配的准确率或误差率，这意味着“我们能追踪”目前是一个厂商声明，不是可复现的公开结果。反过来，Wasabi 的“组合爆炸”也没有经过独立第三方在不同轮次规模下的验证。双方都在用自己的度量讲故事。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 112,
+   "para": "更准确地说，WabiSabi 把“直接配对”变成了“需要额外信息的概率推断”。对普通用户，这足以打断常见的启发式；对 Lazarus 这种有整条洗钱链、愿意反复 remix 的对手，CoinJoin 充其量是减速带，算不上隐身衣。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 118,
+   "para": "对 Kruw 来说，这两件事的方向恰好相反，合规成本下降了，但个案风险上升了。它没有公司实体，既不收费也不向美国用户开放准入，但它是目前唯一有规模的协调者，也是执法机构最容易指向的单一节点。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 132,
+   "para": "这张时间表解释了为什么 2026 年的 WabiSabi 叙事从“隐私技术”变成了“洗钱基础设施”。Elliptic 的数据显示，Binance 失窃的 18,270 BTC 只是起点，真正进入 CoinJoin 的 BTC 主要来自 ETH、XRP、SOL 的跨链兑换（约 50% / 三分之一 / 11%，多经 THORChain）。6,330 BTC 穿过 CoinJoin，按同期 84,393 BTC 的轮次输入量算约占 7.5%，但考虑到 73% 是 remix，它占新增输入的比例可能接近三成。这是一个粗略估算，但方向很清楚，WabiSabi 的新增需求里，非法资金不是边角料。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 134,
+   "para": "Arkham 的口径更宽。Wasabi 与 Samourai Whirlpool 合计仍有 13,892.04 BTC（Wasabi 9,041.54 + Whirlpool 4,850.5）处于混币状态，按当前 BTC $47,531 折算约 $660M。Wasabi 过去 30 天流入 12,345 BTC、流出 11,810 BTC，累计 108,867 轮、225,248 个 UTXO。Arkham Whirlpool 在 30 天内录得 0 轮，说明 Samourai 的混币网络已经停摆，Wasabi 成了唯一还在运转的规模化 CoinJoin。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 136,
+   "para": "值得强调的是，Kruw 的“1.6% 区块空间”是运营者自述，没有公布测量窗口和算法。ZachXBT 的“Lazarus 是最大用户”是调查者指控，Kruw 没有确认，Arkham 的数据也没有把全部 CoinJoin 流量归给 Kruw。这些数字应该当作待验证的强信号，而不是已证事实。但在研判上，它们已经足够把 Kruw 的单点风险定价进去。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 140,
+   "para": "WabiSabi 是 CoinJoin 历史上的一次真实进步。它用匿名凭证和同态承诺解决了固定面额的结构性缺陷，让 100–400 个输入的大轮次在接近零费率下运行，并把协调者的作弊空间压到“不能偷、不能直接配对”。如果没有它，2026 年的 CoinJoin 可能已经和 Whirlpool 一起消失。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 142,
+   "para": "但 2026 年的 WabiSabi 也展示了隐私基础设施的一个悖论，即隐私需要大池子，大池子需要单点协调者，单点协调者又是执法和故障的单点。Kruw 以 0% 费率承载了 99.9% 的流动性，用 95% 的重试率和 73% 的 remix 换来了 8.6 的匿名集。它的最大“客户”被指是 Lazarus，而它的收入只有每天几百美元的找零。它更像一个由化名运营者、意识形态和非法现金流共同支撑的公共品，构不成可持续的商业模式。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 150,
+   "para": "研究者最该盯住四个比值，也就是 Kruw 份额与 blame 率，以及 remix 比例和新增输入占比，它们比“总成交量”更能说明问题。对政策制定者，FinCEN 的撤退并没有消除风险，只是把风险从“规则合规”转移到了“个案执法”。下一步大概率直接瞄准 Kruw，或者打向它依赖的基础设施（域名和托管，以及 Tor 出口与交易所入金），而非再出新规。对隐私用户，WabiSabi 仍然有用，但它是“降低可追溯性”的工具，不是“消除可追溯性”的保证，一轮 Kruw 的隐私边际收益，取决于你之后怎么花这笔钱。"
+  },
+  {
+   "type": "rename",
+   "file": "wabi-final-zh-CN.md",
+   "line": 152,
+   "para": "WabiSabi 的密码学是加分项，但 2026 年的它更像一个由单一化名协调者承载、被 Lazarus 现金流主导的公共品；真正的风险落在那个人和那条资金链上，而非协议本身。"
+  }
+ ],
+ "cohesion": [
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 17,
+   "prev_tail": "它目前是唯一仍有规模运行的 CoinJoin 实现，但 2026 年的运行结构极度畸形：",
+   "next_head": "WabiSabi 的核心创新在于去掉 Chaumian CoinJoin 的固定面额约束，同时改善隐私与区块空间效率，而非让链上分析失效"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 25,
+   "prev_tail": "WabiSabi 论文",
+   "next_head": "一轮完整流程按输入注册 → 连接确认 → 输出注册 → 签名 → blame round（可选）→ 广播推进"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 38,
+   "prev_tail": "这让 DoS 变得昂贵，但也意味着一轮失败会留下多组输入集合和时间戳",
+   "next_head": "这套设计的边界很清楚，密码学切断的是“注册阶段的 Alice→Bob 映射”，并非链上交易的金额与时间关联"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 53,
+   "prev_tail": "这也是后面 8.6 匿名集的根源",
+   "next_head": "规模上，Wabisator 记录的历史累计成交量约 318,563.95 BTC，日均 870.39 BTC"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 66,
+   "prev_tail": "12 月 5–9 日的日成交量在 12 月 8 日达到阶段高点，随后回落但仍高于 11 月前的水平：",
+   "next_head": "把 12 月 5–10 日的 500 轮拆开看，轮次的“体检报告”比总量更有信息量："
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 78,
+   "prev_tail": "把 12 月 5–10 日的 500 轮拆开看，轮次的“体检报告”比总量更有信息量：",
+   "next_head": "样本为 2026-12-05 06:43 至 2026-12-10 08:58 UTC 的 500 轮，按 Wabisator 轮次 API 计算"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 80,
+   "prev_tail": "金额为轮次输入量，包含 remix",
+   "next_head": "这张表里最值得盯住的还是三个比值，即 95% 的重试率、73% 的 remix 与 8.6 的匿名集，远比 84,393 BTC 的总量关键"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 82,
+   "prev_tail": "它们共同说明，WabiSabi 的“成交量”主要来自同一批大额 UTXO 在少数几个协调者之间反复循环、用重复劳动换取边际隐私，而非 84,393 BTC 的新资金在寻找隐私",
+   "next_head": "这里需要区分清楚，blame round 是失败后的成功重试，不是失败轮本身"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 86,
+   "prev_tail": "输入越多，全员在线的概率越低，Kruw 把下限设到 100，等于把重试写进了流程",
+   "next_head": "Kruw 的 0% 费率是这个市场的均衡价格，谈不上促销"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 90,
+   "prev_tail": "协调者的收入只有矿工费的一半，而且这还没有计算服务器与带宽，以及 Tor 出口和法律成本",
+   "next_head": "第一，协调者没有商业模式，只有运营者的风险偏好"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 92,
+   "prev_tail": "市场不愿意为“协调”付费，因为 Kruw 免费，而隐私又需要流动性集中",
+   "next_head": "第二，免费 remix 制造了自我循环的成交量"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 98,
+   "prev_tail": "用 84,393 BTC 去讲“采用度”会高估需求约 4 倍",
+   "next_head": "WabiSabi 最容易被误读的地方，是把“参与人数”当成“匿名集”"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 102,
+   "prev_tail": "Wasabi 文档",
+   "next_head": "Elliptic 声称已追踪 $389M / 6,330 BTC 的 Binance 失窃资金穿过 CoinJoin，并在 11 月 24 日看到单日 800 BTC 的峰值"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 112,
+   "prev_tail": "双方都在用自己的度量讲故事",
+   "next_head": "更准确地说，WabiSabi 把“直接配对”变成了“需要额外信息的概率推断”"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 118,
+   "prev_tail": "对 Lazarus 这种有整条洗钱链、愿意反复 remix 的对手，CoinJoin 充其量是减速带，算不上隐身衣",
+   "next_head": "对 Kruw 来说，这两件事的方向恰好相反，合规成本下降了，但个案风险上升了"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 132,
+   "prev_tail": "它没有公司实体，既不收费也不向美国用户开放准入，但它是目前唯一有规模的协调者，也是执法机构最容易指向的单一节点",
+   "next_head": "这张时间表解释了为什么 2026 年的 WabiSabi 叙事从“隐私技术”变成了“洗钱基础设施”"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 134,
+   "prev_tail": "这是一个粗略估算，但方向很清楚，WabiSabi 的新增需求里，非法资金不是边角料",
+   "next_head": "Arkham 的口径更宽"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 136,
+   "prev_tail": "Arkham Whirlpool 在 30 天内录得 0 轮，说明 Samourai 的混币网络已经停摆，Wasabi 成了唯一还在运转的规模化 CoinJoin",
+   "next_head": "值得强调的是，Kruw 的“1.6% 区块空间”是运营者自述，没有公布测量窗口和算法"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 140,
+   "prev_tail": "但在研判上，它们已经足够把 Kruw 的单点风险定价进去",
+   "next_head": "WabiSabi 是 CoinJoin 历史上的一次真实进步"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 142,
+   "prev_tail": "如果没有它，2026 年的 CoinJoin 可能已经和 Whirlpool 一起消失",
+   "next_head": "但 2026 年的 WabiSabi 也展示了隐私基础设施的一个悖论，即隐私需要大池子，大池子需要单点协调者，单点协调者又是执法和故障的单点"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 150,
+   "prev_tail": "它更像一个由化名运营者、意识形态和非法现金流共同支撑的公共品，构不成可持续的商业模式",
+   "next_head": "研究者最该盯住四个比值，也就是 Kruw 份额与 blame 率，以及 remix 比例和新增输入占比，它们比“总成交量”更能说明问题"
+  },
+  {
+   "type": "cohesion",
+   "file": "wabi-final-zh-CN.md",
+   "line": 152,
+   "prev_tail": "对隐私用户，WabiSabi 仍然有用，但它是“降低可追溯性”的工具，不是“消除可追溯性”的保证，一轮 Kruw 的隐私边际收益，取决于你之后怎么花这笔钱",
+   "next_head": "WabiSabi 的密码学是加分项，但 2026 年的它更像一个由单一化名协调者承载、被 Lazarus 现金流主导的公共品"
+  }
+ ],
+ "colon": [
+  {
+   "type": "colon",
+   "file": "wabi-final-zh-CN.md",
+   "line": 78,
+   "colon_before": "样本为 2026-12-05 06",
+   "colon_after": "43 至 2026-12-10 08:58 UTC 的 500 轮，按 Wabisator 轮次 API 计算；金额为轮",
+   "sentence": "样本为 2026-12-05 06:43 至 2026-12-10 08:58 UTC 的 500 轮，按 Wabisator 轮次 API 计算；金额为轮次输入量，包含 remix。"
+  }
+ ],
+ "iso3": []
+}

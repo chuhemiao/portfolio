@@ -1,0 +1,62 @@
+--- docs/reviews/2026-12-10-wabisabi-coinjoin-single-coordinator/baseline.en.md	2026-12-10 17:20:57
++++ /tmp/wabi-final-en.md	2026-12-10 17:26:45
+@@ -24,7 +24,7 @@
+ 
+ A full round progresses through input registration → connection confirmation → output registration → signing → blame round (optional) → broadcast. The critical pivot is the blame round: if someone drops out during signing, well-behaved Alices move into a retry round while the disrupter is banned. That makes DoS attacks costly, yet it also means **a failed round leaves multiple overlapping input sets and timestamps**.
+ 
+-Fee economics shifted fundamentally after v2.2.0. Coordinators **no longer charge coordination fees**; users pay only mining fees at a coordinator-set fee rate, while up to **10,000 sats/round** in leftover change goes to the coordinator. Default bounds sit at 50 sat/vB and a minimum of 21 inputs, though coordinators can tighten parameters—Kruw raised its range to **100** minimum and **392** maximum inputs. [Wasabi docs](https://docs.wasabiwallet.io/using-wasabi/CoinJoin.html)
++Fee economics shifted fundamentally after v2.2.0. Coordinators **no longer charge coordination fees**; users pay only mining fees at a coordinator-set fee rate, while up to **10,000 sats/round** in leftover change goes to the coordinator. Defaults cap fees at 50 sat/vB with a minimum of 21 inputs, though coordinators can tighten parameters—Kruw raised its range to **100** minimum and **392** maximum inputs. [Wasabi docs](https://docs.wasabiwallet.io/using-wasabi/CoinJoin.html)
+ 
+ | Phase | Client Action | Visible to Coordinator | Residual Leakage |
+ |---|---|---|---|
+@@ -39,7 +39,7 @@
+ 
+ ## Market Structure: From zkSNACKs to Kruw's Unipolar World
+ 
+-2024 was the watershed. zkSNACKs blocked U.S. users in April and shut down its coordinator on June 1 citing regulatory pressure. Wasabi Wallet stayed alive, forcing CoinJoin liquidity onto community coordinators. [zkSNACKs shutdown coverage](https://www.nobsbitcoin.com/zksnacks-to-suspend-its-coinjoin-coordination-service-on-june-1st/) Two years later, instead of multi-coordinator competition, the market collapsed into a zero-fee monopoly:
++2024 was the watershed. zkSNACKs blocked U.S. users in April and shut down its coordinator on June 1 citing regulatory pressure. Wasabi Wallet stayed alive, but CoinJoin liquidity was forced onto community coordinators. [zkSNACKs shutdown coverage](https://www.nobsbitcoin.com/zksnacks-to-suspend-its-coinjoin-coordination-service-on-june-1st/) Two years later, instead of multi-coordinator competition, the market collapsed into a zero-fee monopoly:
+ 
+ | Coordinator | Fee Structure | 24h Volume (BTC) | 24h Rounds | Share |
+ |---|---|---:|---:|---:|
+@@ -61,7 +61,7 @@
+ | 2026-12-06 | **917** | Short-term trough |
+ | 2026-12-07 | **1,254** | Rebound |
+ | 2026-12-08 | **2,247** | Local December peak |
+-| 2026-12-09 | **1,919** | Eased off high, still above pre-Nov avg |
++| 2026-12-09 | **1,919** | Eased off high, still above pre-Nov levels |
+ 
+ Breaking down 500 rounds from December 5–10 reveals a round health profile far more informative than headline volume:
+ 
+@@ -123,7 +123,7 @@
+ | 2024-06-01 | zkSNACKs shuts down coordination service | Liquidity vacuum; community coordinators step in |
+ | 2025-06 | U.S. Secret Service alert links Kruw.io to Lazarus and Bybit funds | Kruw enters law-enforcement spotlight |
+ | 2025-11 | Samourai founders sentenced to 5 years / 4 years | Precedent for developer / operator liability |
+-| 2026-10-05 | FinCEN withdraws mixer and unhosted-wallet rule proposals | Regulatory headwind eases on paper |
++| 2026-10-05 | FinCEN withdraws mixer and unhosted-wallet rule proposals | Rule-level compliance headwind turns to tailwind |
+ | 2026-10-29 | Binance hacked for 18,270 BTC ($6.4B total across assets) | Laundering demand surges |
+ | 2026-11 | Elliptic: $389M / 6,330 BTC through CoinJoin, peaking at 800 BTC/day | Kruw becomes primary funnel |
+ | 2026-11-17 | ZachXBT names Lazarus as Kruw's top user; Kruw cites 1.6% of blockspace | Reputational clash goes public |
+@@ -133,13 +133,13 @@
+ 
+ Arkham casts an even wider net. Combined mixing balances across Wasabi and Samourai Whirlpool still total **13,892.04 BTC** (9,041.54 BTC on Wasabi plus 4,850.5 BTC on Whirlpool), worth roughly **$660M** at $47,531/BTC. Over the past 30 days, Wasabi logged **12,345 BTC** in inflows and **11,810 BTC** in outflows, reaching **108,867 cumulative rounds** and **225,248 UTXOs**. [Arkham](https://x.com/arkham/status/2126251055025709391) Whirlpool recorded **0 rounds** in 30 days, confirming Samourai's network is defunct and leaving Wasabi as the last scaled CoinJoin network standing.
+ 
+-Caveats matter here. Kruw's "1.6% of blockspace" figure is an operator self-report with no disclosed measurement window or methodology. ZachXBT's claim that Lazarus is Kruw's largest user is an investigator's allegation that Kruw has not confirmed, and Arkham's figures do not attribute all CoinJoin traffic solely to Kruw. These numbers should be treated as **strong signals pending verification**, not established facts—yet analytically they are already sufficient to price in Kruw's single-point failure risk.
++Caveats matter here. Kruw's "1.6% of blockspace" figure is an operator self-report with no disclosed measurement window or methodology. ZachXBT's claim that Lazarus is Kruw's largest user is an investigator's allegation that Kruw has not confirmed, and Arkham's figures do not attribute all CoinJoin traffic solely to Kruw. These numbers should be treated as **strong signals pending verification**, not established facts—yet analytically they are already sufficient to price in Kruw's single-point risk.
+ 
+ ## Conclusion
+ 
+ WabiSabi represents a genuine step forward in CoinJoin design. Using anonymous credentials and homomorphic commitments, it eliminated the structural flaws of fixed denominations, enabled large 100–400 input rounds near zero fees, and narrowed coordinator misbehavior to "cannot steal, cannot directly pair." Without it, CoinJoin in 2026 might already have vanished alongside Whirlpool.
+ 
+-Yet 2026 WabiSabi also exposes a core paradox of privacy infrastructure: **privacy demands a deep liquidity pool, a deep pool concentrates into a single coordinator, and a single coordinator creates a single point of failure and enforcement**. Kruw absorbs 99.9% of liquidity at a 0% fee, trading a 95% retry rate and 73% remix ratio for an 8.6 anonymity set. Its largest "customer" is alleged to be Lazarus while its revenue amounts to a few hundred dollars a day in leftover sats. It functions less as a sustainable business than as a public good propped up by a pseudonymous operator, ideology, and illicit cash flows.
++Yet 2026 WabiSabi also exposes a core paradox of privacy infrastructure: **privacy demands a deep liquidity pool, a deep pool concentrates into a single coordinator, and a single coordinator creates a single point of failure and enforcement**. Kruw absorbs 99.9% of liquidity at a 0% fee, trading a 95% retry rate and 73% remix ratio for an 8.6 anonymity set. Its largest "customer" is alleged to be Lazarus while its revenue amounts to a few hundred dollars a day in leftover sats. It cannot stand as a sustainable business; it operates as a public good propped up by a pseudonymous operator, ideology, and illicit cash flows.
+ 
+ | Scenario | Trigger | Impact on WabiSabi |
+ |---|---|---|
+@@ -147,6 +147,6 @@
+ | Enforcement shock | Kruw seized, indicted, or shuts down voluntarily | 99.9% of coordination vanishes overnight; volume drops 70% to 90%; self-hosted coordinators fill gaps with sharply lower anonset |
+ | Regulatory re-escalation | New rules return or exchanges tighten CoinJoin deposit screening | Privacy premium rises; on-chain activity migrates to rails outside CoinJoin |
+ 
+-For researchers, four ratios matter far more than headline volume: **Kruw's share, blame rate, remix ratio, and new-input share**. For policymakers, FinCEN's retreat did not remove risk—it shifted risk from blanket rule compliance to targeted case enforcement; the next move will likely target Kruw or its underlying infrastructure (domains, hosting, Tor exits, and exchange on-ramps) rather than new rulemaking. For privacy users, WabiSabi remains useful, yet it is a tool for reducing traceability rather than a guarantee of erasing it; the marginal privacy gained from a Kruw round depends on how those coins are spent afterward.
++For researchers, four ratios matter far more than headline volume: **Kruw's share, blame rate, remix ratio, and new-input share**. For policymakers, FinCEN's retreat did not remove risk—it shifted risk from blanket rule compliance to targeted case enforcement; the next move will likely target Kruw or its underlying infrastructure (domains, hosting, Tor exits, and exchange deposit rails) rather than new rulemaking. For privacy users, WabiSabi remains useful, yet it is a tool for reducing traceability rather than a guarantee of erasing it; the marginal privacy gained from a Kruw round depends on how those coins are spent afterward.
+ 
+ **WabiSabi's cryptography is a genuine asset, yet in 2026 it looks more like a public good carried by a single pseudonymous coordinator and dominated by Lazarus cash flows; the real risk sits with that operator and that money trail, not the protocol itself.**
