@@ -1,0 +1,268 @@
+{
+  "reviewedLocalDate": "2026-12-13",
+  "submittedAttachmentSha256": "21ac849ca2455902b87db8e37460a3c16f5505e49649830c3ada6dba2c4fe3d1",
+  "baselineScope": "A reviewable Chinese copy of the user attachment broadens operationally specific abuse details to the risk and remediation level. English and Japanese baselines are fact-checked translations of the revised content.",
+  "sources": {
+    "ledgerMigration": "https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot",
+    "ledgerSelfCheck": "https://support.ledger.com/article/Do-I-have-a-Taproot-account-How-to-check",
+    "ledgerTag": "https://github.com/LedgerHQ/app-bitcoin/releases/tag/2.6.0",
+    "ledgerTagChangelog": "https://raw.githubusercontent.com/LedgerHQ/app-bitcoin/2.6.0/CHANGELOG.md",
+    "ledgerResponse": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november",
+    "ledgerAdditionalAppsCorroboration": "https://exchange.news/news/ledger-security-update-investigation-complete-ledger-os-fixes-kaspa-qtum-acre-babylon-core-hashi-solar-apps/",
+    "signatureStandard": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+    "taprootConsensus": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+    "tapscriptConsensus": "https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki"
+  },
+  "timeline": {
+    "robertClarkeFirstWarning": {
+      "source": "https://x.com/robertjfclarke/status/2131155113192329631",
+      "publicationUtcFromId": "2026-12-10T22:32:28.589000+00:00"
+    },
+    "ledgerInitialWarning": {
+      "source": "https://x.com/Ledger/status/2131323321278943706",
+      "publicationUtcFromId": "2026-12-11T09:40:52.522000+00:00"
+    },
+    "ledgerInvestigationUpdate": {
+      "source": "https://x.com/Ledger/status/2131432810787283039",
+      "publicationUtcFromId": "2026-12-11T16:55:56.855000+00:00"
+    },
+    "robertClarkeOrdinalUpdate": {
+      "source": "https://x.com/robertjfclarke/status/2131828558565638322",
+      "publicationUtcFromId": "2026-12-12T19:08:30.478000+00:00"
+    },
+    "secondsFirstPublicResponse": 40103.933,
+    "conformanceChangeMerged": "2026-10-19",
+    "bitcoinDeviceAppTaggedUtc": "2026-11-12T14:06:00Z",
+    "releaseVsDisclosure": "The GitHub tag and Ledger support establish a November release record, separate from the December notification. The dates do not establish what the vendor knew at the time."
+  },
+  "remediation": {
+    "deviceAppFixedVersion": "2.6.0",
+    "affectedAccountScope": "Manufacturer guidance treats the whole Taproot account as potentially at risk after a send from a bc1p address with an earlier app version. If the historic app version is unknown, follow the affected-account guidance.",
+    "notImpactedByBitcoinCase": [
+      "TRNG hardware",
+      "recovery phrase generation",
+      "consensus rules",
+      "Taproot receive-only accounts",
+      "native SegWit",
+      "nested SegWit",
+      "legacy accounts"
+    ],
+    "beforeAndAfter": [
+      "update device OS if required",
+      "update Bitcoin device app",
+      "migrate under Ledger instructions"
+    ],
+    "minimumDestination": "different user-owned unaffected account or native SegWit, not another address in the old Taproot account",
+    "originalNanoSBtcException": "Bitcoin app 2.6.0 unavailable; migrate to own native SegWit and retire old Taproot account.",
+    "additionalApps": [
+      "Kaspa",
+      "Qtum",
+      "Acre",
+      "Babylon Vault",
+      "Core",
+      "Hashi",
+      "Solar"
+    ],
+    "updatedOsModels": [
+      "Stax",
+      "Flex",
+      "Nano Gen5",
+      "Nano X",
+      "Nano S Plus"
+    ],
+    "originalNanoSAdditionalAppOs": "2.1.0",
+    "nonBtcAppScope": "OS update, reinstall impacted app. If the vendor deems migration needed, use a new post-update account.",
+    "ordinalsRunesScope": "Use a compatible wallet and an address generated with a new recovery phrase; handle these assets before ordinary BTC."
+  },
+  "aggregateExposureAndTransfers": {
+    "galaxy": {
+      "estimatedAddressCount": 51855,
+      "screenedPotentialExposureBtc": "1211",
+      "laterSuspiciousTransfers": 25,
+      "laterSuspiciousTransferBtc": "5.67",
+      "scope": "All types of signer, uncertain device and theft attribution, screening-method bound. Not observed loss.",
+      "source": "https://crypto.news/ledger-bitcoin-wallet-flaw-could-expose-over-1200-btc-galaxy-warns/"
+    },
+    "ledger": {
+      "preliminaryBtcAround": "1",
+      "scope": "Transactions fitting potential exploitation, not confirmed losses.",
+      "source": "https://x.com/Ledger/status/2131354207596744812"
+    },
+    "bitquery": {
+      "preWarningAddresses": 22,
+      "preWarningBtc": "1.19",
+      "windowStart": "2026-12-01",
+      "windowEnd": "2026-12-10",
+      "laterAddresses": 422,
+      "laterBtc": "2.03",
+      "strictLaterAddresses": 310,
+      "source": "https://www.bitquery.io/investigations/ledger-taproot-bitcoin-theft"
+    },
+    "clarke": {
+      "reportedNativeBtc": "11.5",
+      "floorPriceValueOfStolenOrdinalsAndRunesBtcAround": "22",
+      "preemptivelyMovedAssetsBtcAtLeast": "25",
+      "source": "https://x.com/robertjfclarke/status/2131828558565638322"
+    },
+    "overlap": "Account and transaction counts, aggregate BTC flows, floor-price valuations and preemptive migrations cannot be summed. No address lists or operational screening criteria are included."
+  },
+  "binanceCandleComparison": {
+    "venue": "Binance BTC/USDT spot and 5-minute candle open-time labels",
+    "candles": [
+      {
+        "openTimeUtc": "2026-12-06T06:00:00+00:00",
+        "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1796536800000&limit=1",
+        "fiveMinuteKline": [
+          1796536800000,
+          "43976.57000000",
+          "44019.63000000",
+          "43920.15000000",
+          "43947.56000000",
+          "107.22004000",
+          1796537099999,
+          "4713884.60703770",
+          19138,
+          "69.33255000",
+          "3048276.52875210",
+          "0"
+        ]
+      },
+      {
+        "openTimeUtc": "2026-12-13T04:00:00+00:00",
+        "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1797134400000&limit=1",
+        "fiveMinuteKline": [
+          1797134400000,
+          "47964.49000000",
+          "47974.98000000",
+          "47922.46000000",
+          "47948.18000000",
+          "47.32982000",
+          1797134699999,
+          "2269433.95839390",
+          5285,
+          "9.31989000",
+          "446920.18909540",
+          "0"
+        ]
+      }
+    ],
+    "percentageChangeOfCloses": "9.103167502359630432269732400",
+    "submittedComparisonReturnPct": "10.22085610200364298724954460",
+    "statedExposureToRoundedSupplyPct": "0.006018886679920477137176938370",
+    "roundedSupplyBtc": "20120000",
+    "sourceForRoundedSupply": "https://bitcoinprice.corgano.com/",
+    "submittedDec13LaterBarAtCheck": "The 07:00 UTC candle had not started at the 05:29 UTC verification run. The comparison uses an earlier complete 04:00 UTC candle.",
+    "submittedDec06StartBasis": "The 43,920 submitted USD reference is close to the 43,920.15 USDT low of the 06:00 candle. Use the close 43,947.56 USDT for a like-for-like comparison.",
+    "interpretation": "The two sampled marks and exposure-to-issuance ratio cannot attribute returns, determine maximum drawdown, or prove the absence of protocol-level sales."
+  },
+  "marketReports": {
+    "units": "million USD except percent and year; different commercial definitions and intervals",
+    "observations": [
+      {
+        "name": "Mordor Intelligence",
+        "value2026": "720",
+        "endYear": 2031,
+        "forecast": "2250",
+        "cagr": "25.59",
+        "source": "https://www.mordorintelligence.com/industry-reports/hardware-wallet-market"
+      },
+      {
+        "name": "IMARC",
+        "value2026": "696.3",
+        "endYear": 2034,
+        "forecast": "2648.3",
+        "cagr": "18.17",
+        "source": "https://www.imarcgroup.com/hardware-wallet-market",
+        "note": "The 2026 point is explicitly stated in the HTML description."
+      },
+      {
+        "name": "Research Nester",
+        "value2026": "826.2",
+        "endYear": 2035,
+        "forecast": "4767.2",
+        "cagr": "21.00",
+        "source": "https://www.researchnester.com/reports/cryptocurrency-hardware-wallet-market/8037"
+      },
+      {
+        "name": "Coherent Market Insights",
+        "value2026": "431",
+        "endYear": 2033,
+        "forecast": "1910",
+        "cagr": "23.70",
+        "source": "https://www.coherentmarketinsights.com/market-insight/hardware-wallet-market-5101"
+      },
+      {
+        "name": "Straits Research",
+        "value2026": "760",
+        "endYear": 2034,
+        "forecast": "4330",
+        "cagr": "24.33",
+        "source": "https://straitsresearch.com/report/hardware-wallet-market"
+      }
+    ],
+    "median2026UsdMillion": "720"
+  },
+  "vendorScale": {
+    "ledgerDatedLetter": {
+      "dated": "2026-11-30",
+      "soldDevicesMoreThan": 9000000,
+      "shareByAssetValueAbovePct": 20,
+      "source": "https://www.sec.gov/comments/S7-2026-35/s7202635-1168739-4152087.pdf"
+    },
+    "ledgerWebsiteMarketing": {
+      "soldDevicesAtLeast": 8000000,
+      "assetsProtectedClaimAbovePct": 30,
+      "source": "https://www.ledger.com/"
+    },
+    "trezor": {
+      "usersMoreThan": 2000000,
+      "selfFinanced": true,
+      "source": "https://trezor.io/"
+    },
+    "sourceScope": "Different dates and definitions. Self-reports do not yield unit market share, active devices or vendor ranking.",
+    "roundC2021": {
+      "sizeUsdMillion": 380,
+      "valuationUsdMillionMoreThan": 1500,
+      "source": "https://www.cite-gestion.com/users_uploads/news_news_document/60c3222ee6f6c.pdf"
+    },
+    "actualIpoStatusInSources": {
+      "JanuaryPressTargetUsdMillion": 4000,
+      "laterReport": "Paused in May; no completion inferred.",
+      "source": "https://www.coindesk.com/business/2026/05/13/crypto-wallet-provider-ledger-puts-u-s-ipo-plans-on-hold-due-to-market-conditions"
+    }
+  },
+  "otherCases": {
+    "coldcard": {
+      "firstReportedTheft": "2026-07-29",
+      "diagnosed": "2026-07-30",
+      "fixed": "2026-07-31",
+      "fixedBranches": 5,
+      "reportedBtcApprox": 1816,
+      "reportedUsdMillionApprox": 116,
+      "reportedAddressesMoreThan": 5200,
+      "manufacturer": "https://blog.coinkite.com/coldcard-postmortem-published/",
+      "report": "https://www.trmlabs.com/resources/blog/the-largest-hardware-wallet-exploit-of-2026-inside-the-usd-116-million-coldcard-hack"
+    },
+    "cryptobilis": {
+      "initialFlowsUsdMillion": 102,
+      "wallets": 335,
+      "chains": 6,
+      "frozenUsdtMillionApprox": 10,
+      "report": "https://www.bitquery.io/investigations/ledger-cryptobilis-hack",
+      "trezorConfirmedSafe5Units": 3,
+      "trezorReportedLosses": 0,
+      "trezorCutoff": "2026-11-12",
+      "trezor": "https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed"
+    },
+    "bitkey": {
+      "dateOfNotice": "2026-12-07",
+      "emailAddresses": 8708,
+      "scope": "AfterShip purchase/checkout contact data. No app, hardware, wallet or key incident reported.",
+      "report": "https://bitkey.world/blog/aftership-update"
+    }
+  },
+  "externalLinks": {
+    "200": 41,
+    "403": 5
+  }
+}

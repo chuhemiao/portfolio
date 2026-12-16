@@ -1,0 +1,80 @@
+--- docs/reviews/2026-12-15-hyperliquid-pq-slhauth-optionality/baseline.en.md	2026-12-15 17:17:02
++++ docs/reviews/2026-12-15-hyperliquid-pq-slhauth-optionality/.after.en.md	2026-12-15 17:22:08
+@@ -8,11 +8,11 @@
+ 
+ From a compliance standpoint, however, it does not hold up yet. There is no account-level enforcement policy, no official documentation or SDK support, no third-party audit, no custodial HSM/MPC integration, and no migration plan. Custodians holding HYPE today do not need it.
+ 
+-**This is a low-cost technical option, not an active compliance policy.** It adds points in an RFP narrative and scores zero in a control matrix. Only when "optional" becomes "mandatory for high-value actions" and integrates with custodial key infrastructure will it turn into a genuine compliance advantage.
++**This is a low-cost technical option, not an active compliance insurance policy.** It adds points in an RFP narrative and scores zero in a control matrix. Only when "optional" becomes "mandatory for high-value actions" and integrates with custodial key infrastructure will it turn into a genuine compliance advantage.
+ 
+ ---
+ 
+-## Fact Boundary: The Validator Found It Before Hyperliquid Ever Showcased It
++## Fact Boundary: Hyperliquid Never Showcased It—a Validator Found It First
+ 
+ Start with the timeline, because it separates a product launch from code pre-staging.
+ 
+@@ -20,7 +20,7 @@
+ |---|---|---|---|
+ | 12-04 07:45 | Hyperliquid Official X | Post-quantum migration named top priority; technical proposal in Q1 2027; testnet/mainnet to follow; no signature scheme specified | Official roadmap |
+ | 12-08 | Protocol data | Weekly protocol revenue hit $32.8M, an all-time high | Fundamental backdrop |
+-| 12-12 18:58 | Validator @janklimo | Optional `slhAuth` field found in node binary; `s`=7,856 B, `p`=32 B; matches SLH-DSA-128s | Third-party teardown |
++| 12-12 18:58 | Validator @janklimo | Optional `slhAuth` field found in node binary; s=7,856 B, p=32 B; matches SLH-DSA-128s | Third-party teardown |
+ | As of 12-15 | Official docs & SDK | No mention of `slhAuth` in Exchange API docs or the official Python SDK signing module | Not productized |
+ 
+ Hyperliquid's own tweet was remarkably restrained: it never claimed to be "already quantum-resistant," named no signature scheme, gave no testnet or mainnet dates, and included an anti-scam warning. [Hyperliquid Official](https://x.com/HyperliquidX/status/2128757622732197970) The party that actually surfaced technical specifics was a validator. [@janklimo](https://x.com/janklimo/status/2131826157574295601) That distinction matters: the team is managing expectations while the community amplifies them. Calling it "performative marketing" misses the mark—if anything, the team has been overly restrained—yet calling it a "compliance advantage" misses the mark too, because pre-staged code is not a compliance control.
+@@ -37,7 +37,7 @@
+ | SLH-DSA-128s | Hash-based | 7,856 B | 32 B | About 0.2 s (3.1 GHz CPU) | `slhAuth` |
+ | ML-DSA-65 | Lattice-based | 3,309 B | 1,952 B | Sub-millisecond | Choice of Sui and NEAR |
+ 
+-SLH-DSA is FIPS 205 (SPHINCS+), standardized by NIST in 2024. The `128s` parameter set optimizes for smaller signatures at the cost of slower signing; `128f` is faster, but balloons signatures to 17,088 bytes. [Open Quantum Safe](https://openquantumsafe.org/liboqs/algorithms/sig/slh-dsa.html) At 7,856 bytes per transaction, signature payload bandwidth alone scales as follows:
++SLH-DSA is FIPS 205 (SPHINCS+), standardized by NIST in 2024. The 128s parameter set optimizes for smaller signatures at the cost of slower signing; 128f is faster, but balloons signatures to 17,088 bytes. [Open Quantum Safe](https://openquantumsafe.org/liboqs/algorithms/sig/slh-dsa.html) At 7,856 bytes per transaction, signature payload bandwidth alone scales as follows:
+ 
+ | Action Throughput | PQ Signature Bandwidth Only | Equivalent ECDSA (65 B) |
+ |---|---:|---:|
+@@ -64,12 +64,12 @@
+ 
+ | Control Test | What Custodians Require | Hyperliquid Today | Verdict |
+ |---|---|---|---|
+-| Enforceable | Account-level policy requiring PQ for withdrawals, transfers, and agent auth, with ECDSA-only paths rejected on-chain | `slhAuth` is optional; no account-level policy exists | Fail |
++| Enforceable | Account-level policy requiring PQ for withdrawals, transfers, and agent auth, with ECDSA-only paths rejected on-chain | `slhAuth` is optional; no account-level policy is visible | Fail |
+ | Auditable | Official specification, third-party audit, and event logs | Absent from Exchange API docs and Python SDK; unaudited | Fail |
+ | Custodiable | HSM/MPC support, key ceremonies, and backup/recovery | SLH-DSA diverges from BitGo's ML-DSA MPC track; no custody integration announced | Fail |
+ | Migratable | Legacy account key rotation retaining address without exposing private keys | Native multisig preserves addresses, but all signers remain ECDSA; no PQ rotation docs | Fail |
+ 
+-Enforceability is the crux. If an attacker who steals an ECDSA private key can simply omit an optional field, that field is not a control—it is client-side self-restraint. A custodian's auditor will ask one question: "Can you prove this path cannot be bypassed?" Today the answer is no. Custodiability carries a second mismatch: SLH-DSA is a hash-based single-key signature whose threshold/MPC engineering is harder than lattice schemes; BitGo's PQ-MPC has already standardized on ML-DSA, and Anchorage is unlikely to rebuild an HSM key stack around one chain's optional field. HyperCore's native multisig preserves addresses, yet every signer remains ECDSA and therefore is not quantum-resistant. [TechFlow / Helius](https://www.techflowpost.com/en-US/article/36197/helius-2027)
++Enforceability is the crux. If an attacker who steals an ECDSA private key can simply omit an optional field, that field is not a control—it is client-side self-restraint. A custodian's auditor will ask one question: "Can you prove this path cannot be bypassed?" Today the answer is no. Custodiability carries a second mismatch: SLH-DSA is a hash-based single-key signature whose threshold/MPC engineering is harder than that of lattice schemes; BitGo's PQ-MPC has already chosen ML-DSA, and Anchorage is unlikely to rebuild an HSM key stack around one chain's optional field. HyperCore's native multisig preserves addresses, yet every signer remains ECDSA and therefore is not quantum-resistant. [TechFlow / Helius](https://www.techflowpost.com/en-US/article/36197/helius-2027)
+ 
+ Optionality does carry soft value. Putting "supports SLH-DSA post-quantum signatures" in a custodian RFP helps the sales narrative. Yet **RFP talking points and control matrices are two different things**—the former gets you onto a shortlist, while the latter gets you through an audit. Right now Hyperliquid has the former, not the latter.
+ 
+@@ -83,20 +83,20 @@
+ |---|---|---|---|
+ | Sui | ML-DSA-65 | Mainnet v145, activated Dec 8 | Optional; wallet support slated for Q1 2027 |
+ | Aptos | AIP-137 | Testnet activated Dec 10; governance vote through Dec 20 | Opt-in |
+-| NEAR | ML-DSA-65 | Supported since July 2026; Fireblocks completed PQ key rotation on a live account in Oct; validator checkpoints mandatory Feb 2027, hybrid signatures March 2027 | Phased enforcement |
++| NEAR | ML-DSA-65 | Supported since Jul 2026; Fireblocks completed PQ key rotation on a live account in Oct; validator checkpoints mandatory Feb 2027, hybrid signatures Mar 2027 | Phased enforcement |
+ | Hyperliquid | SLH-DSA-128s (`slhAuth`) | Node binary field spotted Dec 12; official proposal waits until Q1 2027 | Optional, undocumented |
+ 
+-Sui has already activated opt-in ML-DSA-65 on mainnet and plans to use SLH-DSA-128s inside Move contracts to protect high-value vaults—the exact same "action-level PQ" concept as Hyperliquid, except Sui is live with release notes and a wallet schedule. [Crypto.news](https://crypto.news/sui-activates-quantum-resistant-signatures-on-mainnet-with-protocol-145/) NEAR is further ahead still: ML-DSA-65 is live, Fireblocks has demonstrated PQ key rotation on a funded account, and mandatory validator checkpoints plus hybrid signatures are scheduled for early 2027. [TechFlow / Helius](https://www.techflowpost.com/en-US/article/36197/helius-2027) Aptos is on testnet and moving through governance. [Aptos roadmap](https://www.tradingview.com/news/coinmarketcal:c32515410094b:0-aptos-plans-to-add-opt-in-post-quantum-signatures-q4-2026/) Hyperliquid moved quickly to pre-stage code, but its productization sits in the middle of the pack.
++Sui has already activated opt-in ML-DSA-65 on mainnet and plans to use SLH-DSA-128s inside Move contracts to protect high-value vaults—the exact same "action-level PQ" concept as Hyperliquid, except Sui is live with release notes and a wallet schedule. [Crypto.news](https://crypto.news/sui-activates-quantum-resistant-signatures-on-mainnet-with-protocol-145/) NEAR is further ahead still: ML-DSA-65 is live, Fireblocks has demonstrated PQ key rotation on a live account, and mandatory validator checkpoints plus hybrid signatures are scheduled for early 2027. [TechFlow / Helius](https://www.techflowpost.com/en-US/article/36197/helius-2027) Aptos is on testnet and moving through governance. [Aptos roadmap](https://www.tradingview.com/news/coinmarketcal:c32515410094b:0-aptos-plans-to-add-opt-in-post-quantum-signatures-q4-2026/) Hyperliquid moved quickly to pre-stage code, but its productization sits in the middle of the pack.
+ 
+ Hyperliquid's real edge lies in architecture: a single signature scheme, no BLS aggregation, and full execution across 27 validators give it a smaller migration surface than Ethereum. That argument holds and genuinely lowers protocol-level switching costs. Still, an architectural advantage is not a compliance advantage. It lowers the cost for the chain to swap algorithms, not the cost for custodians to adopt them. Custodian adoption demands documentation, audits, HSM/MPC integration, and key rotation—none of which an optional field can substitute for.
+ 
+-## Verdict: An Option, Not a Policy
++## Verdict: An Option, Not an Insurance Policy
+ 
+ Back to the original question: this is neither a "compliance advantage" nor "pure posturing," but a low-cost option:
+ 
+ - **The premium is already paid**: pre-staged code and NIST standardization are in place, and both action-level scoping and the 120x cost math are clear.
+ - **None of the exercise conditions are met**: on-chain enforcement and third-party audits are absent, and custodial integration plus migration tooling are missing too.
+-- **For custodians**: an unexercised option does not enter the control matrix; custoding HYPE today does not require it.
++- **For custodians**: an unexercised option does not enter the control matrix; holding HYPE in custody today does not require it.
+ - **For Hyperliquid**: the option has value because if quantum timelines tighten suddenly, the protocol can switch "asset exits" to PQ without sacrificing HFT—not because it wins another custodian contract today.
+ 
+ Over the next 6–9 months, four milestones tell the whole story:
+@@ -108,4 +108,4 @@
+ 
+ If all four ship, Hyperliquid gains a rare "custody-grade cold exit" among perp DEXs and a real compliance selling point. If by mid-2027 it remains a field in the node binary absent from the docs, it is just a dormant code hook, the official narrative will move on, and no compliance advantage ever materializes.
+ 
+-**The bottom line as of 2026-12-15 is that this reads as a substantive technical roadmap signal rather than a compliance advantage sellable to custodians.** The code is real, compliance is a futures contract, optionality is not a moat, and enforceability is.
++**The bottom line as of 2026-12-15 is that this reads as a substantive technical roadmap signal rather than a compliance advantage sellable to custodians.** The code is real; compliance is a futures contract; optionality is not a moat—enforceability is.

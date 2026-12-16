@@ -1,0 +1,58 @@
+{
+  "slug": "hyperliquid-post-quantum-slhauth-optionality-compliance",
+  "checkedAt": "2026-12-15",
+  "category": "thoughts",
+  "localDuplicateCheck": {
+    "status": "clear",
+    "note": "Distinct from 2026-12-08 'hyperliquid-post-quantum-roadmap-hype-holders-trust-option' (which covered the Dec 4 roadmap announcement); this article analyzes validator @janklimo's Dec 12 discovery of optional node field slhAuth (SLH-DSA-128s), byte/throughput math, and institutional custody compliance controls."
+  },
+  "urls": [
+    { "label": "Hyperliquid Official X", "url": "https://x.com/HyperliquidX/status/2128757622732197970", "httpStatus": 200, "verdict": "reachable" },
+    { "label": "@janklimo X", "url": "https://x.com/janklimo/status/2131826157574295601", "httpStatus": 200, "verdict": "reachable" },
+    { "label": "Open Quantum Safe SLH-DSA", "url": "https://openquantumsafe.org/liboqs/algorithms/sig/slh-dsa.html", "httpStatus": 200, "verdict": "reachable", "note": "Confirms FIPS 205 SLH-DSA-128s (7,856 B sig, 32 B pk) and SLH-DSA-128f (17,088 B sig)." },
+    { "label": "Hyperliquid Exchange API Docs", "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint", "httpStatus": 200, "verdict": "reachable", "note": "Verified zero occurrences of slhAuth as of 2026-12-15." },
+    { "label": "Hyperliquid Python SDK signing.py", "url": "https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/master/hyperliquid/utils/signing.py", "httpStatus": 200, "verdict": "reachable", "note": "Verified zero occurrences of slhAuth in raw signing.py as of 2026-12-15." },
+    { "label": "Hyperliquid Homepage", "url": "https://hyperliquid.xyz/", "httpStatus": 200, "verdict": "reachable" },
+    { "label": "NIST 2025 SPHINCS+ Slides", "url": "https://csrc.nist.gov/csrc/media/presentations/2025/sphincs-smaller-parameter-sets/sphincs-dang_2.2.pdf", "httpStatus": 200, "verdict": "reachable" },
+    { "label": "BitGo HYPE Custody Press Release", "url": "https://www.bitgo.com/press/bitgo-launches-institutional-staking-and-expanded-custody-support-for-hyperliquid-hype/", "httpStatus": 200, "verdict": "reachable" },
+    { "label": "Grayscale HYPG", "url": "https://etfs.grayscale.com/hypg", "httpStatus": 429, "verdict": "challenge-gated-preserved", "note": "Returns Vercel Security Checkpoint to non-browser fetch; preserved verbatim as cited source." },
+    { "label": "TradingView / NewsBTC Grayscale BitGo", "url": "https://www.tradingview.com/news/newsbtc:fa4a2941d094b:0-grayscale-adds-bitgo-to-hyperliquid-staking-etf-custody-setup/", "httpStatus": 200, "verdict": "reachable" },
+    { "label": "BitGo & Silence Laboratories PQ MPC", "url": "https://investors.bitgo.com/news/news-details/2026/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian/default.aspx", "httpStatus": 403, "verdict": "challenge-gated-preserved", "note": "Cloudflare challenge on automated fetch; independently corroborated ML-DSA (FIPS 204) MPC simulation via web search." },
+    { "label": "Anchorage Digital PQC Strategy", "url": "https://www.anchorage.com/press-room/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy", "httpStatus": 200, "verdict": "reachable", "note": "Directly verified verbatim: benchmarking 'all four NIST-finalized post-quantum signature algorithms' and 'Turnstile' ZK migration mechanism." },
+    { "label": "TechFlow / Helius", "url": "https://www.techflowpost.com/en-US/article/36197/helius-2027", "httpStatus": 403, "verdict": "challenge-gated-preserved", "note": "Cloudflare challenge on automated fetch; NEAR ML-DSA-65 / Fireblocks mainnet key rotation independently corroborated via web search." },
+    { "label": "Crypto.news Sui Protocol 145", "url": "https://crypto.news/sui-activates-quantum-resistant-signatures-on-mainnet-with-protocol-145/", "httpStatus": 200, "verdict": "reachable", "note": "Corroborates Dec 8-9 Sui mainnet protocol 145 opt-in ML-DSA-65 activation and planned SLH-DSA vaults." },
+    { "label": "TradingView / CoinMarketCal Aptos PQ", "url": "https://www.tradingview.com/news/coinmarketcal:c32515410094b:0-aptos-plans-to-add-opt-in-post-quantum-signatures-q4-2026/", "httpStatus": 200, "verdict": "reachable", "note": "Corroborates Aptos AIP-137 opt-in PQ testnet activation and Dec governance vote." }
+  ],
+  "corroboratedFacts": [
+    { "topic": "Hyperliquid weekly protocol revenue", "finding": "Corroborated DefiLlama ATH weekly protocol revenue of $32.8M for the week ending Dec 6, 2026 (reported Dec 7-8)." },
+    { "topic": "Hyperliquid slhAuth field", "finding": "Corroborated optional slhAuth field matching NIST FIPS 205 SLH-DSA-128s (7,856 B sig, 32 B pk) scoped to low-frequency high-value actions, absent from official Exchange API docs and Python SDK signing.py as of 2026-12-15." },
+    { "topic": "BitGo & Anchorage PQC roadmaps", "finding": "Corroborated BitGo + Silence Laboratories regulated custodian ML-DSA (FIPS 204) MPC simulation, and Anchorage Digital HSM crypto-agility benchmarking all four NIST-finalized signature algorithms plus Post-Quantum Turnstile." },
+    { "topic": "Peer L1 PQ progress", "finding": "Corroborated Sui mainnet v145 ML-DSA-65 opt-in (Dec 8), Aptos AIP-137 testnet & Dec governance vote, and NEAR ML-DSA-65 + Fireblocks live mainnet key rotation." }
+  ],
+  "arithmeticChecks": [
+    { "expression": "7856 / 65", "computed": "120.86x", "draftValue": "约 120 倍", "status": "pass" },
+    { "expression": "644740090 / 3.1e9", "computed": "0.208 s", "draftValue": "约 0.2 秒/签名", "status": "pass" },
+    { "expression": "1 / 0.208", "computed": "4.81 sig/s (~5 sig/s)", "draftValue": "5 签/秒", "status": "pass" },
+    { "expression": "5 * 20 / 5 * 38", "computed": "100 / 190 orders/s", "draftValue": "100–190 笔/秒", "status": "pass" },
+    { "expression": "1000 * 7856 B", "computed": "7.856 MB/s (62.85 Mbps)", "draftValue": "7.86 MB/s（约 63 Mbps）", "status": "pass" },
+    { "expression": "10000 * 7856 B", "computed": "78.56 MB/s (628.48 Mbps)", "draftValue": "78.6 MB/s（约 628 Mbps）", "status": "pass" },
+    { "expression": "200000 * 7856 B", "computed": "1.5712 GB/s", "draftValue": "1.57 GB/s", "status": "pass" },
+    { "expression": "1000 / 10000 / 200000 * 65 B", "computed": "65 KB/s / 650 KB/s / 13 MB/s", "draftValue": "65 KB/s / 650 KB/s / 13 MB/s", "status": "pass" },
+    { "expression": "200000 * 0.07", "computed": "14,000 orders/block", "draftValue": "约 1.4 万笔", "status": "pass" },
+    { "expression": "14000 * 7856 B", "computed": "109.984 MB", "draftValue": "110 MB", "status": "pass" }
+  ],
+  "editorialRefinements": [
+    {
+      "location": "H1 title",
+      "baseline": "# Hyperliquid 抗量子签名 - “可选性”能成为合规优势吗",
+      "refined": "Hyperliquid 抗量子签名：“可选性”能成为合规优势吗",
+      "reason": "Normalizes title delimiter from spaced hyphen to full-width colon matching site conventions."
+    },
+    {
+      "location": "Final line",
+      "baseline": "**底线判断.** 以 2026-12-15 为界……",
+      "refined": "**底线判断是以 2026-12-15 为界，它更像“有技术含量的路线图信号”，而不是“可卖给托管方的合规优势”。**",
+      "reason": "Fixes stray ASCII period inside bold label and aligns closing emphasis across all three languages."
+    }
+  ]
+}

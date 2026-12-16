@@ -1,0 +1,500 @@
+{
+  "meta": {
+    "n_candidates": 51,
+    "n_rename": 26,
+    "n_cohesion": 25,
+    "n_colon": 0,
+    "n_iso3": 0,
+    "truncated": false
+  },
+  "rename": [
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 5,
+      "para": "Ledger 的旧版 Bitcoin 设备应用在生成 Schnorr 签名使用的一次性秘密值（nonce）时存在偏置。曾用早于 2.6.0 的版本从 Taproot（bc1p）地址支出的用户，应把整个 Taproot 账户视为可能有风险。 比特币共识、Taproot 验证规则和助记词生成不受本次缺陷影响。只收款的 Taproot 账户及原生 SegWit、嵌套 SegWit、Legacy 账户也不在这份 Bitcoin 通告的迁移范围内。Ledger 随后确认同一 SDK 问题还影响另外 7 个设备应用。 Ledger 安全通告 · Ledger 调查更新",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "设备应用、验证规则与恢复短语为不同对象。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 7,
+      "para": "Bitcoin 应用 2.6.0 在 11 月 12 日已有发布记录。到了 12 月 11 日，Ledger 才公开提醒曾用旧版签名的用户迁移。更新保护后续签名，过去签过的账户仍要按通告处置。披露质量同样影响用户安全。一份通告应交代受影响的软件和操作、更新后的剩余风险，以及资金该如何迁移。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "更新、新旧签名风险、披露字段都各自命名。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 9,
+      "para": "五份商业报告估计，2026 年全球硬件钱包市场约为 4.31 亿至 8.26 亿美元。Ledger 在 11 月 30 日的 SEC 意见函中称已售出逾 900 万台设备，Trezor 官网称服务逾 200 万名用户。2026 年的 Coldcard、CryptoBilis 和 Ledger SDK 事件分别暴露了生成种子、分发设备和签名三个环节的问题。选设备时，还要看这三步和恢复流程能否验证。 Ledger 致 SEC 的意见函 · Trezor 公司信息",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "市场规模、设备销量、用户规模、不同环节事件各自定义。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 15,
+      "para": "12 月 10 日约 22:32 UTC，Satflow 联合创始人 Robert Clarke 披露多名 Ledger 用户的 Taproot 地址出现异常支出，并称同一助记词下的其他地址未见同类迹象。Ledger 于 12 月 11 日 09:40 UTC 首次公开确认，相隔约 11 小时。同日 16:55 UTC，Ledger 宣布调查完成且修复可用，当时是北京时间 12 月 12 日 00:55。这次更新列出的另外七个应用是 Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi 和 Solar。Ledger 为 Stax、Flex、Nano Gen5、Nano X、Nano S Plus 五款设备公布了 OS 更新。原版 Nano S 可在 OS 2.1.0 安装这七款应用的修复。 研究者警告 · Ledger 首次公告 · 调查更新与型号版本",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "警告、确认、结案、地区时间及 OS 更新分别陈述。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 17,
+      "para": "Ledger 将根因定位在 设备 SDK 的随机数转换接口。安全元件的真随机数发生器（TRNG）提供的随机性，在映射到签名所需范围时引入偏置。同一密钥多次使用后，受影响的签名可能危及私钥。厂商确认硬件 TRNG 本身和生成恢复短语所用的随机性均不受影响。这个结论针对本次缺陷。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "随机源、转换接口和签名密钥无同一实体换称。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 21,
+      "para": "补丁无法改变此前生成的签名。 Ledger 建议符合条件的用户先把 Bitcoin 应用升到 2.6.0 或之后受支持的版本，再把资金迁入用新助记词生成的钱包。官方把用户自有且未受影响的不同账户或原生 SegWit（bc1q）账户列为最低可采取的方案。仅切换同一个 Taproot 账户的下一收款地址，不符合迁移指引。原版 Nano S 装不了 Bitcoin 应用 2.6.0，应按其单独指引把 Taproot 余额迁到自有的 bc1q 账户，迁移后停用原 Taproot 账户。 Ledger 迁移指引 · 如何核对账户与设备应用版本",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "新钱包、不同账户和设备例外各有不同处置指向。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 23,
+      "para": "曝光量、疑似盗转与主动迁移采用不同口径。 Galaxy Research 按其覆盖多种硬件和软件签名器的筛选方法，估计 51,855 个地址涉及最多 1,211 BTC 的潜在敞口。链上无法从这个总量判断有多少确定由 Ledger 签名。Galaxy 随后识别出符合可疑模式的 25 笔转账、5.67 BTC。Ledger 的初报约为 1 BTC，指符合潜在利用特征的交易。Bitquery 在 12 月 1–10 日识别出 22 个地址、1.19 BTC，警告后另记录 422 个地址、2.03 BTC，更严格的统计为 310 个地址。各自样本可能重叠，链上流出也可能包含持有人迁移。 Galaxy 估算的报道 · 后续统计 · Bitquery 统计",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "不同机构的暴露与流出样本各自归因。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 27,
+      "para": "同期行情只提供背景。 Binance BTC/USDT 现货在标为 12 月 6 日 06:00 UTC 和 12 月 13 日 04:00 UTC 的 5 分钟 K 线分别收于 43,947.56 USDT 和 47,948.18 USDT，两点相差约 9.1%。以约 2,012 万枚发行量为分母，1,211 BTC 约为 0.006%。这支持把事件作为局部托管风险观察。跨越公告前后的两点报价不足以判断期间有无抛售，也不能识别公告对价格的影响。 起点 K 线 · 终点 K 线",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "报价变化与发行占比是两个背景指标。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 33,
+      "para": "公开解释要告诉读者签名出错的具体位置。这四层各有相应的维护者和修复路径。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "标准验证与维护层的分析保持一个口径。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 61,
+      "para": "比特币社区没有单一发言人，可由熟悉协议的人交代标准和验证规则，再由厂商公布受影响的产品范围与修复，链上研究方独立说明各自的测算范围。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "协议、产品与链上测算是独立职责。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 63,
+      "para": "统一命名。 写清厂商、产品版本、组件、原因和用户受影响的操作。本例可用「Ledger Bitcoin 应用早于 2.6.0，签名 nonce 偏置，曾用旧版从 Taproot 地址支出的账户应迁移」。英文标题可采用同一字段顺序，例如「Nonce Bias in Ledger Bitcoin App Before 2.6.0 Affects Taproot Accounts Used to Send Funds」。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "标题、组件、原因与影响字段分别呈现。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 65,
+      "para": "24 小时内先发事实表。 事实表列六栏，覆盖受影响的产品版本、操作和账户类型，再交代未涉及的范围、用户当下的操作与更新后尚有的风险。Ledger 从研究者公开警告到回应约 11 小时。第一版标题如果同时写明设备应用版本和曾支出的 bc1p 账户，可以减少后续纠偏。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "字段、公开警告和标题均有对象限定。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 67,
+      "para": "让不同角色独立核对。 BIP 作者和 Bitcoin Core 贡献者能解释签名与共识层。Galaxy、Bitquery、SlowMist、TRM 等可以核对链上统计，竞争钱包厂商也可提供技术核验。用各方所掌握的证据约束判断，避免把澄清写成厂商背书。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "研究与厂商核查是不同角色的工作。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 69,
+      "para": "给安全补丁正确归类。 涉及私钥可能泄露的修复，应面向用户发布安全通告，交代已生成签名是否有风险。原稿提出 24 小时初报、72 小时初步复盘、7 天技术报告、30 天迁移进度。这是一套建议节奏，本次披露速度可以按这些节点逐项核对。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "修复、初报、复盘、技术报告和迁移进度语义分明。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 71,
+      "para": "公开可审计的签名基线。 机构可共同资助签名和熵源审计。厂商应提供 BIP-340 一致性测试与独立审计结论，说明随机数映射和故障防护的验证范围。可复现构建、签名固件、软件物料清单（SBOM）及供应链证明，也应纳入评估。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "签名审计、熵源、固件与供应链凭据是不同验证项。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 73,
+      "para": "评估纠偏效果。 统计主流标题的协议误归因比例、错误标题到更正的时间和受影响用户迁移比例。第三项在可用分母不足时应明确列为待统计。用这三个指标追踪实际纠偏，受害者不应成为品牌攻防的一部分。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "下文按数字顺序沿用三个指标的定义。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 86,
+      "para": "五家商业机构对 2026 年全球硬件钱包市场的估算介于 4.31 亿至 8.26 亿美元，中位数 7.20 亿美元。远期预测的终点从 2031 至 2035 年不等，预测规模 19.1 亿至 47.67 亿美元，公布的复合年增长率约 18.2% 至 25.6%。这里按各家的市场口径原样列出估计，机构定义和期间不同。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "观察年、预测终点、规模和增长率不混用。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 98,
+      "para": "Ledger 和 Trezor 的公开规模用不同单位。 Ledger 官网列有 800 万台以上的设备销售数据及其「保护逾 30% 加密资产」口径。Ledger 在 2026 年 11 月 30 日的 SEC 意见函中自报售出 逾 900 万台，并称保护的资产价值占全球 逾 20%。两份估计未披露一致的计算分母。Trezor 自报 逾 200 万名用户，并称一直自筹资金。累计销售设备和用户人数不能用来计算份额或销量排名。 Ledger 官网 · Ledger 致 SEC 的意见函 · Trezor 公司信息",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "分别叙述厂商官网、意见函、设备及用户口径。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 117,
+      "para": "前三起事件分别触及种子生成、设备分发与初始化、交易签名。Bitkey 的物流数据泄露列作对照，因为客户数据暴露也会提高钓鱼风险。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "前三个生命周期节点和数据事件分开陈述。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 130,
+      "para": "Ledger 这次的教训在签名环节，种子生成正常也无法覆盖后续签名缺陷。开源固件有利于审查，芯片能降低某些物理攻击风险。生成、分发、签名及恢复各需自己的控制措施。不同厂商和设计的设备配合独立生成的密钥，可在多签方案中降低共因失效风险。多签仍需要运维人员保管策略和备份。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "安全元件、开源和多签各有风险范围。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 136,
+      "para": "先确认所持资产、可接受的设备故障和恢复条件。对多数自行保管资产的用户，可优先核查种子生成、渠道、签名实现及恢复操作。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "持有资产、故障模型与安全操作范围不同。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 151,
+      "para": "组合方案要验证恢复。 熟悉多签运维的人可用至少两家厂商的独立设计设备组成 2-of-3 多签，分开保管设备与备份，并检查单一地点失效后的恢复路径。以比特币为主要用途时，可比较 Coldcard、Passport、Jade 和 BitBox。多链可查 Ledger、Trezor 和 Keystone，QR 离线签名可查 Keystone 或 NGRAVE，NFC 移动使用可看 Tangem，继承流程可评估 Bitkey 或多签。是否适用取决于支持的资产、设备兼容性以及由谁执行恢复。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "设备组合、备份与恢复约束都保留其含义。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 153,
+      "para": "机构采购还应核对可验证性。 合同可约定 SBOM、签名固件、可复现构建、披露时限、既往事故记录及保险覆盖范围。安全元件的等级与 SDK 代码、设备渠道和披露时效的评估分别进行。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "多条采购验收项并列，没有把同一规范换称。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 169,
+      "para": "这次事故的责任在 Ledger 的设备签名实现。 Taproot 验证规则和 BIP-340 签名规范保持原状。对受影响用户来说，11 月可用的修复和 12 月的风险通告间隔近一个月。补丁说明如果不指出旧签名风险，用户只做更新就可能漏掉迁移步骤。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "产品签名和协议验证分别定义，修复及通告保持原词。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 171,
+      "para": "统一归因字段、尽早给出事实表、由不同角色核验，再公布补丁分类、审计范围和迁移进度。这样可以明确产品责任，也能让用户核对何时需要行动。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "与其交代目标相对应的操作字段彼此独立。"
+    },
+    {
+      "type": "rename",
+      "file": "final.zh-CN.md",
+      "line": 173,
+      "para": "Coldcard、CryptoBilis 和 Ledger SDK 的共同教训是，密钥生命周期需要分别验证。用户的资产由种子、设备来源、签名和恢复共同保护。选型时，将每一步做成可核验且可演练的流程，才能判断自己是否承受得起单台设备或一家厂商的失效。",
+      "label": "0组",
+      "confidence": "高",
+      "reason": "四个独立保护环节各保有原名。"
+    }
+  ],
+  "cohesion": [
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 7,
+      "prev_tail": "Ledger 安全通告 · Ledger 调查更新",
+      "next_head": "Bitcoin 应用 2.6.0 在 11 月 12 日已有发布记录",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "上段截取的尾句只剩来源名称，不能根据两句独立判断衔接。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 9,
+      "prev_tail": "一份通告应交代受影响的软件和操作、更新后的剩余风险，以及资金该如何迁移",
+      "next_head": "五份商业报告估计，2026 年全球硬件钱包市场约为 4.31 亿至 8.26 亿美元",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从通告撰写转到行业市场规模。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 15,
+      "prev_tail": "Ledger 致 SEC 的意见函 · Trezor 公司信息",
+      "next_head": "12 月 10 日约 22:32 UTC，Satflow 联合创始人 Robert Clarke 披露多名 Ledger 用户的 Taproot 地址出现异常支出，并称同一助记词下的其他地址未见同类迹象",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "上段截取的尾句只剩来源名称，不能根据两句独立判断衔接。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 17,
+      "prev_tail": "研究者警告 · Ledger 首次公告 · 调查更新与型号版本",
+      "next_head": "Ledger 将根因定位在 设备 SDK 的随机数转换接口",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "上段截取的尾句只剩来源名称，不能根据两句独立判断衔接。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 21,
+      "prev_tail": "这个结论针对本次缺陷",
+      "next_head": "补丁无法改变此前生成的签名",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "风险确认后的签名处置承接根因说明。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 23,
+      "prev_tail": "Ledger 迁移指引 · 如何核对账户与设备应用版本",
+      "next_head": "曝光量、疑似盗转与主动迁移采用不同口径",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "上段截取的尾句只剩来源名称，不能根据两句独立判断衔接。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 27,
+      "prev_tail": "Galaxy 估算的报道 · 后续统计 · Bitquery 统计",
+      "next_head": "同期行情只提供背景",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "上段截取的尾句只剩来源名称，不能根据两句独立判断衔接。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 33,
+      "prev_tail": "起点 K 线 · 终点 K 线",
+      "next_head": "公开解释要告诉读者签名出错的具体位置",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "上段截取的尾句只剩来源名称，不能根据两句独立判断衔接。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 61,
+      "prev_tail": "这四层各有相应的维护者和修复路径",
+      "next_head": "比特币社区没有单一发言人，可由熟悉协议的人交代标准和验证规则，再由厂商公布受影响的产品范围与修复，链上研究方独立说明各自的测算范围",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从四层的维护职责转到如何按角色发声。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 63,
+      "prev_tail": "比特币社区没有单一发言人，可由熟悉协议的人交代标准和验证规则，再由厂商公布受影响的产品范围与修复，链上研究方独立说明各自的测算范围",
+      "next_head": "统一命名",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "继续说明同一归因机制的命名。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 65,
+      "prev_tail": "英文标题可采用同一字段顺序，例如「Nonce Bias in Ledger Bitcoin App Before 2.6.0 Affects Taproot Accounts Used to Send Funds」",
+      "next_head": "24 小时内先发事实表",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从标题命名的内容扩展为六栏事实表。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 67,
+      "prev_tail": "第一版标题如果同时写明设备应用版本和曾支出的 bc1p 账户，可以减少后续纠偏",
+      "next_head": "让不同角色独立核对",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "事实表口径需要独立核对。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 69,
+      "prev_tail": "用各方所掌握的证据约束判断，避免把澄清写成厂商背书",
+      "next_head": "给安全补丁正确归类",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "核对职责随后落实到补丁分类。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 71,
+      "prev_tail": "这是一套建议节奏，本次披露速度可以按这些节点逐项核对",
+      "next_head": "公开可审计的签名基线",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "处理通告时限后进入日常可审计的技术基线。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 73,
+      "prev_tail": "可复现构建、签名固件、软件物料清单（SBOM）及供应链证明，也应纳入评估",
+      "next_head": "评估纠偏效果",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "从供应链证据改谈纠偏统计，仍在治理范围。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 86,
+      "prev_tail": "用这三个指标追踪实际纠偏，受害者不应成为品牌攻防的一部分",
+      "next_head": "五家商业机构对 2026 年全球硬件钱包市场的估算介于 4.31 亿至 8.26 亿美元，中位数 7.20 亿美元",
+      "label": "有关但转换突然",
+      "confidence": "中",
+      "reason": "由传播效果转入产业统计。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 98,
+      "prev_tail": "这里按各家的市场口径原样列出估计，机构定义和期间不同",
+      "next_head": "Ledger 和 Trezor 的公开规模用不同单位",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "市场口径之后说明品牌规模的统计单位。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 117,
+      "prev_tail": "Ledger 官网 · Ledger 致 SEC 的意见函 · Trezor 公司信息",
+      "next_head": "前三起事件分别触及种子生成、设备分发与初始化、交易签名",
+      "label": "无法判断",
+      "confidence": "低",
+      "reason": "上段截取的尾句只剩来源名称，不能根据两句独立判断衔接。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 130,
+      "prev_tail": "Bitkey 的物流数据泄露列作对照，因为客户数据暴露也会提高钓鱼风险",
+      "next_head": "Ledger 这次的教训在签名环节，种子生成正常也无法覆盖后续签名缺陷",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从四起事件的分层写到签名及种子的边界。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 136,
+      "prev_tail": "多签仍需要运维人员保管策略和备份",
+      "next_head": "先确认所持资产、可接受的设备故障和恢复条件",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从多签和组合控制接到威胁模型。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 151,
+      "prev_tail": "对多数自行保管资产的用户，可优先核查种子生成、渠道、签名实现及恢复操作",
+      "next_head": "组合方案要验证恢复",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "继续展开用户如何准备设备和恢复组合。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 153,
+      "prev_tail": "是否适用取决于支持的资产、设备兼容性以及由谁执行恢复",
+      "next_head": "机构采购还应核对可验证性",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从自托管恢复需要推进到机构采购的验证要求。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 169,
+      "prev_tail": "安全元件的等级与 SDK 代码、设备渠道和披露时效的评估分别进行",
+      "next_head": "这次事故的责任在 Ledger 的设备签名实现",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "在结论用本例复核上一段的安全元件与 SDK 边界。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 171,
+      "prev_tail": "补丁说明如果不指出旧签名风险，用户只做更新就可能漏掉迁移步骤",
+      "next_head": "统一归因字段、尽早给出事实表、由不同角色核验，再公布补丁分类、审计范围和迁移进度",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从通告修复和迁移缺口接到治理动作。"
+    },
+    {
+      "type": "cohesion",
+      "file": "final.zh-CN.md",
+      "line": 173,
+      "prev_tail": "这样可以明确产品责任，也能让用户核对何时需要行动",
+      "next_head": "Coldcard、CryptoBilis 和 Ledger SDK 的共同教训是，密钥生命周期需要分别验证",
+      "label": "明确承接",
+      "confidence": "高",
+      "reason": "从责任归因到整条生命周期的控制要求。"
+    }
+  ],
+  "colon": [],
+  "iso3": []
+}

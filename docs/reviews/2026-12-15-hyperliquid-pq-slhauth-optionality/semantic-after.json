@@ -1,0 +1,212 @@
+{
+ "meta": {
+  "n_candidates": 30,
+  "n_rename": 14,
+  "n_cohesion": 16,
+  "n_colon": 0,
+  "n_iso3": 0,
+  "truncated": false
+ },
+ "rename": [
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 5,
+   "para": "先把事实摆正，消息并非出自 Hyperliquid 官方推文，源自 Hyperliquid 验证者 jan.hl（@janklimo）在 12 月 12 日拆解节点软件时发现的可选字段 slhAuth。官方 12 月 4 日的口径仍是“抗量子迁移是最高优先级，技术提案要到 2027 年 Q1”。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 7,
+   "para": "技术上它确实存在。slhAuth 携带的签名 7,856 字节、公钥 32 字节，参数与 SLH-DSA-128s 完全吻合，体积约为普通 ECDSA 签名的 120 倍。按参考实现约 0.2 秒/签名 计算，即便每批 20 笔订单一签，单个签名器也只能覆盖约 100 笔/秒。这就是为什么它只能被限定在提现、转账和 agent 授权这类低频高价值动作上。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 9,
+   "para": "不过在合规层面它还不成立。目前既没有账户级强制策略、官方文档与 SDK 和第三方审计，也缺少托管 HSM/MPC 支持与迁移方案。托管方今天托管 HYPE 并不需要它。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 11,
+   "para": "这是一张低成本的“技术期权”，还不是一张已生效的“合规保单”。 作为 RFP 叙事有加分，作为控制矩阵是零分。只有把“可选”升级为“高价值动作必须”，并接入托管密钥体系，它才会变成真正的合规优势。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 32,
+   "para": "把成本算清楚，就能理解“按动作限定”出于物理约束，并非产品经理的取舍。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 50,
+   "para": "对一家以 HFT 级吞吐为卖点的交易所，把 PQ 默认加到每笔订单上等于自毁产品。所以“只用于提现、转账和 agent 授权”是吞吐约束下的唯一解，并非营销话术。这些动作低频、高价值，0.2 秒和 7.8 KB 都无所谓，订单则继续走 ECDSA，保住 0.2 秒级的端到端延迟。“可选性”在这里首先是工程必然，其次才是产品策略。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 54,
+   "para": "托管机构不会因为一个可选字段改变托管决策。他们买的是一套可执行、可审计且可恢复的控制。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 72,
+   "para": "最关键的是“可执行”。一个可选字段，如果攻击者拿到 ECDSA 私钥后可以直接省略它，那它就不是控制，只是钱包的自我约束。托管方的审计师会问：“你能证明这条路径不可绕过吗？”目前答案是不能。其次，“可托管”存在技术错配。SLH-DSA 是哈希型单密钥签名，做成阈值/MPC 的工程难度高于格基方案，BitGo 的 PQ-MPC 已经选了 ML-DSA，Anchorage 的 HSM 也很难为一个链的可选字段重建密钥栈。HyperCore 的原生多签虽然能保留地址，但所有签名者仍是 ECDSA，本身并不抗量子。TechFlow / Helius"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 74,
+   "para": "当然，可选性也有软价值。托管方的 RFP 里可以写“支持 SLH-DSA 抗量子签名”，这在销售叙事上是加分项。但 RFP 加分项和控制矩阵是两回事，前者帮你进短名单，后者帮你过审计。Hyperliquid 目前拿到的是前者，不是后者。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 76,
+   "para": "设计方向本身值得记一分。把 PQ 放在“资产出口”而不是“交易入口”，正中托管方的风险模型（热键可以交易，冷键才能提现）。这比“全链 PQ”更现实，也比“给每笔订单加签名”更聪明。问题只在于，它必须由链上强制，而不是由客户端自觉。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 91,
+   "para": "Hyperliquid 的真正优势在架构。全网只有一套签名方案，没有 BLS 聚合，且由 27 个验证者全量执行，迁移面比以太坊小。这个论证成立，也确实降低了迁移成本。但架构优势不等于合规优势。它降低的是“链自己换算法”的成本，不是“托管方采用”的成本。后者需要文档、审计以及 HSM/MPC 和密钥轮换，这些都不是一个可选字段能替代的。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 95,
+   "para": "回到问题本身。它既谈不上“合规优势”，也算不上“纯姿态”，实质是一张低成本的期权："
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 109,
+   "para": "如果这四件事都落地，它会是 perp DEX 里少见的“托管级冷出口”，成为真正的合规卖点；如果到 2027 年中仍然是“节点里有字段、文档里没有”，那它就只是一个休眠的代码钩子，官方叙事会转向别处，“合规优势”也就无从谈起。"
+  },
+  {
+   "type": "rename",
+   "file": ".after.zh-CN.md",
+   "line": 111,
+   "para": "底线判断是以 2026-12-15 为界，它更像“有技术含量的路线图信号”，而不是“可卖给托管方的合规优势”。 代码是真的，合规是期货，可选性不是护城河，强制性才是。"
+  }
+ ],
+ "cohesion": [
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 7,
+   "prev_tail": "官方 12 月 4 日的口径仍是“抗量子迁移是最高优先级，技术提案要到 2027 年 Q1”",
+   "next_head": "技术上它确实存在"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 9,
+   "prev_tail": "这就是为什么它只能被限定在提现、转账和 agent 授权这类低频高价值动作上",
+   "next_head": "不过在合规层面它还不成立"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 11,
+   "prev_tail": "托管方今天托管 HYPE 并不需要它",
+   "next_head": "这是一张低成本的“技术期权”，还不是一张已生效的“合规保单”"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 17,
+   "prev_tail": "只有把“可选”升级为“高价值动作必须”，并接入托管密钥体系，它才会变成真正的合规优势",
+   "next_head": "先把时间线摆清楚，因为这决定了它到底是“产品发布”还是“代码预埋”"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 32,
+   "prev_tail": "先把时间线摆清楚，因为这决定了它到底是“产品发布”还是“代码预埋”",
+   "next_head": "把成本算清楚，就能理解“按动作限定”出于物理约束，并非产品经理的取舍"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 50,
+   "prev_tail": "把成本算清楚，就能理解“按动作限定”出于物理约束，并非产品经理的取舍",
+   "next_head": "对一家以 HFT 级吞吐为卖点的交易所，把 PQ 默认加到每笔订单上等于自毁产品"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 54,
+   "prev_tail": "“可选性”在这里首先是工程必然，其次才是产品策略",
+   "next_head": "托管机构不会因为一个可选字段改变托管决策"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 58,
+   "prev_tail": "他们买的是一套可执行、可审计且可恢复的控制",
+   "next_head": "更关键的是，托管方的 PQ 路线与 Hyperliquid 目前展示的选择并不对齐："
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 72,
+   "prev_tail": "更关键的是，托管方的 PQ 路线与 Hyperliquid 目前展示的选择并不对齐：",
+   "next_head": "最关键的是“可执行”"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 74,
+   "prev_tail": "TechFlow / Helius",
+   "next_head": "当然，可选性也有软价值"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 76,
+   "prev_tail": "Hyperliquid 目前拿到的是前者，不是后者",
+   "next_head": "设计方向本身值得记一分"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 80,
+   "prev_tail": "问题只在于，它必须由链上强制，而不是由客户端自觉",
+   "next_head": "把 Hyperliquid 放回同行里看，“可选”本身并不构成差异化，它正在变成行业默认"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 91,
+   "prev_tail": "把 Hyperliquid 放回同行里看，“可选”本身并不构成差异化，它正在变成行业默认",
+   "next_head": "Hyperliquid 的真正优势在架构"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 95,
+   "prev_tail": "后者需要文档、审计以及 HSM/MPC 和密钥轮换，这些都不是一个可选字段能替代的",
+   "next_head": "回到问题本身"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 109,
+   "prev_tail": "它既谈不上“合规优势”，也算不上“纯姿态”，实质是一张低成本的期权：",
+   "next_head": "如果这四件事都落地，它会是 perp DEX 里少见的“托管级冷出口”，成为真正的合规卖点"
+  },
+  {
+   "type": "cohesion",
+   "file": ".after.zh-CN.md",
+   "line": 111,
+   "prev_tail": "如果到 2027 年中仍然是“节点里有字段、文档里没有”，那它就只是一个休眠的代码钩子，官方叙事会转向别处，“合规优势”也就无从谈起",
+   "next_head": "底线判断是以 2026-12-15 为界，它更像“有技术含量的路线图信号”，而不是“可卖给托管方的合规优势”"
+  }
+ ],
+ "colon": [],
+ "iso3": []
+}

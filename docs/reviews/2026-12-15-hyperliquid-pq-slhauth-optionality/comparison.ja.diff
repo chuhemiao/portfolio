@@ -1,0 +1,90 @@
+--- docs/reviews/2026-12-15-hyperliquid-pq-slhauth-optionality/baseline.ja.md	2026-12-15 17:16:26
++++ docs/reviews/2026-12-15-hyperliquid-pq-slhauth-optionality/.after.ja.md	2026-12-15 17:22:08
+@@ -4,7 +4,7 @@
+ 
+ まず事実関係を正しておくと、これはHyperliquid公式の発表ではない。Hyperliquidのバリデータであるjan.hl（@janklimo）が12月12日にノードソフトを解析し、任意フィールド `slhAuth` を発見したものである。12月4日時点の公式見解は今も変わらず、「耐量子移行を最優先事項とし、技術提案は2027年Q1に公表する」にとどまる。
+ 
+-技術的には本物だ。`slhAuth` が運ぶ署名は **7,856バイト**、公開鍵は **32バイト** で、パラメータはSLH-DSA-128sと完全に一致し、通常のECDSA署名の約 **120倍** のサイズになる。リファレンス実装の約 **0.2秒／署名** で試算すると、20注文を1バッチにまとめて署名しても、単一の署名器がさばける上限は約 **100件／秒** にとどまる。出金・送金・agent認可といった低頻度・高価値アクションに用途が限定される理由はここにある。
++技術的には本物だ。`slhAuth` に格納される署名は **7,856バイト**、公開鍵は **32バイト** で、パラメータはSLH-DSA-128sと完全に一致し、通常のECDSA署名の約 **120倍** のサイズになる。リファレンス実装の約 **0.2秒／署名** で試算すると、20注文を1バッチにまとめて署名しても、単一の署名器がさばける上限は約 **100件／秒** にとどまる。出金・送金・agent認可といった低頻度・高価値アクションに用途が限定される理由はここにある。
+ 
+ 一方、コンプライアンス面ではまだ成立していない。アカウント単位の強制ポリシーも、公式ドキュメントやSDK、第三者監査もなく、カストディ向けHSM/MPC対応や移行手順も欠けている。今日のカストディアンにとって、HYPEの保管にこの機能は不要である。
+ 
+@@ -18,9 +18,9 @@
+ 
+ | 時刻（UTC） | 出典 | 主な内容 | 位置づけ |
+ |---|---|---|---|
+-| 12-04 07:45 | Hyperliquid公式X | 耐量子移行を最優先に設定；技術提案は2027年Q1；その後testnet/mainnet；署名方式は未指定 | 公式ロードマップ |
++| 12-04 07:45 | Hyperliquid公式X | 耐量子移行を最優先に設定。技術提案は2027年Q1、その後にtestnet/mainnet。署名方式は未指定 | 公式ロードマップ |
+ | 12-08 | プロトコルデータ | 当該週のプロトコル収益が3,280万ドルで過去最高を更新 | ファンダメンタルズ背景 |
+-| 12-12 18:58 | バリデータ @janklimo | ノードソフトに任意フィールド `slhAuth` を確認；s=7,856 B、p=32 B；SLH-DSA-128sと一致 | 第三者による解析 |
++| 12-12 18:58 | バリデータ @janklimo | ノードソフトに任意フィールド `slhAuth` を確認（s=7,856 B、p=32 B）。SLH-DSA-128sと一致 | 第三者による解析 |
+ | 12-15時点 | 公式ドキュメント・SDK | Exchange APIドキュメント、公式Python SDKの署名モジュールともに `slhAuth` の記載なし | 未製品化 |
+ 
+ 公式ポスト自体はきわめて抑制的だった。「すでに耐量子対応済み」とは述べておらず、署名方式も名指しせず、testnetやmainnetの日程も出さず、詐欺への注意喚起まで添えていた。[Hyperliquid公式](https://x.com/HyperliquidX/status/2128757622732197970) 技術詳細を実際に表へ出したのはバリデータである。[@janklimo](https://x.com/janklimo/status/2131826157574295601) この違いは大きい。公式は期待値を抑え、コミュニティが期待値を増幅している。したがって公式に対する「ポーズ的なアピール」という批判は的外れであり、むしろ過度に慎重とすら言える。もっとも、コードの事前仕込みは統制項目ではないため、「コンプライアンス優位」という見方も同じく成り立たない。
+@@ -37,7 +37,7 @@
+ | SLH-DSA-128s | ハッシュベース | 7,856 B | 32 B | 約0.2秒（3.1 GHz CPU） | `slhAuth` |
+ | ML-DSA-65 | 格子ベース | 3,309 B | 1,952 B | サブミリ秒 | Sui・NEARの採用方式 |
+ 
+-SLH-DSAはNISTが2024年に標準化したFIPS 205（SPHINCS+）である。うち128sは「署名を小さくする代わりに低速」なパラメータセットで、より高速な128fは署名サイズが17,088バイトまで膨らむ。[Open Quantum Safe](https://openquantumsafe.org/liboqs/algorithms/sig/slh-dsa.html) 1件あたり7,856バイトで換算すると、署名データだけで必要になる帯域は次のとおりだ：
++SLH-DSAはNISTが2024年に標準化したFIPS 205（SPHINCS+）である。うち128sは「署名を小さくする代わりに低速」なパラメータセットで、より高速な128fは署名サイズが17,088バイトまで膨らむ。[Open Quantum Safe](https://openquantumsafe.org/liboqs/algorithms/sig/slh-dsa.html) 1件あたり7,856バイトで換算すると、署名データだけで必要になる帯域は次のとおりである。
+ 
+ | アクション処理量 | PQ署名のみの帯域 | 同処理量でのECDSA（65 B） |
+ |---|---:|---:|
+@@ -53,14 +53,14 @@
+ 
+ カストディ機関は任意のフィールド1つで保管判断を変えない。機関が求めるのは、強制可能で、監査可能で、復旧可能な統制である。
+ 
+-BitGoはすでにHYPE向けに規制下のコールドストレージ、分別管理口座、オフライン鍵管理を提供し、設定可能な承認フロー・ホワイトリスト・上限額、ステーキング、監査レポートまで揃えているが、その公式発表の中に「PQ」の二文字はない。[BitGo](https://www.bitgo.com/press/bitgo-launches-institutional-staking-and-expanded-custody-support-for-hyperliquid-hype/) GrayscaleのHYPGはAnchorageとBitGoがカストディを担い、12月14日時点でHYPEの **89.19%** がステーキングされている。[Grayscale](https://etfs.grayscale.com/hypg) [BitGoのカストディ体制](https://www.tradingview.com/news/newsbtc:fa4a2941d094b:0-grayscale-adds-bitgo-to-hyperliquid-staking-etf-custody-setup/) HYPEの機関カストディ参入条件は今日すでに満たされており、耐量子対応はチェックリストに入っていない。
++BitGoはすでにHYPE向けに規制下のコールドストレージ、分別管理口座、オフライン鍵管理を提供し、設定可能な承認フロー・ホワイトリスト・上限額、ステーキング、監査レポートまで揃えているが、その公式発表の中に「PQ」の二文字はない。[BitGo](https://www.bitgo.com/press/bitgo-launches-institutional-staking-and-expanded-custody-support-for-hyperliquid-hype/) GrayscaleのHYPGはAnchorageとBitGoがカストディを担い、12月14日時点で保有HYPEの **89.19%** がステーキングされている。[Grayscale](https://etfs.grayscale.com/hypg) [BitGoのカストディ体制](https://www.tradingview.com/news/newsbtc:fa4a2941d094b:0-grayscale-adds-bitgo-to-hyperliquid-staking-etf-custody-setup/) HYPEの機関カストディ参入条件は今日すでに満たされており、耐量子対応はチェックリストに入っていない。
+ 
+-さらに重要な点として、カストディアン側のPQ路線はHyperliquidが現在示している選択と噛み合っていない：
++さらに重要な点として、カストディアン側のPQ路線はHyperliquidが現在示している選択と噛み合っていない。
+ 
+ - **BitGo** はSilence Laboratoriesと組み、規制下カストディアンとして初のポスト量子MPC取引シミュレーションを完了したが、採用したのはSLH-DSAではなく **ML-DSA**（FIPS 204）である。[BitGo](https://investors.bitgo.com/news/news-details/2026/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian/default.aspx)
+ - **Anchorage** の路線はHSMアーキテクチャ上の「暗号アジリティ」である。すでに本番環境でPQアルゴリズムを稼働させ、NISTが標準化した全4種類の署名方式をベンチマークし、ハッシュベースアドレスと「Post-Quantum Turnstile」で移行課題に取り組んでいる。[Anchorage Digital](https://www.anchorage.com/press-room/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy) 同社が重視するのは「いつでもアルゴリズムを差し替えられる基盤」であり、個別チェーン上の任意フィールドではない。
+ 
+-カストディ統制の4つのテストに照らすと、現時点のHyperliquidの合格率はゼロである：
++カストディ統制の4つのテストに照らすと、現時点のHyperliquidの合格率はゼロである。
+ 
+ | 統制テスト | カストディアンが求める要件 | Hyperliquidの現状 | 判定 |
+ |---|---|---|---|
+@@ -81,31 +81,31 @@
+ 
+ | ネットワーク | 方式 | 進捗（2026-12-15時点） | 強制性 |
+ |---|---|---|---|
+-| Sui | ML-DSA-65 | メインネットv145、12月8日に有効化 | 任意；ウォレット対応は2027年Q1予定 |
+-| Aptos | AIP-137 | テストネット12月10日に有効化；ガバナンス投票は12月20日まで | オプトイン |
+-| NEAR | ML-DSA-65 | 2026年7月から対応；Fireblocksが10月に実アカウントでPQ鍵ローテーションを完了；バリデータのcheckpointは2027年2月、ハイブリッド署名は3月に強制予定 | 段階的強制 |
+-| Hyperliquid | SLH-DSA-128s（`slhAuth`） | ノードソフトのフィールドを12月12日に発見；公式提案は2027年Q1待ち | 任意・未文書化 |
++| Sui | ML-DSA-65 | メインネットv145、12月8日に有効化 | 任意（ウォレット対応は2027年Q1予定） |
++| Aptos | AIP-137 | テストネットは12月10日に有効化。ガバナンス投票は12月20日まで | オプトイン |
++| NEAR | ML-DSA-65 | 2026年7月から対応。Fireblocksが10月に実アカウントでPQ鍵ローテーションを完了。バリデータのcheckpointは2027年2月、ハイブリッド署名は3月に強制予定 | 段階的強制 |
++| Hyperliquid | SLH-DSA-128s（`slhAuth`） | ノードソフトのフィールドを12月12日に発見。公式提案は2027年Q1待ち | 任意・未文書化 |
+ 
+-SuiはすでにメインネットでML-DSA-65を任意署名として有効化し、Moveコントラクト内でSLH-DSA-128sを用いて高価値金庫を保護する計画も掲げている。Hyperliquidの「アクション単位のPQ」と同じ発想だが、Suiはすでに稼働し、リリースノートもウォレットの対応予定も揃っている。[Crypto.news](https://crypto.news/sui-activates-quantum-resistant-signatures-on-mainnet-with-protocol-145/) NEARはさらに先を行く。ML-DSA-65対応に加え、Fireblocksが実アカウントでPQ鍵ローテーションを実証し、バリデータのcheckpointとハイブリッド署名の強制も2027年初頭に予定されている。[TechFlow / Helius](https://www.techflowpost.com/en-US/article/36197/helius-2027) Aptosもテストネットでガバナンス手続きを進めている。[Aptosロードマップ](https://www.tradingview.com/news/coinmarketcal:c32515410094b:0-aptos-plans-to-add-opt-in-post-quantum-signatures-q4-2026/) Hyperliquidはコードの事前仕込みこそ速いが、製品化の進捗は競合の中で中位にとどまる。
++SuiはすでにメインネットでML-DSA-65を任意署名として有効化し、Moveコントラクト内でSLH-DSA-128sを用いて高価値ボールトを保護する計画も掲げている。Hyperliquidの「アクション単位のPQ」と同じ発想だが、Suiはすでに稼働し、リリースノートもウォレットの対応予定も揃っている。[Crypto.news](https://crypto.news/sui-activates-quantum-resistant-signatures-on-mainnet-with-protocol-145/) NEARはさらに先を行く。ML-DSA-65対応に加え、Fireblocksが実アカウントでPQ鍵ローテーションを実証し、バリデータのcheckpointとハイブリッド署名の強制も2027年初頭に予定されている。[TechFlow / Helius](https://www.techflowpost.com/en-US/article/36197/helius-2027) Aptosもテストネットでガバナンス手続きを進めている。[Aptosロードマップ](https://www.tradingview.com/news/coinmarketcal:c32515410094b:0-aptos-plans-to-add-opt-in-post-quantum-signatures-q4-2026/) Hyperliquidはコードの事前仕込みこそ速いが、製品化の進捗は競合の中で中位にとどまる。
+ 
+ Hyperliquidの本当の強みはアーキテクチャにある。署名方式が1種類しかなく、BLS集約を使わず、27のバリデータが全量実行する構成のため、Ethereumより移行対象面が小さい。この議論は筋が通っており、実際に移行コストを引き下げる。しかしアーキテクチャ上の優位はコンプライアンス上の優位とイコールではない。下がるのは「チェーン自身がアルゴリズムを切り替えるコスト」であって、「カストディアンが導入するコスト」ではないからだ。後者にはドキュメント、監査、HSM/MPC対応、鍵ローテーションが必要であり、いずれも任意フィールド1つで代替できるものではない。
+ 
+ ## 位置づけ：保険証券ではなくオプション
+ 
+-元の問いに戻ろう。これは「コンプライアンス優位」でも「単なるポーズ」でもなく、実質的には低コストのオプションである：
++元の問いに戻ろう。これは「コンプライアンス優位」でも「単なるポーズ」でもなく、実質的には低コストのオプションである。
+ 
+ - **プレミアムはすでに支払済み**：コードの事前仕込みとNIST標準の選定は済んでおり、アクション単位の設計と120倍のコスト計算も明快である。
+ - **権利行使の条件は1つも満たされていない**：オンチェーン強制と第三者監査が未整備で、カストディ統合と移行手順も欠けている。
+ - **カストディアンにとって**：未行使のオプションは統制マトリクスに計上されず、今日のHYPE保管に必要ない。
+ - **Hyperliquidにとって**：このオプションに価値があるのは、耐量子化の期限が急激に前倒しされた際、HFT性能を犠牲にせず「資産の出口」を素早くPQへ切り替えられる点にあり、今日カストディ銀行を1社多く契約できるからではない。
+ 
+-今後6〜9カ月は、次の4点を見れば十分である：
++今後6〜9カ月は、次の4点を見れば十分である。
+ 
+ 1. 2027年Q1の技術提案が、新たな署名タイプの追加だけでなく「アカウント単位のPQポリシー」を定義するか。
+ 2. `slhAuth` が公式ドキュメントとSDKに入り、testnet/mainnetの日程と第三者監査が示されるか。
+ 3. カストディアン（BitGo、Anchorage、Fireblocks）がSLH-DSAのHSM/MPC署名と鍵ローテーションに対応するか。
+ 4. ダウングレード攻撃への対策が取れるか。すなわち `p` をアカウントへどう紐付け、攻撃者による `slhAuth` の省略を阻止できるか。
+ 
+-この4点がすべて揃えば、perp DEXとしては珍しい「カストディ水準のコールド出金経路」となり、本物のコンプライアンス上の強みになる。反対に、2027年半ばになっても「ノードにはフィールドがあるがドキュメントにはない」状態のままなら、休眠状態のコードフックにとどまり、公式の物語も別の論点へ移ってコンプライアンス優位は成立しない。
++この4点がすべて揃えば、perp DEXとしては珍しい「カストディ水準のコールド出金経路」となり、本物のコンプライアンス上の強みになる。反対に、2027年半ばになっても「ノードにはフィールドがあるがドキュメントにはない」状態のままなら、休眠状態のコードフックにとどまり、公式のナラティブも別の論点へ移ってコンプライアンス優位は成立しない。
+ 
+ **結論として2026-12-15時点では、カストディアンに売り込めるコンプライアンス優位というより、技術的裏付けのあるロードマップ・シグナルと見るのが妥当である。** コードは本物だがコンプライアンスは先物であり、堀になるのはオプショナル性ではなく強制性である。
