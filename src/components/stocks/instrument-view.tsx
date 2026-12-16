@@ -3,6 +3,12 @@ import { notFound } from 'next/navigation';
 import { BSTOCKS_REGISTER, QUOTES_AS_OF, QUOTES_SOURCE, getInstrument, getQuote } from '@/data/instruments';
 import { groupForTicker } from '@/data/instrument-groups';
 import {
+  getVideosForInstrument,
+  youtubeEmbedUrl,
+  youtubeThumbnailUrl,
+  youtubeWatchUrl,
+} from '@/data/bstocks-videos';
+import {
   DIVIDEND_LABEL,
   POR_LABEL,
   UNDERLYING_KIND_LABEL,
@@ -26,6 +32,7 @@ import {
 } from '@/lib/instrument-format';
 import { findIssuer } from '@/components/stocks/issuer-view';
 import { BstocksStudyView } from '@/components/stocks/bstocks-study-view';
+import { YouTubeVideoCard } from '@/components/stocks/youtube-embed';
 
 export function instrumentPageMetadata(issuerSlug: string, ticker: string, locale: Locale) {
   const instrument = getInstrument(issuerSlug, ticker);
@@ -59,6 +66,7 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
 
   const quote = getQuote(ticker);
   const group = groupForTicker(ticker);
+  const videos = getVideosForInstrument(issuerSlug, ticker, group?.slug);
   const siblings = group?.tickers.filter((other) => other !== ticker) ?? [];
   const article = group?.articleSlugs;
   const { symbol, name, kind, leverage } = instrument.underlying;
@@ -87,6 +95,19 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
       // and the snapshot is hours old by the time anyone reads it.
       termsOfService: cmcUrl,
     },
+    ...videos.direct
+      .filter((video): video is typeof video & { publishedAt: string } => Boolean(video.publishedAt))
+      .map((video) => ({
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: L(video.title),
+        description: `${ticker} (${name}) — ${L(video.title)}`,
+        thumbnailUrl: youtubeThumbnailUrl(video.youtubeId),
+        uploadDate: video.publishedAt,
+        contentUrl: youtubeWatchUrl(video.youtubeId),
+        embedUrl: youtubeEmbedUrl(video.youtubeId).replace('?autoplay=1&rel=0', ''),
+        inLanguage: 'zh-CN',
+      })),
   ];
 
   const basics: { label: string; value: React.ReactNode }[] = [
@@ -161,9 +182,9 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
 
   return (
     <main>
-      {jsonLd.map((entry) => (
+      {jsonLd.map((entry, index) => (
         <script
-          key={entry['@type']}
+          key={`${entry['@type']}-${index}`}
           type='application/ld+json'
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(entry) }}
@@ -191,6 +212,21 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
               {L(UNDERLYING_KIND_LABEL[kind])}
               {leverage !== undefined && <span className='ml-1'>{leverage}x</span>}
             </span>
+            {videos.all.length > 0 && (
+              <a
+                href='#videos'
+                className='inline-flex items-center gap-1 rounded-sm border border-brand/50 bg-surface-2 px-2 py-0.5 font-mono text-[10.5px] text-brand transition-colors hover:border-brand'
+              >
+                <span aria-hidden='true'>▶</span>
+                <span>
+                  {t(
+                    `${videos.all.length} ${videos.all.length === 1 ? 'video' : 'videos'}`,
+                    `${videos.all.length} 个视频`,
+                    `動画 ${videos.all.length} 本`
+                  )}
+                </span>
+              </a>
+            )}
           </div>
 
           <p className='max-w-[740px] text-[13.5px] leading-[1.75] text-muted-foreground'>
@@ -226,6 +262,54 @@ export function renderInstrumentPage(issuerSlug: string, ticker: string, locale:
           </p>}
         </div>
       </section>
+
+      {videos.all.length > 0 && (
+        <section id='videos' className='border-b border-border'>
+          <div className='mx-auto max-w-[1240px] px-4 py-8 sm:px-8'>
+            <div className='mb-4 flex flex-wrap items-baseline justify-between gap-3'>
+              <h2 className='mono-label'>
+                {t('Video breakdowns', '视频拆解', '動画解説')} · {videos.all.length}
+              </h2>
+              <Link
+                href={href(`/stocks/${issuerSlug}#videos`)}
+                className='font-mono text-[11px] text-brand hover:underline'
+              >
+                {t('All bStocks videos →', '查看全部链上美股视频 →', 'すべての解説動画を見る →')}
+              </Link>
+            </div>
+
+            <div
+              className={
+                videos.all.length === 1
+                  ? 'grid max-w-[680px] gap-4'
+                  : videos.all.length === 2
+                    ? 'grid gap-4 sm:grid-cols-2'
+                    : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+              }
+            >
+              {videos.direct.map((video) => (
+                <YouTubeVideoCard
+                  key={video.id}
+                  video={video}
+                  locale={locale}
+                  highlightTicker={ticker}
+                  scopeBadge={t('Ticker breakdown', '标的精讲', '個別解説')}
+                />
+              ))}
+              {videos.group.map((video) => (
+                <YouTubeVideoCard
+                  key={video.id}
+                  video={video}
+                  locale={locale}
+                  highlightTicker={ticker}
+                  displayTickers={group?.tickers}
+                  scopeBadge={group ? L(group.label) : t('Sector group', '板块分组', 'セクター組')}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <BstocksStudyView instrument={instrument} locale={locale} />
 

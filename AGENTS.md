@@ -50,6 +50,7 @@
   pnpm sync:watch     # 刷新 Watch 市场、上市及 BTC 热度快照
   pnpm sync:fear      # 刷新 Fear 市场、情绪与 BTC 观测快照
   pnpm sync:market-news # 刷新三个市场页的方程式新闻快照
+  pnpm sync:bstocks-videos -- --check # 校验或从 auto-engine-video-ai-content 同步 bStocks YouTube 视频目录
   pnpm sync:pulse-cards --help # 查看已审核周报数据的重算用法
   pnpm typecheck     # TypeScript 检查
   pnpm build         # 构建并校验混合部署产物（882 静态页 + 7,605 篇按需 CDN 缓存文章）
@@ -133,6 +134,10 @@
 
 > 记录每次重要对话的结论，保持最近 10 条，旧的删除。
 
+- **2026-12-16**：完成两项站点增强：① 新增 Bit.com 邀请链接（`X5UCSE`）并同步首页 4 列网格与页脚；② 在 bStocks 板块嵌入 `@kkdemian` 频道已发布的 43 条链上美股相关 YouTube 视频（36 期《链上美股实验室》EP01–EP40 + 7 期《AI 公司拆解》美股专期，含 `SPCXB` EP02），覆盖三语个股页点击加载隐私增强播放器（含定日视频 `VideoObject` JSON-LD）、标的列表 `Video` 筛选与 `▶` 快捷角标、`/stocks/bstocks#videos` 分类画廊及 `/stocks` 入口链接，并新增 `scripts/sync-bstocks-videos.mjs`（`pnpm sync:bstocks-videos`）用于后续从 `auto-engine-video-ai-content` 持续同步新视频。`sync:bstocks-videos --check`、`tsc --noEmit`、`eslint`、412/412 单元测试与 882 页构建及 `check-i18n` 全部通过。
+
+- **2026-12-16**：新增「Backpack「志愿者奖励表」风波：Binance 的 KOC 与赏金渠道会被重估吗」三语思考。实测 19 条去重外链（22 处引用，14 条直连 HTTP 200，5 条 Binance WAF 202 照留并独立佐证），交叉核验 Binance `$300M` 年度合规基线、`$10.53B` 欺诈拦截、313,000+ 执法请求、10/29 `$6.3B` 盗窃、12 月 FATF 审查、内容挖矿/CreatorPad 规则及全部 7 组算术；中文语气 9 项活跃规则（翻案腔/句首连接词/过长前置定语各 `1→0`、顿号并列≥3 `9→0`）、破折号（`2→0`）与语义层结论提示冒号（`6→0`）全部清零，分号降 87.8%（保留 X 级表 3 引导句与 `「」` 引号）；独立三语复核修复英文 L20 缺动词、L24 志愿者计划时长主语错挂、L42 悬垂动词、L65 丢 `未必` 限定及日文 `クリエイタータスク台` / `領域に落ちる` 两处中式直译并落地 8 项润色，二轮终审 `PASS`（三语 `7/7/7` 标题、`3/3/3` 表格、`22/22/22` 外链、`14/14/14` 粗体、`0/0/0` `<em>`/`<del>`/`~`）。7,623 篇内容校验（增量编译 3 篇 `0.46s`）、`tsc --noEmit`、构建与 `check-i18n`、407/407 单元测试及 Zstd 打包/RSS/sitemap/`llms.txt` 只读校验全部通过。[三语复核](docs/reviews/2026-12-16-backpack-volunteer-koc-binance-repricing/README.md)
+
 - **2026-12-15**：新增「Hyperliquid 抗量子签名：“可选性”能成为合规优势吗」三语思考。实测 15 条去重外链（17 处引用，12 条直连 HTTP 200，3 条拦截页照留并独立佐证），直接核实官方 Exchange API 文档与 Python SDK `signing.py` 均无 `slhAuth`、Anchorage 原文四项 NIST 签名算法与 Turnstile、以及全部 10 组 SLH-DSA-128s 字节/带宽/吞吐算术；中文语气 9 项活跃规则（翻案腔 `4→0`、提示语冒号 `2→0`、顿号并列≥3 `13→0`）、破折号（`10→0`）与语义层结论提示冒号（`9→0`）全部清零，分号降 58.9%（保留 X 级 5 处列表引导句）；独立三语复核修复中文 L37 `slhAuth` 层级与 L14 衔接、英文 `custoding` 拼写与 `compliance insurance policy` 比喻消歧、日文表 1/表 5 全量 10 处 `；` 清零并落地 6 组润色，二轮终审 `PASS`（三语 `6/6/6` 标题、`5/5/5` 表格、`17/17/17` 外链与加粗、`14/14/14` 行内代码、`0/0/0` `<del>` 与 `~`）。7,620 篇内容校验（增量编译 3 篇 `0.46s`）、`tsc --noEmit`、构建与 `check-i18n`、407/407 单元测试及 Zstd 打包/RSS/sitemap/`llms.txt` 只读校验全部通过。[三语复核](docs/reviews/2026-12-15-hyperliquid-pq-slhauth-optionality/README.md)
 
 - **2026-12-13**：新增 Ledger SDK 随机数偏置事件三语思考。区分 Bitcoin 设备应用 2.6.0、系统更新与原版 Nano S 的迁移方案，核对额外七款应用、损失统计及五份行业估算。按 Binance 同口径 K 线复算 9.1%，核验 Ledger 意见函和 Coldcard、CryptoBilis、Bitkey 的事件边界。7,617 篇内容、882 页构建、407 项测试与三语文章路由、语言、RSS 和 sitemap 检查均通过。[三语复核](docs/reviews/2026-12-13-ledger-sdk-nonce-bias/README.md)
@@ -148,7 +153,3 @@
 - **2026-12-08**：新增「Hyperliquid 抗量子路线图：HYPE 持有者的时间风险，还是生态信任期权？」三语思考。核实全部 7 条去重外链（14 处引用，全部 HTTP 200，含 Hyperliquid 官方 X 公告、Hyperliquid Docs 27 名活跃验证者、Ethereum PQAI、Sui ML-DSA-65、Avalanche PoC 与 Bitcoin 2027-01 提案）及 `$HYPE`/`$BTC` 行情与估值算术（`$14.0B`/`$56.0B`/25.0% 流通/`4.0x`）；中文语气 12/13 项指标归零（破折号降至 `0.315/千字`、分号降至 `5.354/千字`，保留 3 处技术专名正当顿号枚举），独立三语复核修复英文 `pacing` 反转语义、日文 `2027年Q1以降 → より後` 严格晚于边界及三语 L42 还原「独有的量子风险」对比，落地 6 项细节润色后终审 `PASS`（三语 47/47/47 加粗、2 张表、14 条外链、0 日文密码学假友误译）。7,605 篇内容校验、`tsc --noEmit`、8,487 页构建与 `check-i18n`、403/403 单元测试及三语静态产物、RSS、`llms.txt` 校验全部通过。[三语复核](docs/reviews/2026-12-08-hyperliquid-post-quantum-roadmap/README.md)
 
 - **2026-12-07**：新增「链上 Gacha 卡牌赛道：产品、单位经济与分发深度研究」三语思考。直接调用 DefiLlama 实时协议净收入 API 核验全部 6 家平台 30 日数据与 CC/Courtyard 2026 年 5–11 月月度净收入，以 7 个月实测表替换不可渲染 `<chart>` 占位并移除重复图表占位，修复缺失散点图的悬空指向、补全 4 Pillars 2026 年 6 月 33 台机器时间口径并消除 ASCII `~` 删除线风险；中文语气 12/13 项指标归零（保留 17 处表格与专名/合规要件正当顿号枚举），独立三语复核修复日文 `買戻し窓口 → 買戻し期間` 假友误译、英文 `above $70K+/$250M+` 与 `above $8M` 边界不一致及中文表格逗号回退，落地 3 组润色后终审 `PASS`（三语 114/114/114 加粗、5 张表、19 条外链全对齐）。7,602 篇内容校验、`tsc --noEmit`、8,484 页构建与 `check-i18n`、403/403 单元测试及三语静态产物、RSS、`llms.txt` 校验全部通过。[三语复核](docs/reviews/2026-12-07-onchain-gacha-cards-deep-dive/README.md)
-
-- **2026-12-06**：并行新增「Collector Crypt 的 75/20/4/1 赔率结构拆解」与「75/20/4/1 vs 80/15/4/1 玩家返还对比」两篇三语思考。直接调用 `gacha.collectorcrypt.com/api/machines` 实时复核全部 242 台机器（231 vs 11、Fixed EV 47 vs Dynamic EV 195、227 台买回分布精确到单台、均值差 `0.0047 ≈ 0.5pp` 及 10 台具名机器卡池与 EV），校准前者 `4% rare` 为 `1/25`（叠加 epic 后 `rare+` 为 `1/20`），为全部下划线机器代码加反引号防斜体误解析；中文语气 13 项检测均归零，独立三语复核修复前者日文 `5倍超 → 5倍以上`（`≥ 5x` 边界）与 `誤価格` 误译，后者首轮直接 `PASS` 并落地 6 项细节润色。7,599 篇内容校验、`tsc --noEmit`、8,481 页构建与 `check-i18n`、403/403 单元测试及三语静态产物、RSS、`llms.txt` 校验全部通过。[75/20/4/1 拆解复核](docs/reviews/2026-12-06-collector-crypt-75-20-4-1-odds/README.md) · [75/20 vs 80/15 复核](docs/reviews/2026-12-06-collector-crypt-75-20-vs-80-15/README.md)
-
-- **2026-12-06**：新增「量子迁移叙事：OKX 与 Binance 的信任竞赛，以及加密 alpha 的迁移层」三语思考。核实 18 条去重外链（17 条 HTTP 200，TechFlowPost 原链 404 照留且 650 万/450 万结论已独立佐证）与全部时序算术（12/5 00:55/07:12/08:13/13:05 UTC 价差与 6h17m 窗口、OKB/BNB 相对差 7.4pp、200 周均线 `0.61x`、12/9 FOMC 及各链路线图），以 6 行摘要表替换不可渲染 `<tokentable>` 占位（仅用文内数据、注明完整篮子中位数 `+93%`），中文语气 13 项检测全归零；独立三语复核首轮直接 `PASS`（71/71 数值术语、25/25 链接与零日文假友误译）并落地 6 项润色（含日文 `公開鍵未露出アドレス` 与三语 109/109/109 粗体对齐）。7,593 篇内容校验、`tsc --noEmit`、8,475 页构建与 `check-i18n`、403/403 单元测试及三语静态产物、RSS、`llms.txt` 校验全部通过。[三语复核](docs/reviews/2026-12-06-quantum-migration-okx-binance/README.md)

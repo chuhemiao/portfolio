@@ -11,6 +11,7 @@ import {
   getBookTotals,
   issuerSlugsWithInstruments,
 } from '@/data/instruments';
+import { getBstocksVideoStats } from '@/data/bstocks-videos';
 import {
   AAPL_CASE_STUDY,
   ACTIVITY_DIVERGENCE,
@@ -52,6 +53,7 @@ export async function renderPage(locale: Locale) {
   const L = <T extends readonly [string, string, string]>(value: T) => pick(value, locale);
 
   const book = getBookTotals();
+  const videoStats = getBstocksVideoStats();
   // With one ingested issuer the table hides its issuer column, so the
   // attribution has to be stated here instead of implied by the rows.
   const ingestedNames = issuerSlugsWithInstruments()
@@ -162,7 +164,23 @@ export async function renderPage(locale: Locale) {
 
           <InstrumentTable />
 
-          <p className='mt-4 max-w-[760px] font-mono text-[11px] leading-[1.8] text-subtle'>
+          <div className='mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11.5px]'>
+            <Link
+              href={href('/stocks/bstocks#videos')}
+              className='inline-flex items-center gap-1.5 text-brand hover:underline'
+            >
+              <span aria-hidden='true'>▶</span>
+              <span>
+                {t(
+                  `Browse all ${videoStats.totalVideos} bStocks YouTube breakdowns (${videoStats.directTickerCount} single-stock deep dives) →`,
+                  `查看全部 ${videoStats.totalVideos} 期链上美股 YouTube 视频拆解（含 ${videoStats.directTickerCount} 个标的专期） →`,
+                  `全 ${videoStats.totalVideos} 本の bStocks YouTube 解説動画を見る（個別銘柄 ${videoStats.directTickerCount} 銘柄） →`
+                )}
+              </span>
+            </Link>
+          </div>
+
+          <p className='mt-3 max-w-[760px] font-mono text-[11px] leading-[1.8] text-subtle'>
             {t(
               `${ingestedNames} · ${book.instrumentCount} verified listings, ${book.quotedCount} in the dated CMC aggregate. `,
               `${ingestedNames} 共核验 ${book.instrumentCount} 个发行标的。旧版 CMC 聚合快照覆盖 ${book.quotedCount} 个。`,

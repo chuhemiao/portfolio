@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import InstrumentTable from '@/components/stocks/instrument-table';
+import { BstocksVideosSection } from '@/components/stocks/bstocks-videos-section';
+import { getBstocksVideoStats } from '@/data/bstocks-videos';
 import {
   QUOTES_AS_OF,
   BSTOCKS_REGISTER,
@@ -71,6 +73,7 @@ export function renderIssuerPage(slug: string, locale: Locale) {
 
   const groups = INSTRUMENT_GROUPS.filter((group) => group.issuerSlug === slug);
   const unpriced = totals.instrumentCount - totals.quotedCount;
+  const videoStats = slug === 'bstocks' ? getBstocksVideoStats() : undefined;
 
   const issuerInstruments = getInstruments(slug);
   const pageUrl = `${DATA.url}${href(`/stocks/${slug}`)}`;
@@ -106,7 +109,7 @@ export function renderIssuerPage(slug: string, locale: Locale) {
     ],
   };
 
-  const metrics: { label: string; value: string; note?: string }[] = [
+  const metrics: { label: string; value: string; note?: string; href?: string }[] = [
     {
       label: t('Instruments', '标的数', '銘柄数'),
       value: String(totals.instrumentCount),
@@ -121,6 +124,20 @@ export function renderIssuerPage(slug: string, locale: Locale) {
     },
     { label: t('First listing', '首发', '初上場'), value: totals.firstListedAt },
     { label: t('Latest listing', '最新上线', '最新上場'), value: totals.lastListedAt },
+    ...(videoStats
+      ? [
+          {
+            label: t('YouTube videos', '视频拆解', '解説動画'),
+            value: `${videoStats.totalVideos} ↓`,
+            note: t(
+              `${videoStats.directTickerCount} single-stock deep dives`,
+              `${videoStats.directTickerCount} 个标的含专期拆解`,
+              `個別銘柄 ${videoStats.directTickerCount} 銘柄`
+            ),
+            href: '#videos',
+          },
+        ]
+      : []),
   ];
 
   const facts: { label: string; value: string }[] = [
@@ -192,7 +209,13 @@ export function renderIssuerPage(slug: string, locale: Locale) {
           {metrics.map((metric) => (
             <div key={metric.label}>
               <div className='mono-label'>{metric.label}</div>
-              <div className='tnum mt-1.5 font-mono text-[22px]'>{metric.value}</div>
+              {metric.href ? (
+                <a href={metric.href} className='tnum mt-1.5 inline-block font-mono text-[22px] text-brand hover:underline'>
+                  {metric.value}
+                </a>
+              ) : (
+                <div className='tnum mt-1.5 font-mono text-[22px]'>{metric.value}</div>
+              )}
               {metric.note && <div className='mt-1 font-mono text-[10.5px] text-subtle'>{metric.note}</div>}
             </div>
           ))}
@@ -240,6 +263,8 @@ export function renderIssuerPage(slug: string, locale: Locale) {
           </p>
         </div>
       </section>
+
+      {slug === 'bstocks' && <BstocksVideosSection locale={locale} />}
 
       {groups.length > 0 && (
         <section className='border-b border-border'>

@@ -116,6 +116,14 @@ export default function SiteFooter() {
           >
             Hyperliquid ↗
           </Link>
+          <Link
+            href={DATA.contact.social.bitcom.url}
+            target="_blank"
+            rel="sponsored noopener"
+            className="block py-1 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Bit.com ↗
+          </Link>
         </nav>
       </div>
 

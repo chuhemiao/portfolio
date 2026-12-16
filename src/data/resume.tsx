@@ -112,6 +112,12 @@ export const DATA = {
         url: 'https://app.hyperliquid.xyz/trade',
         icon: Icons.hyper,
         navbar: true
+      },
+      bitcom: {
+        name: 'Bit.com',
+        url: 'https://invest.matrixport.com/newRegister/cn?invite_code=X5UCSE',
+        icon: Icons.bitcom,
+        navbar: true
       }
     }
   },

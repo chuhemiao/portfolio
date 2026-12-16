@@ -96,6 +96,12 @@ export async function renderPage(locale: Locale) {
       url: DATA.contact.social.hyper.url,
       desc: t('On-chain order book perps', '链上订单簿永续 · 开户', 'オンチェーン注文板の無期限先物'),
     },
+    {
+      name: 'Bit.com',
+      initial: 'BT',
+      url: DATA.contact.social.bitcom.url,
+      desc: t('Options & derivatives · referral signup', '期权 / 衍生品 · 邀请开户', 'オプション・デリバティブ · 紹介リンク'),
+    },
   ];
 
   const localizedBrief = WEEKLY_REPORTS[0] ? getLocalizedWeeklyReport(WEEKLY_REPORTS[0], locale) : undefined;
@@ -368,7 +374,7 @@ export async function renderPage(locale: Locale) {
           <h2 id='exchanges-title' className='mb-3 text-lg font-semibold tracking-[-0.015em]'>
             {t('Exchanges', '交易入口', '取引所')}
           </h2>
-          <div className='grid gap-px border border-border bg-border md:grid-cols-3'>
+          <div className='grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4'>
             {EXCHANGES.map((ex) => (
               <Link
                 key={ex.name}

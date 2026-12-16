@@ -81,6 +81,19 @@ export const Icons = {
       src='/hyper.png'
     />
   ),
+  bitcom: (props: IconProps) => (
+    <svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' {...props}>
+      <title>Bit.com</title>
+      <circle cx='12' cy='12' r='10' stroke='currentColor' strokeWidth='2' />
+      <path
+        d='M9 7.5h4.25a2.25 2.25 0 0 1 0 4.5H9m0-4.5v9m0-4.5h4.75a2.25 2.25 0 0 1 0 4.5H9'
+        stroke='currentColor'
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  ),
 
   youtube: (props: IconProps) => (
     <svg

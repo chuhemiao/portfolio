@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useI18n } from '@/components/locale-provider';
 import { getAllInstruments, getInstruments, getQuote, issuerSlugsWithInstruments } from '@/data/instruments';
 import { INSTRUMENT_GROUPS, groupForTicker } from '@/data/instrument-groups';
+import { getTickerVideoSummary } from '@/data/bstocks-videos';
 import { ISSUERS, UNDERLYING_KIND_LABEL, pick, type UnderlyingKind } from '@/data/tokenized-equities';
 import { articleHref, localizeHref } from '@/lib/i18n';
 import {
@@ -52,6 +53,7 @@ export default function InstrumentTable({ issuerSlug }: { issuerSlug?: string })
   const [kind, setKind] = useState<UnderlyingKind | 'all'>('all');
   const [issuer, setIssuer] = useState<string>('all');
   const [sector, setSector] = useState<string>('all');
+  const [videoFilter, setVideoFilter] = useState<'all' | 'direct' | 'any'>('all');
 
   const scoped = issuerSlug !== undefined;
   const issuerSlugs = useMemo(() => (scoped ? [issuerSlug] : issuerSlugsWithInstruments()), [scoped, issuerSlug]);
@@ -67,13 +69,35 @@ export default function InstrumentTable({ issuerSlug }: { issuerSlug?: string })
     return KIND_ORDER.filter((value) => present.has(value));
   }, [instruments]);
 
+  const videoCounts = useMemo(() => {
+    let direct = 0;
+    let any = 0;
+    for (const instrument of instruments) {
+      const summary = getTickerVideoSummary(
+        instrument.issuerSlug,
+        instrument.ticker,
+        groupForTicker(instrument.ticker)?.slug
+      );
+      if (!summary) continue;
+      any += 1;
+      if (summary.directCount > 0) direct += 1;
+    }
+    return { direct, any };
+  }, [instruments]);
+
   const rows = useMemo(() => {
-    const picked = instruments.filter(
-      (instrument) =>
-        (kind === 'all' || instrument.underlying.kind === kind) &&
-        (issuer === 'all' || instrument.issuerSlug === issuer) &&
-        (sector === 'all' || groupForTicker(instrument.ticker)?.slug === sector)
-    );
+    const picked = instruments.filter((instrument) => {
+      const groupSlug = groupForTicker(instrument.ticker)?.slug;
+      if (kind !== 'all' && instrument.underlying.kind !== kind) return false;
+      if (issuer !== 'all' && instrument.issuerSlug !== issuer) return false;
+      if (sector !== 'all' && groupSlug !== sector) return false;
+      if (videoFilter !== 'all') {
+        const summary = getTickerVideoSummary(instrument.issuerSlug, instrument.ticker, groupSlug);
+        if (!summary) return false;
+        if (videoFilter === 'direct' && summary.directCount === 0) return false;
+      }
+      return true;
+    });
     const value = (ticker: string, key: 'marketCapUsd' | 'volume24hUsd' | 'turnover') =>
       getQuote(ticker)?.[key];
 
@@ -90,7 +114,7 @@ export default function InstrumentTable({ issuerSlug }: { issuerSlug?: string })
       if (bv === undefined) return -1;
       return bv - av || a.ticker.localeCompare(b.ticker);
     });
-  }, [instruments, issuer, kind, sector, sort]);
+  }, [instruments, issuer, kind, sector, sort, videoFilter]);
 
   // Only the sectors that actually have a row here, so an issuer page does not
   // offer twenty filters that each return nothing.
@@ -177,6 +201,42 @@ export default function InstrumentTable({ issuerSlug }: { issuerSlug?: string })
           </div>
         )}
 
+        {videoCounts.any > 0 && (
+          <div>
+            <div className='mono-label mb-2'>{t('Video', '视频', '動画')}</div>
+            <div className='flex flex-wrap gap-1.5'>
+              <button
+                type='button'
+                onClick={() => setVideoFilter('all')}
+                aria-pressed={videoFilter === 'all'}
+                className={chip(videoFilter === 'all')}
+              >
+                {t('All', '全部', 'すべて')}
+              </button>
+              {videoCounts.direct > 0 && (
+                <button
+                  type='button'
+                  onClick={() => setVideoFilter('direct')}
+                  aria-pressed={videoFilter === 'direct'}
+                  className={chip(videoFilter === 'direct')}
+                >
+                  {t('Single stock', '个股视频', '個別動画')}
+                  <span className='tnum ml-1.5 opacity-70'>{videoCounts.direct}</span>
+                </button>
+              )}
+              <button
+                type='button'
+                onClick={() => setVideoFilter('any')}
+                aria-pressed={videoFilter === 'any'}
+                className={chip(videoFilter === 'any')}
+              >
+                {t('Has video', '含分组视频', '動画あり')}
+                <span className='tnum ml-1.5 opacity-70'>{videoCounts.any}</span>
+              </button>
+            </div>
+          </div>
+        )}
+
         {showIssuer && (
           <div>
             <div className='mono-label mb-2'>{t('Issuer', '发行方', '発行体')}</div>
@@ -256,15 +316,48 @@ export default function InstrumentTable({ issuerSlug }: { issuerSlug?: string })
               const quote = getQuote(instrument.ticker);
               const leverage = instrument.underlying.leverage;
               const group = groupForTicker(instrument.ticker);
+              const videoSummary = getTickerVideoSummary(instrument.issuerSlug, instrument.ticker, group?.slug);
               // Linked only once the group's article ships, so the cell never
               // promises a page that returns a 404.
               const articleSlug = group?.articleSlugs?.[locale];
               return (
                 <tr key={`${instrument.issuerSlug}/${instrument.ticker}`} className='border-b border-border last:border-0'>
                   <td className='px-3.5 py-2.5 font-mono text-[12px] font-medium'>
-                    <Link href={localizeHref(`/stocks/${instrument.issuerSlug}/${instrument.ticker}`, locale)}>
-                      {instrument.ticker}
-                    </Link>
+                    <div className='flex items-center gap-1.5'>
+                      <Link href={localizeHref(`/stocks/${instrument.issuerSlug}/${instrument.ticker}`, locale)}>
+                        {instrument.ticker}
+                      </Link>
+                      {videoSummary && (
+                        <Link
+                          href={localizeHref(`/stocks/${instrument.issuerSlug}/${instrument.ticker}#videos`, locale)}
+                          title={
+                            videoSummary.directCount > 0
+                              ? t(
+                                  `${videoSummary.totalCount} YouTube breakdown${videoSummary.totalCount > 1 ? 's' : ''} (includes dedicated episode)`,
+                                  `${videoSummary.totalCount} 期 YouTube 视频（含个股专期）`,
+                                  `YouTube解説動画 ${videoSummary.totalCount} 本（個別銘柄回あり）`
+                                )
+                              : t(
+                                  `${videoSummary.totalCount} sector-group YouTube breakdown${videoSummary.totalCount > 1 ? 's' : ''}`,
+                                  `${videoSummary.totalCount} 期板块分组 YouTube 视频`,
+                                  `セクター解説動画 ${videoSummary.totalCount} 本`
+                                )
+                          }
+                          aria-label={t(
+                            `Watch YouTube breakdown for ${instrument.ticker}`,
+                            `查看 ${instrument.ticker} 的 YouTube 视频拆解`,
+                            `${instrument.ticker} のYouTube解説動画を見る`
+                          )}
+                          className={`inline-flex shrink-0 items-center rounded-sm border px-1 py-px text-[9.5px] leading-none transition-colors ${
+                            videoSummary.directCount > 0
+                              ? 'border-brand/50 bg-surface-2 text-brand hover:border-brand'
+                              : 'border-border text-subtle hover:border-border-strong hover:text-foreground'
+                          }`}
+                        >
+                          ▶{videoSummary.directCount > 1 ? ` ${videoSummary.directCount}` : ''}
+                        </Link>
+                      )}
+                    </div>
                   </td>
                   {showIssuer && (
                     <td className='px-3.5 py-2.5 text-[12px] text-muted-foreground'>
@@ -324,7 +417,7 @@ export default function InstrumentTable({ issuerSlug }: { issuerSlug?: string })
             {rows.length === 0 && (
               <tr>
                 <td colSpan={showIssuer ? 11 : 10} className='px-3.5 py-5 font-mono text-[11.5px] text-subtle'>
-                  {t('No instruments of this type', '没有这个类型的标的', 'この種類の銘柄はありません')}{' '}
+                  {t('No instruments match this filter', '没有符合该筛选条件的标的', 'この条件に一致する銘柄はありません')}{' '}
                   {MISSING}
                 </td>
               </tr>
