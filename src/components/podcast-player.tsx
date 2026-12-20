@@ -21,7 +21,9 @@ export default function PodcastPlayer({ locale, compact = false }: { locale: Loc
     async function refresh() {
       if (document.hidden) return;
       try {
-        const res = await fetch('/api/podcast', { signal: controller.signal });
+        // Cloudflare may cache a response longer than the origin TTL. Share one URL per five-minute window.
+        const windowId = Math.floor(Date.now() / 300000);
+        const res = await fetch('/api/podcast?v=' + windowId, { signal: controller.signal });
         if (!res.ok) throw new Error();
         const items: Episode[] = await res.json();
         if (!Array.isArray(items) || !items.length) throw new Error();
