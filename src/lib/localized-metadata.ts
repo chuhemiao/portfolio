@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { feed } from '@/lib/podcast';
 import { DATA } from '@/data/resume';
 import { getTranslator, LOCALES, localizeHref, OG_LOCALES, type Locale } from '@/lib/i18n';
 
@@ -10,6 +11,10 @@ const PAGE_COPY: Record<string, { title: [string, string, string]; description: 
       '覆盖 DeFi、交易所、稳定币、链上美股、公链与 AI 的加密资产深度研究、市场结构分析与投资逻辑数据库。',
       'DeFi、取引所、ステーブルコイン、トークン化米国株、L1/L2、AI を横断する暗号資産リサーチと市場構造分析ハブ。',
     ],
+  },
+  '/podcast': {
+    title: ['Podcast', '播客', 'ポッドキャスト'],
+    description: ['Listen to KK on AI companies, tokenized US stocks and crypto markets in Mandarin.', '收听 KK 的中文播客，了解 AI 公司、链上美股和加密市场。', 'AI 企業、トークン化米国株、暗号資産市場を語る KK の中国語ポッドキャスト。'],
   },
   '/blog': {
     title: ['Blog', '博客', 'ブログ'],
@@ -114,7 +119,7 @@ function build(route: string, locale: Locale, copy: PageCopy, base: Metadata): M
         ...Object.fromEntries(LOCALES.map((language) => [language, `${DATA.url}${localizeHref(route, language)}`])),
         'x-default': `${DATA.url}${localizeHref(route, 'en')}`,
       },
-      types: { 'application/rss+xml': `${DATA.url}/rss-${locale}.xml` },
+      types: { 'application/rss+xml': route === '/podcast' ? feed : `${DATA.url}/rss-${locale}.xml` },
     },
     openGraph: {
       type: 'website',

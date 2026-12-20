@@ -416,6 +416,7 @@ function buildSitemapShards(posts, topics, topicIndex, libraryItems) {
     { route: '/oscillator', priority: '0.95' },
     { route: '/fund' },
     { route: '/thoughts', lastmod: newestPost },
+    { route: '/podcast' },
     { route: '/stack' },
     { route: '/fear' },
     { route: '/watch' },

@@ -65,6 +65,7 @@ function fallbackShell(locale: Locale): ArticleShell {
     { href: '/topics', label: t('Topics', '主题', 'トピック') },
     { href: '/library', label: t('Library', '资料库', 'ライブラリ') },
     { href: '/stocks', label: t('Equities', '链上美股', '米国株') },
+    { href: '/podcast', label: t('Podcast', '播客', 'ポッドキャスト') },
     { href: '/thoughts', label: t('Thoughts', '思考', '考察') },
     { href: '/oscillator', label: t('Tools', '工具', 'ツール') },
     { href: '/fund', label: t('Fund', '投资', '投資') },

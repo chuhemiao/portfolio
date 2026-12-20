@@ -29,7 +29,7 @@ const library = await readCurrentLibrary(root);
 const libraryDetails = library.items.filter(item => item.detail_enabled);
 
 const pages = [
-  '', 'blog', 'research', 'topics', 'thoughts', 'watch', 'pulse', 'fear', 'fund', 'oscillator', 'stack', 'stocks', 'library',
+  '', 'blog', 'research', 'topics', 'podcast', 'thoughts', 'watch', 'pulse', 'fear', 'fund', 'oscillator', 'stack', 'stocks', 'library',
   ...libraryDetails.map(item => `library/items/${item.slug}`),
   ...TOPICS.map((topic) => `topics/${topic.slug}`),
   ...issuerSlugsWithInstruments().map((issuer) => `stocks/${issuer}`),

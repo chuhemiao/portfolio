@@ -134,6 +134,8 @@
 
 > 记录每次重要对话的结论，保持最近 10 条，旧的删除。
 
+- **2026-12-20** 新增首页中文播客播放器和三语 `/podcast` 入口。音频沿用 Spotify 托管，`/api/podcast` 按 GUID 与音频 URL 去重，过滤未发布单集。Apple Podcasts 节目 ID 为 6849752233。后续上新无需在站点重新上传音频。
+
 - **2026-12-16**：完成两项站点增强：① 新增 Bit.com 邀请链接（`X5UCSE`）并同步首页 4 列网格与页脚；② 在 bStocks 板块嵌入 `@kkdemian` 频道已发布的 43 条链上美股相关 YouTube 视频（36 期《链上美股实验室》EP01–EP40 + 7 期《AI 公司拆解》美股专期，含 `SPCXB` EP02），覆盖三语个股页点击加载隐私增强播放器（含定日视频 `VideoObject` JSON-LD）、标的列表 `Video` 筛选与 `▶` 快捷角标、`/stocks/bstocks#videos` 分类画廊及 `/stocks` 入口链接，并新增 `scripts/sync-bstocks-videos.mjs`（`pnpm sync:bstocks-videos`）用于后续从 `auto-engine-video-ai-content` 持续同步新视频。`sync:bstocks-videos --check`、`tsc --noEmit`、`eslint`、412/412 单元测试与 882 页构建及 `check-i18n` 全部通过。
 
 - **2026-12-16**：新增「Backpack「志愿者奖励表」风波：Binance 的 KOC 与赏金渠道会被重估吗」三语思考。实测 19 条去重外链（22 处引用，14 条直连 HTTP 200，5 条 Binance WAF 202 照留并独立佐证），交叉核验 Binance `$300M` 年度合规基线、`$10.53B` 欺诈拦截、313,000+ 执法请求、10/29 `$6.3B` 盗窃、12 月 FATF 审查、内容挖矿/CreatorPad 规则及全部 7 组算术；中文语气 9 项活跃规则（翻案腔/句首连接词/过长前置定语各 `1→0`、顿号并列≥3 `9→0`）、破折号（`2→0`）与语义层结论提示冒号（`6→0`）全部清零，分号降 87.8%（保留 X 级表 3 引导句与 `「」` 引号）；独立三语复核修复英文 L20 缺动词、L24 志愿者计划时长主语错挂、L42 悬垂动词、L65 丢 `未必` 限定及日文 `クリエイタータスク台` / `領域に落ちる` 两处中式直译并落地 8 项润色，二轮终审 `PASS`（三语 `7/7/7` 标题、`3/3/3` 表格、`22/22/22` 外链、`14/14/14` 粗体、`0/0/0` `<em>`/`<del>`/`~`）。7,623 篇内容校验（增量编译 3 篇 `0.46s`）、`tsc --noEmit`、构建与 `check-i18n`、407/407 单元测试及 Zstd 打包/RSS/sitemap/`llms.txt` 只读校验全部通过。[三语复核](docs/reviews/2026-12-16-backpack-volunteer-koc-binance-repricing/README.md)
