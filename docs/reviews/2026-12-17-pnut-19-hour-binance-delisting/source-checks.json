@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-17",
+  "duplicateCheck": {
+    "status": "clear",
+    "note": "No existing thought or research article covers PNUT's 19-hour Binance delisting or Robinhood Chain / Pons migration; earlier thoughts only mention Pons / Robinhood Chain in unrelated Sept/Nov 2026 analyses."
+  },
+  "links": [
+    {
+      "label": "PANews",
+      "url": "https://www.panewslab.com/en/articles/01a27e0b-924e-702f-bd73-df61405b14fa",
+      "httpStatus": 200,
+      "verified": true,
+      "notes": "Confirms Dec 15 PNUT migration from Solana to Robinhood Chain via Pons & Migrate.Fun (1:1, same ticker/supply, 1% / 10M PNUT airdrop, 90-day late claim at 10% discount, locked on Robinhood Chain until Pons relaunch)."
+    },
+    {
+      "label": "CryptoPotato",
+      "url": "https://cryptopotato.com/once-viral-meme-coin-crashes-50-in-a-day-is-binance-to-blame/",
+      "httpStatus": 403,
+      "verified": "corroborated_via_search",
+      "notes": "Returns Cloudflare HTTP 403 to headless urllib; independently verified via web search that the article covers PNUT's ~50% single-day crash and Binance's standard regular-review criteria (trading activity, development progress, regulation, project quality). Original URL retained."
+    }
+  ],
+  "corroboratedTimeline": [
+    "Binance Futures reduce-only restriction on PNUT, LYN, GUA USDT-M perpetuals began 2026-12-15 11:15 UTC; PNUT perpetual settled 2026-12-16 11:30 UTC; LYN and GUA perpetuals scheduled for 2026-12-17 09:00 UTC (45h 40m from 11:20 UTC notice).",
+    "Binance Spot delisting halted all PNUT spot pairs on 2026-12-16 12:00 UTC (18h 45m after 2026-12-15 17:15 UTC notice), explicitly declining to support the chain migration."
+  ],
+  "arithmeticChecks": [
+    { "item": "Spot notice window", "expr": "2026-12-15 17:15 -> 2026-12-16 12:00 UTC", "result": "18h 45m", "ok": true },
+    { "item": "Futures vs Spot gap", "expr": "11:30 -> 12:00 UTC", "result": "30 min", "ok": true },
+    { "item": "ATL vs Spot halt gap", "expr": "11:48 -> 12:00 UTC", "result": "12 min", "ok": true },
+    { "item": "LYN/GUA notice window", "expr": "2026-12-15 11:20 -> 2026-12-17 09:00 UTC", "result": "45h 40m", "ok": true },
+    { "item": "PNUT drawdown from ATH", "expr": "(2.44 - 0.01017) / 2.44", "result": "99.58% (~99.6%)", "ok": true },
+    { "item": "2025 listing/delisting ratio", "expr": "714 / 182", "result": "3.92:1 (~3.9:1)", "ok": true },
+    { "item": "2026 YoY listing change", "expr": "(322 - 714) / 714", "result": "-54.90% (~-55%)", "ok": true },
+    { "item": "2026 listing/delisting ratio", "expr": "322 / (>=1000 + 132)", "result": "<= 0.284 (<0.3:1)", "ok": true },
+    { "item": "Layer 2 vs BTC 30d spread", "expr": "[-4.6, -5.8, -18.4, -18.8] - (-30.0)", "result": "+11.2pp to +25.4pp (11-25pp)", "ok": true },
+    { "item": "STRK vs BTC 30d spread", "expr": "+18.0 - (-30.0)", "result": "+48.0pp", "ok": true },
+    { "item": "LIT & SENT float ratios", "expr": "618/2430 = 25.43% (~25.5%); 196/928 = 21.12% (~21.1%)", "result": "consistent", "ok": true }
+  ],
+  "markupReplacements": [
+    {
+      "original": "<tokentable item_id=\"liquidity_watchlist\"></tokentable>",
+      "replacement": "9-row Markdown summary table built strictly from the 2026-12-17 10:00 UTC snapshot figures already cited in the source draft (with '—' for fields not cited in prose; zero invented or cross-timestamp values)."
+    }
+  ]
+}

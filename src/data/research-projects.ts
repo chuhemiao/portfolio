@@ -24,6 +24,15 @@ export function countProjectsByType(types: readonly string[]): number {
 
 export const PROJECTS = [
   {
+    name: "Morfi Markets",
+    description: "Solana opinion-markets app using oracle-free capital consensus, dynamic fees, and graduated tokens",
+    type: "Prediction",
+    slug: "morfi-markets-solana-opinion-markets-research",
+    color: "#0000E8",
+    initial: "MM",
+    logoUrl: "/research-logos/morfi-markets-solana-opinion-markets-research.svg",
+  },
+  {
     name: "Stablecoin Cards",
     description: "Global stablecoin card industry study covering spending, issuing APIs, unit economics, and regulation",
     type: "PayFi",
