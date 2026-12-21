@@ -9,6 +9,7 @@ import { getBlogPosts, getLocalizedPosts, getPostHref } from '@/data/blog';
 import { ArrowRightIcon, ArrowUpRightIcon, SearchIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PodcastPlayer from '@/components/podcast-player';
 import NewsletterForm from '@/components/newsletter-form';
 
 export const metadata: Metadata = localizedPageMetadata('/', 'en');
@@ -273,6 +274,7 @@ export async function renderPage(locale: Locale) {
           </section>
 
           <aside className='grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-1'>
+            <PodcastPlayer locale={locale} compact />
             {weeklyBrief && (
               <section aria-labelledby='weekly-brief-title' className='min-w-0 rounded border border-border bg-surface p-5'>
                 <h2 id='weekly-brief-title' className='mono-label mb-2.5'>

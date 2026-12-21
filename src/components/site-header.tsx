@@ -16,6 +16,7 @@ const NAV = [
   { href: "/topics", match: ["/topics"], en: "Topics", zh: "主题", ja: "トピック" },
   { href: "/library", match: ["/library"], en: "Library", zh: "资料库", ja: "ライブラリ" },
   { href: "/stocks", match: ["/stocks"], en: "Equities", zh: "链上美股", ja: "米国株" },
+  { href: "/podcast", match: ["/podcast"], en: "Podcast", zh: "播客", ja: "ポッドキャスト" },
   { href: "/thoughts", match: ["/thoughts"], en: "Thoughts", zh: "思考", ja: "考察" },
   { href: "/oscillator", match: ["/oscillator", "/watch", "/fear", "/pulse"], en: "Tools", zh: "工具", ja: "ツール" },
   { href: "/fund", match: ["/fund"], en: "Fund", zh: "投资", ja: "投資" },
