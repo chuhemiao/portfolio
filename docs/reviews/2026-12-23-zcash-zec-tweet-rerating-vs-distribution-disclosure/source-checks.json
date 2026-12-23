@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-23",
+  "duplicateCheck": {
+    "status": "clear",
+    "note": "Earlier thoughts only mentioned Zcash briefly inside multi-chain post-quantum comparisons; no existing article covers the Dec 22 Anthropic 222 Claude cryptography notes spike, NU8 Bonsai transparent addresses, AtlasZEC/ZecStats shielded flows, ZCSH ETF, Cypherpunk treasury, and selective disclosure (ZIP 316/231/311) status."
+  },
+  "links": [
+    { "label": "PANews Claude 222 Notes", "url": "https://www.panewslab.com/en/articles/01a2a06d-4691-7775-a716-82e93527af1e", "httpStatus": 200, "verified": true },
+    { "label": "Surf Pulse ZEC", "url": "https://asksurf.ai/pulse/en/ai-oracle-re-rated-cryptographic-pedigree-not-zcash-cash-flows", "httpStatus": 200, "verified": true },
+    { "label": "The Block NU8 Bonsai", "url": "https://www.tradingview.com/news/the_block:e2f5b0c84094b:0-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions/", "httpStatus": 200, "verified": true, "notes": "Confirms 2.64 ZEC in post-quantum transparent addresses out of ~12.1M ZEC, Bonsai hash-based signatures, and January 2027 Ironwood quantum-resistant shielded upgrade target." },
+    { "label": "AtlasZEC Shielded", "url": "https://www.atlaszec.com/shielded.html", "httpStatus": 200, "verified": true, "notes": "Live node snapshot confirms Ironwood ~4.41M, Sapling ~245.4k, Orchard ~234.2k, Sprout ~12.2k ZEC and negative 24h change (~-9.9k ZEC)." },
+    { "label": "ZecStats Network", "url": "https://zecstats.org/network", "httpStatus": 200, "verified": true, "notes": "Live network page confirms ~11,241-11,259 tx/24h averaging 3.3 tx/block across ~3,424 blocks." },
+    { "label": "ChainCatcher Gemini Shielded Deposits", "url": "https://www.chaincatcher.com/en/article/2307746", "httpStatus": 200, "verified": true },
+    { "label": "TechFlow Gemini Post-Quantum Withdrawal", "url": "https://www.techflowpost.com/en-US/newsletter/150551/gemini-zcash-post-quantum-withdrawal-bitcoin-utxo-change-address-update", "httpStatus": 200, "verified": true },
+    { "label": "Cypherpunk Technologies Q3 SEC Filing", "url": "https://www.sec.gov/Archives/edgar/data/1509745/000110465926127625/tm2629799d1_ex99-1.htm", "httpStatus": 200, "verified": true, "notes": "Verified directly via SEC EDGAR compliant User-Agent: 341,858.75 ZEC (2.01% circulating), ~13.1% network hashrate, $104.33/ZEC mining cost excl. depreciation." },
+    { "label": "ZecHub Selective Disclosure", "url": "https://zechub.wiki/research/selective-disclosure-zcash", "httpStatus": 200, "verified": true },
+    { "label": "Coinness Emergency Freeze Soft-Fork Draft", "url": "https://coinness.com/en/news/1180140", "httpStatus": 200, "verified": true }
+  ],
+  "arithmeticChecks": [
+    { "item": "X daily views jump", "expr": "1029 / 153", "result": "6.73x (6.7x)", "ok": true },
+    { "item": "Short share of 24h liquidations", "expr": "2872 / (1555 + 2872)", "result": "64.87% (64.9%, ~65%)", "ok": true },
+    { "item": "OI / market cap", "expr": "18.5 / 121.7", "result": "15.2% (~15%)", "ok": true },
+    { "item": "Drawdown from Sep high & Nov 1", "expr": "(711.5-1653)/1653 = -56.96% (~57%); (711.5-1244.7)/1244.7 = -42.84% (42.8%, ~43%)", "result": "Narrowed Nov 1 label from '本月仍跌 42.9%' to '较 11 月 1 日的 $1,244.7 仍跌 42.8%'", "ok": true },
+    { "item": "Shielded pool breakdown", "expr": "4410 + 245.4 + 234.2 + 12.2 = 4901.8k (~4,905,062); Ironwood 4410/4905.062 = 89.91% (~90.0%)", "result": "consistent", "ok": true },
+    { "item": "ZCSH AUM drawdown from Oct 28", "expr": "(3.77 - 7.57) / 7.57", "result": "-50.20% (50.2%)", "ok": true },
+    { "item": "Bitcoin SHRINCS throughput drop", "expr": "(321 - 4728) / 4728", "result": "-93.2% (-93%)", "ok": true },
+    { "item": "Tx per block", "expr": "11259 / 3424", "result": "3.29 (~3.3 tx/block, verified live on ZecStats)", "ok": true }
+  ],
+  "factualPrecisionCorrections": [
+    {
+      "location": "Pricing paragraph 1 & Conclusion bottom line",
+      "original": "距 11 月 1 日的 $1,244.7 本月仍跌 42.9% / 且净值在推文前已经下跌 43%",
+      "correction": "较 11 月 1 日的 $1,244.7 仍跌 42.8% / 且价格自 11 月初以来已回撤约 43%",
+      "reason": "Nov 1 is last month rather than 'this month' (December), exact drawdown is (711.5-1244.7)/1244.7 = -42.84%, and '价格' replaces awkward '净值' for spot ZEC."
+    },
+    {
+      "location": "Pricing final paragraph",
+      "original": "ZEC 现货 ETF 的规模仍处于百万美元级",
+      "correction": "ZEC 现货 ETF 的日度流量仍处于百万美元级",
+      "reason": "Section 3 cites ZCSH AUM at $377M ($199M cumulative inflows) and Conclusion item 3 cites 'ETF 的百万美元级流量'; clarifying '日度流量' eliminates the direct AUM contradiction."
+    },
+    {
+      "location": "Conclusion item 3 & intro",
+      "original": "每项都要在一月到一季度内对现 / Amnesty 到 issuer 的通道上不会有新的资金",
+      "correction": "每项都要在 1 月至一季度内兑现 / 托管与发行人之间的合规通道不会迎来新的增量资金",
+      "reason": "Fixes typo '对现' -> '兑现' and replaces corrupted English word 'Amnesty' with clear regulated custody-to-issuer channel phrasing matching the institutional-workflow context."
+    },
+    {
+      "location": "Data Scope & Gaps",
+      "original": "Anthropic 仓库原文我只通过媒体转述和引文核对",
+      "correction": "Anthropic 仓库原文仅通过媒体转述和引文核对",
+      "reason": "Consistent impersonal research voice."
+    }
+  ],
+  "markupReplacements": [
+    {
+      "original": "<chart item_id=\"zec_price_mindshare\"></chart>",
+      "replacement": "5-row Markdown price and X daily views checkpoint table built strictly from the exact checkpoints stated in the draft (Nov 1, Nov 10 Grayscale campaign, Dec 17 NU8 activation, pre-spike baseline, and Dec 22-23 Anthropic spike)."
+    }
+  ]
+}

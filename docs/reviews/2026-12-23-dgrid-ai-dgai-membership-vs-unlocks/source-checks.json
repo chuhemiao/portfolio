@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "duplicateCheck": {
+    "status": "clear",
+    "note": "No existing blog or thoughts files match `dgrid` or `dgai`."
+  },
+  "links": [
+    { "label": "DGrid Docs What is DGAI", "url": "https://docs.dgrid.ai/what-is-dgai", "httpStatus": 200, "verified": true },
+    { "label": "DGrid Genesis Premium Blog", "url": "https://blog.dgrid.ai/posts/2026-01-21/", "httpStatus": 200, "verified": true },
+    { "label": "MEXC Digest", "url": "https://www.mexc.com/sq-AL/announcements/mexc-digest?page=2", "httpStatus": 200, "verified": true },
+    { "label": "DGrid Token Distribution", "url": "https://docs.dgrid.ai/token-distribution", "httpStatus": 200, "verified": true },
+    { "label": "Tokenomist DGAI Buyback", "url": "https://tokenomist.ai/dgrid-ai/buyback", "httpStatus": 403, "verified": "corroborated_via_search", "notes": "Cloudflare HTTP 403; buyback-and-burn terms corroborated via KuCoin/TradingView news; original URL retained." },
+    { "label": "OKX Orbit Unclaimed Burn", "url": "https://www.okx.com/zh-hans-ar/orbit/insight/94342299734752", "httpStatus": 200, "verified": true, "notes": "Confirms 10.86M unclaimed airdrop burn." },
+    { "label": "Gate News Buyback Plan", "url": "https://www.gate.com/zh-us/news/detail/dgrid-ai-launches-dgai-token-buyback-and-burn-plan-allocating-100-of-17934705", "httpStatus": 403, "verified": "corroborated_via_search", "notes": "Cloudflare HTTP 403; independently corroborated via web search confirming 100% of Premium renewal profits and >=50% renewal revenue floor allocated to open-market buybacks and on-chain burns with published tx hashes; original URL retained." }
+  ],
+  "arithmeticChecks": [
+    { "item": "Genesis sales", "expr": "13000 * 1580", "result": "$20.54M (>$20M)", "ok": true },
+    { "item": "Valuation multiples", "expr": "123/20 = 6.15x (~6.2x); 741/123 = 6.02x (6.0x); 741/20 = 37.05x (37x); 123.08M/13000 = $9,468 ($9,468/1580 = 6.0x)", "result": "exact match", "ok": true },
+    { "item": "Price vs ATH & TGE low", "expr": "(0.743-1.14)/1.14 = -34.82%; (0.743-0.364)/0.364 = +104.12%", "result": "-34.8% / +104%", "ok": true },
+    { "item": "Liquidity & volume ratios", "expr": "14.1/123 = 11.5%; 2.76/123 = 2.24%; 11.25/14.1 = 79.8%; 11.25M/42787 = $263; (81.1+75.8)/12300 = 1.27%", "result": "exact match", "ok": true },
+    { "item": "2027 unlocks sum & quarterly sum", "expr": "129.0 + 62.5 + 16.67 + 16.67 = 224.84M (~224.9M, 135.4% of 166M); Q1-Q4 38.51+51.01+59.34+76.01 = 224.87M", "result": "exact match", "ok": true },
+    { "item": "On-chain transfer & holder ratios", "expr": "1311587/30 = 43,720/d; 487/166 = 2.93x; (45.44+39.87)/166 = 27.4% + 24.0% = 51.4%", "result": "exact match", "ok": true },
+    { "item": "Buyback scenarios vs Nodes 129M & 2027 224.9M", "expr": "Weak 50%/100%: 6.91M/13.82M (5.4%/10.7% Nodes, 3.1%/6.1% 2027); Neutral 50%/100%: 13.82M/27.64M (10.7%/21.4% Nodes, 6.1%/12.3% 2027); Bull 50%/100%: 27.64M/55.27M (21.4%/42.8% Nodes, 12.3%/24.6% 2027)", "result": "10%-21% of Nodes corresponds to Neutral (100% renewal at $20.54M), not Bull (2x members at $41.08M); clarified cleanly across TL;DR, Valuation, and Conclusion", "ok": true }
+  ],
+  "factualPrecisionCorrections": [
+    {
+      "location": "TL;DR bullet 2, Valuation commentary, and Conclusion",
+      "original": "按最乐观的续费假设，一年也只能吸收 Nodes 年排放的 10%–21% / 即使在最乐观情景、按 100% 收入回购，也只能覆盖 2027 年待解锁量的四分之一；按规则下限几乎只能吸收 Nodes 年排放（1.29 亿枚）的 10%",
+      "correction": "Clarified that 10.7%–21.4% of Nodes annual emissions (129M) corresponds to the Neutral scenario (100% renewal of all 13,000 members at $20.54M, buying back 13.82M–27.64M tokens, with the 50% revenue floor at 10.7%), whereas the Bull scenario (doubled membership at $41.08M) reaches 21.4%–42.8% of Nodes emissions and caps at 24.6% (under a quarter) of total 2027 unlocks (224.9M).",
+      "reason": "Eliminates internal contradiction between TL;DR/Conclusion and the Valuation scenario table while keeping all scenario figures intact."
+    },
+    {
+      "location": "Tokenomics final paragraph",
+      "original": "产币方面，前 10 个地址持有 97.18%",
+      "correction": "持仓分布方面，前 10 个地址持有 97.18%",
+      "reason": "Fixes apparent phrasing slip ('产币' -> '持仓分布') introducing top-10 holder concentration."
+    }
+  ],
+  "markupReplacements": [
+    {
+      "original": "<chart item_id=\"dgai_price\"></chart>",
+      "replacement": "5-row Markdown price and volume checkpoint table built strictly from the draft's exact figures (TGE low, ATH, peak daily volume, 30d average, and Dec 23 snapshot)."
+    },
+    {
+      "original": "<tokentable item_id=\"dgai_peers\"></tokentable>",
+      "replacement": "3-row Markdown peer comparison table (DGrid AI, ChainOpera AI, Bittensor) built strictly from the draft's 2026-12-23 08:00 UTC snapshot figures."
+    }
+  ]
+}
